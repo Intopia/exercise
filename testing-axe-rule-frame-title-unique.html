@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule frame-title-unique</title>
+  <meta name="description" content="Test cases for the axe-core rule frame-title-unique, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>frame-title-unique</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/frame-title-unique"><code>frame-title-unique</code></a> (axe-core 4.14). The rule looks for frames on the same page that share a <code>title</code>, so screen reader users can tell them apart.</p>
+
+<p>Three things to know about how the rule works:</p>
+
+<ul>
+  <li><strong>It never fails, it only asks for review.</strong> Two frames can share a name if they show the same thing, so axe leaves the decision to a person.</li>
+  <li><strong>It only compares the <code>title</code> attribute.</strong> It ignores <code>aria-label</code> and <code>aria-labelledby</code>, even though both replace <code>title</code> as the frame's accessible name.</li>
+  <li><strong>It ignores case and extra spaces</strong>, so <code>"Weather"</code> and <code>" WEATHER "</code> count as the same title.</li>
+</ul>
+
+<p>Axe maps the rule to WCAG 4.1.2 Name, Role, Value, following ACT rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/4b1c6c/">4b1c6c</a>. That rule says frames with the same name must embed the same or equivalent content.</p>
+
+<p><strong>Every title on this page is unique, except where a case shares one on purpose.</strong> The rule compares titles across the whole page, so a title reused in two different cases would link them together.</p>
+
+<p>Each frame uses <code>srcdoc</code> to hold a tiny page, so this test page doesn't depend on any other files. If you run axe from the console, you'll also see a needs review from <code>frame-tested</code> for every frame, because the console snippet only loads axe into the top page. That's expected, and you can ignore it.</p>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/18-axe-report-frame-title-unique.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Needs review</td><td>8</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>1</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>4</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>2</td></tr>
+      <tr><td>Changes after interaction</td><td>1</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#duplicate">Same title, different content</a></li>
+  <li><a href="#equivalent">Same title, same purpose</a></li>
+  <li><a href="#false">Same title, but different accessible names</a></li>
+  <li><a href="#missed">Not caught by this rule</a></li>
+  <li><a href="#other">Flagged by a different rule instead</a></li>
+  <li><a href="#passing">Ways to pass</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="duplicate">Same title, different content</h2>
+
+<p>These ask for review, with the message "Element has a non-unique title attribute". Each one is a real problem: the frames show different things, so at least one name is wrong.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Two weather widgets with the same title</h3>
+  <p>A screen reader user hears "Weather" twice, with no way to tell Sydney from Melbourne.</p>
+  <div class="example" data-case="a1" data-expected="review">
+<iframe title="Weather" srcdoc="<html lang='en'><title>Weather</title><main><p>Sydney: sunny, 28 degrees.</p></main></html>"></iframe>
+<iframe title="Weather" srcdoc="<html lang='en'><title>Weather</title><main><p>Melbourne: rain, 17 degrees.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Weather&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Weather&lt;/title&gt;&lt;main&gt;&lt;p&gt;Sydney: sunny, 28 degrees.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Weather&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Weather&lt;/title&gt;&lt;main&gt;&lt;p&gt;Melbourne: rain, 17 degrees.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Same title in different capitals</h3>
+  <p>Axe ignores case, so these count as duplicates.</p>
+  <div class="example" data-case="a2" data-expected="review">
+<iframe title="Opening hours" srcdoc="<html lang='en'><title>Opening hours</title><main><p>Weekdays: 9 to 5.</p></main></html>"></iframe>
+<iframe title="OPENING HOURS" srcdoc="<html lang='en'><title>Opening hours</title><main><p>Weekends: 10 to 2.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Opening hours&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Opening hours&lt;/title&gt;&lt;main&gt;&lt;p&gt;Weekdays: 9 to 5.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;OPENING HOURS&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Opening hours&lt;/title&gt;&lt;main&gt;&lt;p&gt;Weekends: 10 to 2.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Same title with extra spaces</h3>
+  <p>Axe also ignores spaces at the start and end.</p>
+  <div class="example" data-case="a3" data-expected="review">
+<iframe title="Store map" srcdoc="<html lang='en'><title>Store map</title><main><p>Level 1: food court.</p></main></html>"></iframe>
+<iframe title="  Store map " srcdoc="<html lang='en'><title>Store map</title><main><p>Level 2: clothing.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Store map&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Store map&lt;/title&gt;&lt;main&gt;&lt;p&gt;Level 1: food court.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;  Store map &quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Store map&lt;/title&gt;&lt;main&gt;&lt;p&gt;Level 2: clothing.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Three video players with the same title</h3>
+  <p>Each frame gets its own result, so this case shows up three times.</p>
+  <div class="example" data-case="a4" data-expected="review">
+<iframe title="Video" srcdoc="<html lang='en'><title>Video</title><main><p>Video one: getting started.</p></main></html>"></iframe>
+<iframe title="Video" srcdoc="<html lang='en'><title>Video</title><main><p>Video two: setting up your account.</p></main></html>"></iframe>
+<iframe title="Video" srcdoc="<html lang='en'><title>Video</title><main><p>Video three: inviting your team.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Video&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Video&lt;/title&gt;&lt;main&gt;&lt;p&gt;Video one: getting started.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Video&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Video&lt;/title&gt;&lt;main&gt;&lt;p&gt;Video two: setting up your account.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Video&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Video&lt;/title&gt;&lt;main&gt;&lt;p&gt;Video three: inviting your team.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article>
+<!-- section -->
+
+<h2 id="equivalent">Same title, same purpose</h2>
+
+<p>These ask for review too, but on inspection they're fine. The ACT rule passes frames that share a name when they show the same or equivalent content. Axe can't tell, because it doesn't compare what's inside the frames.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> The same frame twice</h3>
+  <p>Both frames show exactly the same content, so the shared name is accurate.</p>
+  <div class="example" data-case="b1" data-expected="review">
+<iframe title="Terms and conditions" srcdoc="<html lang='en'><title>Terms and conditions</title><main><p>These are our terms.</p></main></html>"></iframe>
+<iframe title="Terms and conditions" srcdoc="<html lang='en'><title>Terms and conditions</title><main><p>These are our terms.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Terms and conditions&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Terms and conditions&lt;/title&gt;&lt;main&gt;&lt;p&gt;These are our terms.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Terms and conditions&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Terms and conditions&lt;/title&gt;&lt;main&gt;&lt;p&gt;These are our terms.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="note">Needs review, and passes on inspection.</p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article><article class="case" id="b2" aria-labelledby="b2-title">
+  <h3 id="b2-title"><span class="case-id">B2</span> Two different ads</h3>
+  <p>The content is different, but the purpose is the same: both are ads. The ACT rule treats these as equivalent.</p>
+  <div class="example" data-case="b2" data-expected="review">
+<iframe title="Advertisement" srcdoc="<html lang='en'><title>Advertisement</title><main><p>Buy a new kettle.</p></main></html>"></iframe>
+<iframe title="Advertisement" srcdoc="<html lang='en'><title>Advertisement</title><main><p>Book a holiday.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Advertisement&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Advertisement&lt;/title&gt;&lt;main&gt;&lt;p&gt;Buy a new kettle.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Advertisement&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Advertisement&lt;/title&gt;&lt;main&gt;&lt;p&gt;Book a holiday.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="note">Needs review, and passes on inspection.</p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article>
+<!-- section -->
+
+<h2 id="false">Same title, but different accessible names</h2>
+
+<p>These ask for review, but the frames already have different accessible names. <code>aria-label</code> and <code>aria-labelledby</code> both replace the <code>title</code>, so screen readers never hear the duplicate. These are false alarms.</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Same title, different aria-label</h3>
+  <p>Screen readers announce "Sales chart" and "Staff chart", not "Chart".</p>
+  <div class="example" data-case="c1" data-expected="review">
+<iframe title="Chart" aria-label="Sales chart" srcdoc="<html lang='en'><title>Sales chart</title><main><p>Sales rose 10%.</p></main></html>"></iframe>
+<iframe title="Chart" aria-label="Staff chart" srcdoc="<html lang='en'><title>Staff chart</title><main><p>Staff numbers stayed the same.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Chart&quot; aria-label=&quot;Sales chart&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Sales chart&lt;/title&gt;&lt;main&gt;&lt;p&gt;Sales rose 10%.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Chart&quot; aria-label=&quot;Staff chart&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Staff chart&lt;/title&gt;&lt;main&gt;&lt;p&gt;Staff numbers stayed the same.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="note">False alarm: the accessible names are already different.</p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Same title, different aria-labelledby</h3>
+  <p>Each frame is named by the visible heading above it.</p>
+  <div class="example" data-case="c2" data-expected="review">
+<h4 id="c2-first">Quarter one report</h4>
+<iframe title="Report" aria-labelledby="c2-first" srcdoc="<html lang='en'><title>Quarter one report</title><main><p>Quarter one was strong.</p></main></html>"></iframe>
+<h4 id="c2-second">Quarter two report</h4>
+<iframe title="Report" aria-labelledby="c2-second" srcdoc="<html lang='en'><title>Quarter two report</title><main><p>Quarter two was quieter.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;h4 id=&quot;c2-first&quot;&gt;Quarter one report&lt;/h4&gt;
+&lt;iframe title=&quot;Report&quot; aria-labelledby=&quot;c2-first&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Quarter one report&lt;/title&gt;&lt;main&gt;&lt;p&gt;Quarter one was strong.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;h4 id=&quot;c2-second&quot;&gt;Quarter two report&lt;/h4&gt;
+&lt;iframe title=&quot;Report&quot; aria-labelledby=&quot;c2-second&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Quarter two report&lt;/title&gt;&lt;main&gt;&lt;p&gt;Quarter two was quieter.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+  <p class="note">False alarm: the accessible names are already different.</p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article>
+<!-- section -->
+
+<h2 id="missed">Not caught by this rule</h2>
+
+<p></p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Different titles, same aria-label</h3>
+  <p>The titles are unique, so axe is happy. But <code>aria-label</code> replaces them, so both frames are announced as "Map". This is the reverse of C1.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<iframe title="Map of the Sydney office" aria-label="Map" srcdoc="<html lang='en'><title>Sydney office</title><main><p>Level 4, 1 George Street.</p></main></html>"></iframe>
+<iframe title="Map of the Perth office" aria-label="Map" srcdoc="<html lang='en'><title>Perth office</title><main><p>Level 2, 9 Hay Street.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Map of the Sydney office&quot; aria-label=&quot;Map&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Sydney office&lt;/title&gt;&lt;main&gt;&lt;p&gt;Level 4, 1 George Street.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Map of the Perth office&quot; aria-label=&quot;Map&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Perth office&lt;/title&gt;&lt;main&gt;&lt;p&gt;Level 2, 9 Hay Street.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+  <p class="note">Chrome's accessibility tree names both frames "Map".</p>
+  <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Different titles, same aria-labelledby</h3>
+  <p>Both frames point at the same heading, so both are announced as "Product demo".</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<h4 id="d2-heading">Product demo</h4>
+<iframe title="Product demo, part one" aria-labelledby="d2-heading" srcdoc="<html lang='en'><title>Part one</title><main><p>Part one: signing in.</p></main></html>"></iframe>
+<iframe title="Product demo, part two" aria-labelledby="d2-heading" srcdoc="<html lang='en'><title>Part two</title><main><p>Part two: making a booking.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;h4 id=&quot;d2-heading&quot;&gt;Product demo&lt;/h4&gt;
+&lt;iframe title=&quot;Product demo, part one&quot; aria-labelledby=&quot;d2-heading&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Part one&lt;/title&gt;&lt;main&gt;&lt;p&gt;Part one: signing in.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Product demo, part two&quot; aria-labelledby=&quot;d2-heading&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Part two&lt;/title&gt;&lt;main&gt;&lt;p&gt;Part two: making a booking.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+  <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> No titles, same aria-label</h3>
+  <p>The rule only checks frames that have a <code>title</code>, so it never looks at these. <code>frame-title</code> passes them too, because <code>aria-label</code> gives each one a name.</p>
+  <div class="example" data-case="d3" data-expected="miss">
+<iframe aria-label="Calendar" srcdoc="<html lang='en'><title>January</title><main><p>January: 3 events.</p></main></html>"></iframe>
+<iframe aria-label="Calendar" srcdoc="<html lang='en'><title>February</title><main><p>February: 5 events.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe aria-label=&quot;Calendar&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;January&lt;/title&gt;&lt;main&gt;&lt;p&gt;January: 3 events.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe aria-label=&quot;Calendar&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;February&lt;/title&gt;&lt;main&gt;&lt;p&gt;February: 5 events.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+  <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
+</article><article class="case" id="d4" aria-labelledby="d4-title">
+  <h3 id="d4-title"><span class="case-id">D4</span> Unique, but meaningless titles</h3>
+  <p>The titles are unique, so the rule passes. But "Frame 1" and "Frame 2" tell the user nothing about what's inside.</p>
+  <div class="example" data-case="d4" data-expected="miss">
+<iframe title="Frame 1" srcdoc="<html lang='en'><title>Frame 1</title><main><p>Our team: Alex, Sam and Jo.</p></main></html>"></iframe>
+<iframe title="Frame 2" srcdoc="<html lang='en'><title>Frame 2</title><main><p>Contact us on 1300 000 000.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Frame 1&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Frame 1&lt;/title&gt;&lt;main&gt;&lt;p&gt;Our team: Alex, Sam and Jo.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Frame 2&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Frame 2&lt;/title&gt;&lt;main&gt;&lt;p&gt;Contact us on 1300 000 000.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+  <p class="note">This is the gap your colleague raised: no axe rule checks whether a frame name describes its content.</p>
+  <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
+</article>
+<!-- section -->
+
+<h2 id="other">Flagged by a different rule instead</h2>
+
+<p></p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Two empty titles</h3>
+  <p>An empty <code>title</code> doesn't count, so this rule skips both frames. <code>frame-title</code> fails them instead, because they have no accessible name at all.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="frame-title">
+<iframe title="" srcdoc="<html lang='en'><title>Empty one</title><main><p>First frame.</p></main></html>"></iframe>
+<iframe title="" srcdoc="<html lang='en'><title>Empty two</title><main><p>Second frame.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Empty one&lt;/title&gt;&lt;main&gt;&lt;p&gt;First frame.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Empty two&lt;/title&gt;&lt;main&gt;&lt;p&gt;Second frame.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>frame-title</code> instead</span></p>
+  <p class="route"><strong>Template routing:</strong> Not an ARIA rule, so outside this template set.</p>
+</article>
+<!-- section -->
+
+<h2 id="passing">Ways to pass</h2>
+
+<p>Control cases.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Unique, descriptive titles</h3>
+  <div class="example" data-case="f1" data-expected="pass">
+<iframe title="Delivery times" srcdoc="<html lang='en'><title>Delivery times</title><main><p>Orders arrive in 2 to 4 days.</p></main></html>"></iframe>
+<iframe title="Returns policy" srcdoc="<html lang='en'><title>Returns policy</title><main><p>Return anything within 30 days.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Delivery times&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Delivery times&lt;/title&gt;&lt;main&gt;&lt;p&gt;Orders arrive in 2 to 4 days.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Returns policy&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Returns policy&lt;/title&gt;&lt;main&gt;&lt;p&gt;Return anything within 30 days.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> A duplicate that&#x27;s hidden</h3>
+  <p>Axe doesn't test hidden frames, and screen readers don't reach them, so only one "Live chat" is available.</p>
+  <div class="example" data-case="f2" data-expected="pass">
+<iframe title="Live chat" srcdoc="<html lang='en'><title>Live chat</title><main><p>Chat with us.</p></main></html>"></iframe>
+<iframe title="Live chat" style="display: none;" srcdoc="<html lang='en'><title>Live chat</title><main><p>Old chat window.</p></main></html>"></iframe>
+  </div>
+  <pre><code class="language-html">&lt;iframe title=&quot;Live chat&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Live chat&lt;/title&gt;&lt;main&gt;&lt;p&gt;Chat with us.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;iframe title=&quot;Live chat&quot; style=&quot;display: none;&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Live chat&lt;/title&gt;&lt;main&gt;&lt;p&gt;Old chat window.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> A second video added by a script</h3>
+  <p>On load, there's one frame. The button adds another with the same title, as a "Load more" button might.</p>
+  <div class="example" data-case="g1" data-expected="dynamic">
+<div id="g1-list">
+  <iframe title="Tutorial" srcdoc="<html lang='en'><title>Tutorial</title><main><p>Tutorial one: the basics.</p></main></html>"></iframe>
+</div>
+<button type="button" id="g1-button">Load another tutorial</button>
+  </div>
+  <pre><code class="language-html">&lt;div id=&quot;g1-list&quot;&gt;
+  &lt;iframe title=&quot;Tutorial&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Tutorial&lt;/title&gt;&lt;main&gt;&lt;p&gt;Tutorial one: the basics.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; id=&quot;g1-button&quot;&gt;Load another tutorial&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After clicking: needs review</span></p>
+  <p class="note">After clicking, both frames ask for review.</p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<script>
+  // G1: add a second frame with the same title
+  document.getElementById('g1-button').addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.setAttribute('title', 'Tutorial');
+    frame.setAttribute('srcdoc', "<html lang='en'><title>Tutorial</title><main><p>Tutorial two: advanced tips.</p></main></html>");
+    document.getElementById('g1-list').appendChild(frame);
+  });
+</script>
+</body>
+</html>
