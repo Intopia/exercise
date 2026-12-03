@@ -35,6 +35,11 @@
     return out;
   };
 
+  // 3b. If the page was opened from your computer, link to the live page instead
+  const pageUrl = r.url.startsWith('file:')
+    ? r.url.replace(/^file:\/\/.*\//, 'https://intopia.github.io/exercise/')
+    : r.url;
+
   // 4. Put the whole page together
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>axe report: ${esc(document.title)}</title>
@@ -48,7 +53,7 @@
 </style></head><body>
 <h1>axe report</h1>
 <ul>
-  <li>Page: <a href="${esc(r.url)}">${esc(document.title)}</a></li>
+  <li>Page: <a href="${esc(pageUrl)}">${esc(document.title)}</a></li>
   <li>Run: ${new Date(r.timestamp).toLocaleString()}</li>
   <li>axe-core ${esc(r.testEngine.version)}</li>
   <li>Rules passed: ${r.passes.length}. Rules not applicable: ${r.inapplicable.length}.</li>

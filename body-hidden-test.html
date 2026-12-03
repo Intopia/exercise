@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Body hidden test: aria-hidden="true" on body</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45rem; margin: 2rem auto; padding: 0 1rem; }
+    code { background: #f2f2f2; padding: 0 .2rem; }
+    .note { border: 2px solid #c03c0c; padding: .75rem 1rem; }
+  </style>
+</head>
+<body aria-hidden="true">
+<header>
+  <p><a href="body-hidden-control.html">Go to the control page, with no aria-hidden</a></p>
+</header>
+<main>
+  <h1>Body hidden test: aria-hidden="true" on body</h1>
+  <p class="note">This page has <code>aria-hidden="true"</code> on the <code>&lt;body&gt;</code> element.</p>
+
+  <h2>What to test</h2>
+  <ol>
+    <li>Read the page from the top, such as with VO + Right Arrow, or the Down Arrow in NVDA.</li>
+    <li>Press Tab to move through the links, button and field.</li>
+    <li>Open the list of headings and links, such as the VoiceOver rotor, or NVDA + F7.</li>
+    <li>Jump between headings, such as VO + Command + H, or H in NVDA.</li>
+  </ol>
+  <p>Then try the same on the other page and compare.</p>
+
+  <h2>Some content to find</h2>
+  <p>This paragraph is here so there's something to read. If you can hear it, this content isn't hidden from your screen reader.</p>
+  <ul>
+    <li><a href="#one">First link</a></li>
+    <li><a href="#two">Second link</a></li>
+  </ul>
+
+  <h2>A button and a field</h2>
+  <button type="button">A test button</button>
+  <p>
+    <label for="name">Your name</label>
+    <input type="text" id="name">
+  </p>
+</main>
+</body>
+</html>
