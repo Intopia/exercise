@@ -16,36 +16,18 @@
 </style>
 </head>
 <body>
-
 <a href="#main">Skip to main content</a>
-
 <header>
   <p><strong>Demo Co.</strong></p>
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Products</a></li>
-      <li><a href="#">Services</a></li>
-      <li><a href="#">Pricing</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Contact</a></li>
-    </ul>
-  </nav>
 </header>
 
 <main id="main">
   <h1>Focus vs Tab starting point</h1>
-  <p class="legend"><span style="background:#d00000">Red</span> = what has focus right now.
-     <span style="background:#1565c0">Blue</span> = where the next Tab press starts from (modelled).</p>
+  <p class="legend"><span style="background:#d00000">Red</span> = what has focus right now.</p>
+  <p class="legend"><span style="background:#1565c0">Blue</span> = where the next Tab press starts from (modelled).</p>
 
   <section class="demo">
-    <h2>Test 1: click on plain text</h2>
-    <p>Click anywhere in this sentence (not on a link), then press Tab. Focus is on body, but Tab continues from here.</p>
-    <p><a href="#">Link after the text</a></p>
-  </section>
-
-  <section class="demo">
-    <h2>Test 2: Version A, blur() and stop</h2>
+    <h2>Test 1: Version A, blur() and stop</h2>
     <button type="button" id="a-btn">Show delivery options</button>
     <div id="a-content" class="revealed" hidden>
       <h3 tabindex="-1">Delivery options</h3>
@@ -54,7 +36,7 @@
   </section>
 
   <section class="demo">
-    <h2>Test 3: Version B, blur() then focus the new heading</h2>
+    <h2>Test 2: Version B, blur() then focus the new heading</h2>
     <button type="button" id="b-btn">Show return options</button>
     <div id="b-content" class="revealed" hidden>
       <h3 id="b-heading" tabindex="-1">Return options</h3>
@@ -63,7 +45,7 @@
   </section>
 
   <section class="demo">
-    <h2>Test 4: Version C, the button removes itself</h2>
+    <h2>Test 3: Version C, the button removes itself</h2>
     <button type="button" id="c-btn">Show gift options (button disappears)</button>
     <div id="c-content" class="revealed" hidden>
       <h3 tabindex="-1">Gift options</h3>
@@ -72,6 +54,55 @@
   </section>
 
   <p><button type="button" onclick="location.reload()">Reset (reloads page)</button></p>
+
+
+<h2>Focus loss testing: <code>blur()</code> and the Tab starting point</h2>
+
+<h3>What we tested</h3>
+<ul>
+  <li>Three ways a button can drop focus after it reveals content:
+    <ul>
+      <li><strong>Version A:</strong> <code>blur()</code> and nothing else</li>
+      <li><strong>Version B:</strong> <code>blur()</code>, then focus the new heading</li>
+      <li><strong>Version C:</strong> the button removes itself</li>
+    </ul>
+  </li>
+  <li>For each, we recorded what was announced on Enter, then on the next Tab press and the next arrow-key press.</li>
+  <li>Tested with NVDA + Firefox, Chrome and Edge, and with VoiceOver + Safari, Chrome and Firefox on macOS (Version A, Tab test only).</li>
+</ul>
+
+<h3>Results</h3>
+<ul>
+  <li><strong>Version A:</strong> silence on Enter in every combination. Safari + VoiceOver said "button", probably re-announcing the old button rather than announcing anything new.</li>
+  <li><strong>Version B:</strong> the new heading was announced on Enter every time. Following <code>blur()</code> with <code>focus()</code> works fine.</li>
+  <li><strong>Version C:</strong> silence on Enter, the same as A, even though there's no <code>blur()</code> in the code.</li>
+  <li><strong>Next Tab press after A and C:</strong> focus moved to the next item after the button in Chrome, Firefox and Edge.</li>
+  <li><strong>Next arrow press (NVDA):</strong> NVDA's reading position stayed near the button and read the next item.</li>
+</ul>
+
+<h3>The exception: Safari</h3>
+<ul>
+  <li>After <code>blur()</code>, Safari sends the next Tab press to the top of the page ("Skip to main content").</li>
+  <li>It does this with VoiceOver off too, so it's Safari's own behaviour, not VoiceOver's.</li>
+  <li>The HTML spec doesn't require browsers to carry on from the last focused element, so Safari isn't clearly wrong. It's a difference between browsers, not a spec violation.</li>
+  <li>We haven't run B, C or the arrow test in Safari yet.</li>
+</ul>
+
+<h3>Why this matters for audits</h3>
+<ul>
+  <li>The real defect is the silence: focus moves to <code>&lt;body&gt;</code> and nothing is announced.</li>
+  <li>In most browsers the next Tab or arrow press carries on from where the user was. That's why a quick "I pressed Tab and it worked" check makes the bug look fixed.</li>
+  <li>Removing the focused element causes the same problem as <code>blur()</code>, so searching the code for <code>blur()</code> won't catch every case.</li>
+  <li>Automated tools (axe, Lighthouse) won't catch it, because the problem happens while the page changes, not in any single state you can scan.</li>
+  <li>The fix is to always move focus somewhere deliberate, such as the new content, the trigger, or a sensible fallback.</li>
+</ul>
+
+<h3>Still to test</h3>
+<ul>
+  <li>JAWS + Chrome and Edge, VoiceOver on iOS, TalkBack + Chrome on Android, and the rest of the Safari tests.</li>
+</ul>
+
+
 </main>
 
 <script>
