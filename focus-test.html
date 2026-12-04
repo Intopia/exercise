@@ -13,17 +13,21 @@
   button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
   .revealed { background: #f0f7ff; padding: .75rem 1rem; border-radius: 6px; margin-top: 1rem; }
   .legend span { display: inline-block; padding: 0 .4rem; color: #fff; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #aaa; padding: .65rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  thead th { background: #eee; }
 </style>
 </head>
 <body>
-<a href="#main">Skip to main content</a>
 <header>
-  <p><strong>Demo Co.</strong></p>
+  <a href="#main">Skip to main content</a>  
 </header>
 
 <main id="main">
   <h1>Focus vs Tab starting point</h1>
+
   <p class="legend"><span style="background:#d00000">Red</span> = what has focus right now.</p>
+
   <p class="legend"><span style="background:#1565c0">Blue</span> = where the next Tab press starts from (modelled).</p>
 
   <section class="demo">
@@ -55,53 +59,115 @@
 
   <p><button type="button" onclick="location.reload()">Reset (reloads page)</button></p>
 
+  <h2>Focus loss testing: methods and results</h2>
 
-<h2>Focus loss testing: <code>blur()</code> and the Tab starting point</h2>
+  <h3>What was tested</h3>
 
-<h3>What we tested</h3>
-<ul>
-  <li>Three ways a button can drop focus after it reveals content:
-    <ul>
-      <li><strong>Version A:</strong> <code>blur()</code> and nothing else</li>
-      <li><strong>Version B:</strong> <code>blur()</code>, then focus the new heading</li>
-      <li><strong>Version C:</strong> the button removes itself</li>
-    </ul>
-  </li>
-  <li>For each, we recorded what was announced on Enter, then on the next Tab press and the next arrow-key press.</li>
-  <li>Tested with NVDA + Firefox, Chrome and Edge, and with VoiceOver + Safari, Chrome and Firefox on macOS (Version A, Tab test only).</li>
-</ul>
+  <p>Three ways of revealing new content when a user activates a button:</p>
 
-<h3>Results</h3>
-<ul>
-  <li><strong>Version A:</strong> silence on Enter in every combination. Safari + VoiceOver said "button", probably re-announcing the old button rather than announcing anything new.</li>
-  <li><strong>Version B:</strong> the new heading was announced on Enter every time. Following <code>blur()</code> with <code>focus()</code> works fine.</li>
-  <li><strong>Version C:</strong> silence on Enter, the same as A, even though there's no <code>blur()</code> in the code.</li>
-  <li><strong>Next Tab press after A and C:</strong> focus moved to the next item after the button in Chrome, Firefox and Edge.</li>
-  <li><strong>Next arrow press (NVDA):</strong> NVDA's reading position stayed near the button and read the next item.</li>
-</ul>
+  <ul>
+    <li><strong>Version A:</strong> Reveal new content and remove focus from the button using <code>blur()</code>.</li>
+    <li><strong>Version B:</strong> Reveal new content, remove focus from the button and move focus to the new heading.</li>
+    <li><strong>Version C:</strong> Reveal new content and remove the focused button from the page.</li>
+  </ul>
 
-<h3>The exception: Safari</h3>
-<ul>
-  <li>After <code>blur()</code>, Safari sends the next Tab press to the top of the page ("Skip to main content").</li>
-  <li>It does this with VoiceOver off too, so it's Safari's own behaviour, not VoiceOver's.</li>
-  <li>The HTML spec doesn't require browsers to carry on from the last focused element, so Safari isn't clearly wrong. It's a difference between browsers, not a spec violation.</li>
-  <li>We haven't run B, C or the arrow test in Safari yet.</li>
-</ul>
+  <p>The tests examine three separate things:</p>
 
-<h3>Why this matters for audits</h3>
-<ul>
-  <li>The real defect is the silence: focus moves to <code>&lt;body&gt;</code> and nothing is announced.</li>
-  <li>In most browsers the next Tab or arrow press carries on from where the user was. That's why a quick "I pressed Tab and it worked" check makes the bug look fixed.</li>
-  <li>Removing the focused element causes the same problem as <code>blur()</code>, so searching the code for <code>blur()</code> won't catch every case.</li>
-  <li>Automated tools (axe, Lighthouse) won't catch it, because the problem happens while the page changes, not in any single state you can scan.</li>
-  <li>The fix is to always move focus somewhere deliberate, such as the new content, the trigger, or a sensible fallback.</li>
-</ul>
+  <ul>
+    <li><strong>Keyboard focus:</strong> Which element has focus when the button is activated?</li>
+    <li><strong>Tab starting point:</strong> Where does the browser start looking for the next focusable element?</li>
+    <li><strong>Screen reader reading position:</strong> Where does the screen reader continue reading from?</li>
+  </ul>
 
-<h3>Still to test</h3>
-<ul>
-  <li>JAWS + Chrome and Edge, VoiceOver on iOS, TalkBack + Chrome on Android, and the rest of the Safari tests.</li>
-</ul>
+  <h3>How the tests were performed</h3>
 
+  <p>Two independent tests were designed for each version. Reset the page between tests so that pressing Tab does not affect the results of the screen reader navigation test.</p>
+
+  <h4>Test 1: Tab navigation (A-Tab, B-Tab and C-Tab)</h4>
+
+  <ol>
+    <li>Tab to the button for the version being tested.</li>
+    <li>Press Enter to activate the button.</li>
+    <li>Record what the screen reader announces.</li>
+    <li>Press Tab.</li>
+    <li>Record what the screen reader announces, where focus moves and what the tracker shows.</li>
+  </ol>
+
+  <h4>Test 2: Screen reader navigation (A-Arrow, B-Arrow and C-Arrow)</h4>
+
+  <ol>
+    <li>Tab to the button for the version being tested.</li>
+    <li>Press Enter to activate the button.</li>
+    <li>Record what the screen reader announces.</li>
+    <li>Use the screen reader command to move to the next item: Down Arrow with NVDA or JAWS, VO + Right Arrow with VoiceOver on Mac, or swipe right with a mobile screen reader. For mobile testing, use the equivalent screen reader navigation and activation gestures in the first two steps.</li>
+    <li>Record what the screen reader announces.</li>
+  </ol>
+
+  <p>For Version A, an announcement of “Delivery options, heading level 3” indicates that the reading position stayed near the button. An announcement of “Skip to main content” or other content at the beginning of the page indicates that the reading position returned to the top. Record any other announcement.</p>
+
+  <h3>Results</h3>
+
+  <p>Testing was performed on macOS with Chrome, Firefox and Safari, with and without VoiceOver, and on Windows with Chrome, Firefox and Edge, with and without NVDA. Screen reader navigation was tested with the screen reader running.</p>
+
+  <h4>Test 1: Keyboard navigation</h4>
+
+  <table>
+    <thead><tr><th scope="col">Version</th><th scope="col">Chrome, Firefox and Edge</th><th scope="col">Safari</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A: Remove focus</th><td>Focus moves to <code>body</code>. Tab moves to the next focusable element after the button.</td><td>Focus moves to <code>body</code>. Tab moves to the first focusable element on the page.</td></tr>
+      <tr><th scope="row">B: Move focus</th><td>Focus moves to the new heading. Tab moves to the next focusable element after the heading.</td><td>Same behaviour.</td></tr>
+      <tr><th scope="row">C: Remove button</th><td>Focus moves to <code>body</code>. Tab moves to the next focusable element after the removed button's location.</td><td>Same behaviour.</td></tr>
+    </tbody>
+  </table>
+
+  <p>These results were consistent with and without a screen reader running.</p>
+
+  <h4>Test 2: Screen reader navigation</h4>
+
+  <table>
+    <thead><tr><th scope="col">Version</th><th scope="col">Chrome, Firefox and Edge</th><th scope="col">Safari</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A: Remove focus</th><td>The screen reader continues reading from the button's location.</td><td>The screen reader returns to the beginning of the page.</td></tr>
+      <tr><th scope="row">B: Move focus</th><td>The screen reader announces the new heading and continues reading from that location.</td><td>Same behaviour.</td></tr>
+      <tr><th scope="row">C: Remove button</th><td>The screen reader continues reading from the removed button's location.</td><td>Same behaviour.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Announcements when the button was activated</h4>
+
+  <ul>
+    <li><strong>Version A:</strong> No new content was announced. VoiceOver with Safari announced “button”, possibly referring to the original button.</li>
+    <li><strong>Version B:</strong> The new heading was announced.</li>
+    <li><strong>Version C:</strong> Nothing was announced.</li>
+  </ul>
+
+  <h3>Key findings</h3>
+
+  <p>Keyboard navigation and screen reader navigation followed the same general pattern across all combinations tested. The only exception to continuing from the previous location in Versions A and C was Safari in Version A, where both forms of navigation returned the user to the beginning of the page.</p>
+
+  <ul>
+    <li>Losing keyboard focus does not necessarily mean losing the user's navigation position.</li>
+    <li>Safari behaves differently when focus is explicitly removed using <code>blur()</code> compared with when the focused element is removed from the page.</li>
+    <li>Deliberately moving focus to the new heading produces consistent results across all tested combinations.</li>
+    <li>A screen reader may announce nothing meaningful when focus is lost, even if subsequent navigation works as expected.</li>
+  </ul>
+
+  <h3>What this means for accessibility testing</h3>
+  <p>Do not assume that focus has been managed correctly just because the next Tab press or screen reader navigation command works as expected.</p>
+
+  <p>Check what happens immediately after an interaction as well as what happens when the user continues navigating. Static automated accessibility scans alone cannot establish whether these changes in focus and screen reader announcements are appropriate.</p>
+
+  <p>When an interaction would otherwise leave the user without meaningful focus, retain or move focus to a logical location, such as the original button (if it still exists), the new content or another appropriate element. Moving focus to newly revealed content is not necessary for every disclosure.</p>
+
+  <h3>Further testing</h3>
+
+  <ul>
+    <li>JAWS with Chrome and Edge.</li>
+    <li>VoiceOver on iOS.</li>
+    <li>TalkBack with Chrome on Android.</li>
+  </ul>
+
+  <p>Note: The blue tracker is a model of the browser’s Tab starting point, not a direct measurement. Compare its prediction with the actual focus location after pressing Tab.</p>
 
 </main>
 
