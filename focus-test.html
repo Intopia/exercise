@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus vs Tab starting point tracker</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 10rem; color: #1a1a1a; }
+  /* Native focus ring switched off so the red tracker box is the only focus indicator on this test page */
+  *:focus { outline: none; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+  section.demo { border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.25rem; margin: 2rem 0; }
+  button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+  .revealed { background: #f0f7ff; padding: .75rem 1rem; border-radius: 6px; margin-top: 1rem; }
+  .legend span { display: inline-block; padding: 0 .4rem; color: #fff; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<a href="#main">Skip to main content</a>
+
+<header>
+  <p><strong>Demo Co.</strong></p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>Focus vs Tab starting point</h1>
+  <p class="legend"><span style="background:#d00000">Red</span> = what has focus right now.
+     <span style="background:#1565c0">Blue</span> = where the next Tab press starts from (modelled).</p>
+
+  <section class="demo">
+    <h2>Test 1: click on plain text</h2>
+    <p>Click anywhere in this sentence (not on a link), then press Tab. Focus is on body, but Tab continues from here.</p>
+    <p><a href="#">Link after the text</a></p>
+  </section>
+
+  <section class="demo">
+    <h2>Test 2: Version A, blur() and stop</h2>
+    <button type="button" id="a-btn">Show delivery options</button>
+    <div id="a-content" class="revealed" hidden>
+      <h3 tabindex="-1">Delivery options</h3>
+      <p>Standard or Express. <a href="#">Delivery terms</a></p>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2>Test 3: Version B, blur() then focus the new heading</h2>
+    <button type="button" id="b-btn">Show return options</button>
+    <div id="b-content" class="revealed" hidden>
+      <h3 id="b-heading" tabindex="-1">Return options</h3>
+      <p>Free returns within 30 days. <a href="#">Return policy</a></p>
+    </div>
+  </section>
+
+  <section class="demo">
+    <h2>Test 4: Version C, the button removes itself</h2>
+    <button type="button" id="c-btn">Show gift options (button disappears)</button>
+    <div id="c-content" class="revealed" hidden>
+      <h3 tabindex="-1">Gift options</h3>
+      <p>Gift wrap available. <a href="#">Gift card terms</a></p>
+    </div>
+  </section>
+
+  <p><button type="button" onclick="location.reload()">Reset (reloads page)</button></p>
+</main>
+
+<script>
+// ----- Demo behaviour -----
+document.getElementById('a-btn').addEventListener('click', () => {
+  document.getElementById('a-content').hidden = false;
+  document.activeElement.blur();               // and nothing else
+});
+document.getElementById('b-btn').addEventListener('click', () => {
+  document.getElementById('b-content').hidden = false;
+  document.activeElement.blur();               // same blur() as Version A...
+  document.getElementById('b-heading').focus(); // ...but focus is sent somewhere
+});
+document.getElementById('c-btn').addEventListener('click', (e) => {
+  document.getElementById('c-content').hidden = false;
+  e.currentTarget.remove();                     // focused element vanishes
+});
+// Dummy links (href="#") shouldn't jump to the top
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('a[href="#"]')) e.preventDefault();
+});
+</script>
+
+<script>
+// ----- Focus + starting point tracker -----
+(function () {
+  const RED = '#d00000', BLUE = '#1565c0';
+
+  function makeBox(color, label, pad, labelAtBottom) {
+    const box = document.createElement('div');
+    box.setAttribute('data-tracker', '');
+    box.setAttribute('aria-hidden', 'true');
+    box.dataset.pad = pad;
+    Object.assign(box.style, {
+      position: 'fixed', pointerEvents: 'none', zIndex: 2147483646, display: 'none',
+      border: '3px solid ' + color, boxSizing: 'border-box', borderRadius: '4px'
+    });
+    const tag = document.createElement('span');
+    tag.textContent = label;
+    Object.assign(tag.style, {
+      position: 'absolute', left: '-3px', background: color, color: '#fff',
+      font: '600 11px/1.4 system-ui, sans-serif', padding: '0 4px', whiteSpace: 'nowrap',
+      [labelAtBottom ? 'bottom' : 'top']: '-17px'
+    });
+    box.appendChild(tag);
+    document.body.appendChild(box);
+    return box;
+  }
+  const focusBox = makeBox(RED, 'focus', 2, false);
+  const startBox = makeBox(BLUE, 'Tab starts here', 7, true);
+
+  const bar = document.createElement('div');
+  bar.setAttribute('data-tracker', '');
+  bar.setAttribute('aria-hidden', 'true');
+  Object.assign(bar.style, {
+    position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 2147483647, background: '#1a1a1a',
+    color: '#fff', font: '13px/1.5 ui-monospace, monospace', padding: '.5rem 1rem', whiteSpace: 'pre-line'
+  });
+  document.body.appendChild(bar);
+
+  function describe(el) {
+    if (!el) return '(nothing)';
+    if (el.nodeType !== 1) el = el.parentElement;
+    if (el === document.body) return '<body>';
+    const t = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    return '<' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '>' + (t ? ' "' + t + '"' : '');
+  }
+
+  // --- The model ---
+  let sp = null, why = 'page load', gap = null, spPrev = null, spNext = null, spParent = null;
+  function setSP(el, reason) {
+    sp = el; why = reason; gap = null;
+    spPrev = el.previousSibling; spNext = el.nextSibling; spParent = el.parentElement;
+  }
+  // Focus moving somewhere moves the starting point with it
+  document.addEventListener('focusin', (e) => setSP(e.target, 'focus moved here'), true);
+  // Clicking moves it to where you clicked, even on non-focusable content
+  document.addEventListener('mousedown', (e) => {
+    if (e.target instanceof Element && !e.target.closest('[data-tracker]')) setSP(e.target, 'you clicked here');
+  }, true);
+  // In-page links move it to the target, even when the target can't take focus
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!id) return;
+    setTimeout(() => {
+      const t = document.getElementById(id);
+      if (t && document.activeElement !== t) setSP(t, 'in-page link target');
+    }, 0);
+  });
+  // Removal leaves the starting point where the element used to be
+  new MutationObserver(() => {
+    if (sp && !gap && !sp.isConnected) {
+      const gone = describe(sp);
+      gap = {
+        prev: spPrev && spPrev.isConnected ? spPrev : null,
+        next: spNext && spNext.isConnected ? spNext : null,
+        parent: spParent && spParent.isConnected ? spParent : document.body
+      };
+      sp = gap.parent;
+      why = 'the gap where ' + gone + ' used to be';
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+  // Note: nothing here reacts to blur(), because blur() doesn't move the starting point.
+
+  // --- Predicting the next Tab stop from the model ---
+  const SEL = 'a[href], area[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable="true"], audio[controls], video[controls]';
+  function tabbables() {
+    return [...document.querySelectorAll(SEL)].filter((el) =>
+      !el.closest('[data-tracker]') && !el.disabled && el.tabIndex >= 0 && el.type !== 'hidden' &&
+      !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  }
+  const follows  = (ref, c) => !!(ref.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const precedes = (ref, c) => {
+    const p = ref.compareDocumentPosition(c);
+    return !!(p & Node.DOCUMENT_POSITION_PRECEDING) && !(p & Node.DOCUMENT_POSITION_CONTAINS);
+  };
+  function predict(back) {
+    const list = tabbables();
+    const atStart = !sp || sp === document.body;
+    const fwd = (c) => {
+      if (gap) {
+        if (gap.next) return c === gap.next || follows(gap.next, c);
+        if (gap.prev) return follows(gap.prev, c) && !gap.prev.contains(c);
+        return follows(gap.parent, c);
+      }
+      return atStart || (c !== sp && follows(sp, c));
+    };
+    const bwd = (c) => {
+      if (gap) {
+        if (gap.prev) return c === gap.prev || gap.prev.contains(c) || precedes(gap.prev, c);
+        if (gap.next) return precedes(gap.next, c);
+        return precedes(gap.parent, c);
+      }
+      return atStart || precedes(sp, c);
+    };
+    return back ? [...list].reverse().find(bwd) : list.find(fwd);
+  }
+
+  // --- Check the model against the real browser on every Tab ---
+  let lastCheck = 'Press Tab to test the blue prediction.';
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const predicted = predict(e.shiftKey);
+    setTimeout(() => {
+      const actual = document.activeElement;
+      lastCheck = !predicted
+        ? 'Model expected focus to leave the page. Actual: ' + describe(actual)
+        : (actual === predicted ? '✓ Model was right: ' : '✗ MODEL WRONG. Predicted ' + describe(predicted) + ', actual: ') + describe(actual);
+    }, 30);
+  }, true);
+
+  // --- Drawing ---
+  function place(box, el) {
+    if (!el || el === document.body || el === document.documentElement || !el.isConnected) { box.style.display = 'none'; return; }
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) { box.style.display = 'none'; return; }
+    const pad = +box.dataset.pad;
+    Object.assign(box.style, {
+      display: 'block', left: (r.left - pad) + 'px', top: (r.top - pad) + 'px',
+      width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px'
+    });
+  }
+  (function frame() {
+    const f = document.activeElement;
+    place(focusBox, f);
+    place(startBox, sp);
+    bar.textContent =
+      'RED  focus: ' + (f === document.body ? '<body>  (nothing focused, so nothing announced)' : describe(f)) + '\n' +
+      'BLUE Tab starts from: ' + (gap ? why : describe(sp) + '  (' + why + ')') + '\n' +
+      lastCheck;
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>
