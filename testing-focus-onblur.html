@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Focus vs Tab starting point</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <script src="assets/js/table-wrap.js" defer></script>
+  <style>
+    /* The native focus ring is switched off on this page so the red tracker box is the only focus indicator */
+    *:focus { outline: none; }
+
+    .swatch { display: inline-block; padding: 0 .4rem; color: #fff; border-radius: 3px; }
+    .swatch-red { background: #d00000; }
+    .swatch-blue { background: #1565c0; }
+
+    .revealed { background: #f0f7ff; color: #1a1a1a; padding: .75rem 1rem; border-radius: 6px; margin-top: 1rem; }
+    .revealed a { color: #0b4f9c; }
+  </style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Focus vs Tab starting point</h1>
+
+<p>Activate each button, then press Tab or use your screen reader to move on. The boxes show where focus is and where the next Tab press will start from. The methods and results are below the three tests.</p>
+
+<p><span class="swatch swatch-red">Red</span> = what has focus right now.</p>
+
+<p><span class="swatch swatch-blue">Blue</span> = where the next Tab press starts from (modelled).</p>
+
+
+<!-- section -->
+
+
+<h2>Test 1: Version A, <code>blur()</code> and stop</h2>
+
+<p>Activating the button reveals new content, then calls <code>blur()</code> on the button. Nothing else moves focus.</p>
+
+<div class="example">
+  <button type="button" id="a-btn">Show delivery options</button>
+  <div id="a-content" class="revealed" hidden>
+    <h3 tabindex="-1">Delivery options</h3>
+    <p>Standard or Express. <a href="#">Delivery terms</a></p>
+  </div>
+</div>
+
+<details>
+  <summary>JavaScript</summary>
+<pre><code>document.getElementById('a-btn').addEventListener('click', () =&gt; {
+  document.getElementById('a-content').hidden = false;
+  <span class="highlight">document.activeElement.blur();</span>
+});</code></pre>
+</details>
+
+
+<!-- section -->
+
+
+<h2>Test 2: Version B, <code>blur()</code> then focus the new heading</h2>
+
+<p>Activating the button reveals new content, calls <code>blur()</code> on the button, then moves focus to the new heading.</p>
+
+<div class="example">
+  <button type="button" id="b-btn">Show return options</button>
+  <div id="b-content" class="revealed" hidden>
+    <h3 id="b-heading" tabindex="-1">Return options</h3>
+    <p>Free returns within 30 days. <a href="#">Return policy</a></p>
+  </div>
+</div>
+
+<details>
+  <summary>JavaScript</summary>
+<pre><code>document.getElementById('b-btn').addEventListener('click', () =&gt; {
+  document.getElementById('b-content').hidden = false;
+  <span class="highlight">document.activeElement.blur();</span>
+  <span class="highlight">document.getElementById('b-heading').focus();</span>
+});</code></pre>
+</details>
+
+
+<!-- section -->
+
+
+<h2>Test 3: Version C, the button removes itself</h2>
+
+<p>Activating the button reveals new content and removes the focused button from the page.</p>
+
+<div class="example">
+  <button type="button" id="c-btn">Show gift options (button disappears)</button>
+  <div id="c-content" class="revealed" hidden>
+    <h3 tabindex="-1">Gift options</h3>
+    <p>Gift wrap available. <a href="#">Gift card terms</a></p>
+  </div>
+</div>
+
+<details>
+  <summary>JavaScript</summary>
+<pre><code>document.getElementById('c-btn').addEventListener('click', (e) =&gt; {
+  document.getElementById('c-content').hidden = false;
+  <span class="highlight">e.currentTarget.remove();</span>
+});</code></pre>
+</details>
+
+
+<p><button type="button" id="reset-btn">Reset (reloads page)</button></p>
+
+
+<!-- section -->
+
+
+<h2>Focus loss testing: methods and results</h2>
+
+<h3>What was tested</h3>
+
+<p>Three ways of revealing new content when a user activates a button:</p>
+
+<ul>
+  <li><strong>Version A:</strong> Reveal new content and remove focus from the button using <code>blur()</code>.</li>
+  <li><strong>Version B:</strong> Reveal new content, remove focus from the button and move focus to the new heading.</li>
+  <li><strong>Version C:</strong> Reveal new content and remove the focused button from the page.</li>
+</ul>
+
+<p>The tests examine three separate things:</p>
+
+<ul>
+  <li><strong>Keyboard focus:</strong> Which element has focus when the button is activated?</li>
+  <li><strong>Tab starting point:</strong> Where does the browser start looking for the next focusable element?</li>
+  <li><strong>Screen reader reading position:</strong> Where does the screen reader continue reading from?</li>
+</ul>
+
+<h3>How the tests were performed</h3>
+
+<p>Two independent tests were designed for each version. Reset the page between tests so that pressing Tab does not affect the results of the screen reader navigation test.</p>
+
+<h4>Test 1: Tab navigation (A-Tab, B-Tab and C-Tab)</h4>
+
+<ol>
+  <li>Tab to the button for the version being tested.</li>
+  <li>Press Enter to activate the button.</li>
+  <li>Record what the screen reader announces.</li>
+  <li>Press Tab.</li>
+  <li>Record what the screen reader announces, where focus moves and what the tracker shows.</li>
+</ol>
+
+<h4>Test 2: Screen reader navigation (A-Arrow, B-Arrow and C-Arrow)</h4>
+
+<ol>
+  <li>Tab to the button for the version being tested.</li>
+  <li>Press Enter to activate the button.</li>
+  <li>Record what the screen reader announces.</li>
+  <li>Use the screen reader command to move to the next item: Down Arrow with NVDA or JAWS, VO + Right Arrow with VoiceOver on Mac, or swipe right with a mobile screen reader. For mobile testing, use the equivalent screen reader navigation and activation gestures in the first two steps.</li>
+  <li>Record what the screen reader announces.</li>
+</ol>
+
+<p>For Version A, an announcement of “Delivery options, heading level 3” indicates that the reading position stayed near the button. An announcement of the content at the beginning of the page, such as the Intopia home link, indicates that the reading position returned to the top. Record any other announcement.</p>
+
+<h3>Results</h3>
+
+<p>Testing was performed on macOS with Chrome, Firefox and Safari, with and without VoiceOver, and on Windows with Chrome, Firefox and Edge, with and without NVDA. Screen reader navigation was tested with the screen reader running.</p>
+
+<h4>Test 1: Keyboard navigation</h4>
+
+<table>
+  <thead><tr><th scope="col">Version</th><th scope="col">Chrome, Firefox and Edge</th><th scope="col">Safari</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A: Remove focus</th><td>Focus moves to <code>body</code>. Tab moves to the next focusable element after the button.</td><td>Focus moves to <code>body</code>. Tab moves to the first focusable element on the page.</td></tr>
+    <tr><th scope="row">B: Move focus</th><td>Focus moves to the new heading. Tab moves to the next focusable element after the heading.</td><td>Same behaviour.</td></tr>
+    <tr><th scope="row">C: Remove button</th><td>Focus moves to <code>body</code>. Tab moves to the next focusable element after the removed button's location.</td><td>Same behaviour.</td></tr>
+  </tbody>
+</table>
+
+<p>These results were consistent with and without a screen reader running.</p>
+
+<h4>Test 2: Screen reader navigation</h4>
+
+<table>
+  <thead><tr><th scope="col">Version</th><th scope="col">Chrome, Firefox and Edge</th><th scope="col">Safari</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A: Remove focus</th><td>The screen reader continues reading from the button's location.</td><td>The screen reader returns to the beginning of the page.</td></tr>
+    <tr><th scope="row">B: Move focus</th><td>The screen reader announces the new heading and continues reading from that location.</td><td>Same behaviour.</td></tr>
+    <tr><th scope="row">C: Remove button</th><td>The screen reader continues reading from the removed button's location.</td><td>Same behaviour.</td></tr>
+  </tbody>
+</table>
+
+<h4>Announcements when the button was activated</h4>
+
+<ul>
+  <li><strong>Version A:</strong> No new content was announced. VoiceOver with Safari announced “button”, possibly referring to the original button.</li>
+  <li><strong>Version B:</strong> The new heading was announced.</li>
+  <li><strong>Version C:</strong> Nothing was announced.</li>
+</ul>
+
+<h3>Key findings</h3>
+
+<p>Keyboard navigation and screen reader navigation followed the same general pattern across all combinations tested. The only exception to continuing from the previous location in Versions A and C was Safari in Version A, where both forms of navigation returned the user to the beginning of the page.</p>
+
+<ul>
+  <li>Losing keyboard focus does not necessarily mean losing the user's navigation position.</li>
+  <li>Safari behaves differently when focus is explicitly removed using <code>blur()</code> compared with when the focused element is removed from the page.</li>
+  <li>Deliberately moving focus to the new heading produces consistent results across all tested combinations.</li>
+  <li>A screen reader may announce nothing meaningful when focus is lost, even if subsequent navigation works as expected.</li>
+</ul>
+
+<h3>What this means for accessibility testing</h3>
+<p>Do not assume that focus has been managed correctly just because the next Tab press or screen reader navigation command works as expected.</p>
+
+<p>Check what happens immediately after an interaction as well as what happens when the user continues navigating. Static automated accessibility scans alone cannot establish whether these changes in focus and screen reader announcements are appropriate.</p>
+
+<p>When an interaction would otherwise leave the user without meaningful focus, retain or move focus to a logical location, such as the original button (if it still exists), the new content or another appropriate element. Moving focus to newly revealed content is not necessary for every disclosure.</p>
+
+<h3>Further testing</h3>
+
+<ul>
+  <li>JAWS with Chrome and Edge.</li>
+  <li>VoiceOver on iOS.</li>
+  <li>TalkBack with Chrome on Android.</li>
+</ul>
+
+<div class="note">
+  <p><strong>Note:</strong> The blue tracker is a model of the browser’s Tab starting point, not a direct measurement. Compare its prediction with the actual focus location after pressing Tab.</p>
+</div>
+
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+
+<script>
+// ----- Demo behaviour -----
+document.getElementById('a-btn').addEventListener('click', () => {
+  document.getElementById('a-content').hidden = false;
+  document.activeElement.blur();               // and nothing else
+});
+document.getElementById('b-btn').addEventListener('click', () => {
+  document.getElementById('b-content').hidden = false;
+  document.activeElement.blur();               // same blur() as Version A...
+  document.getElementById('b-heading').focus(); // ...but focus is sent somewhere
+});
+document.getElementById('c-btn').addEventListener('click', (e) => {
+  document.getElementById('c-content').hidden = false;
+  e.currentTarget.remove();                     // focused element vanishes
+});
+document.getElementById('reset-btn').addEventListener('click', () => location.reload());
+// Dummy links (href="#") shouldn't jump to the top
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('a[href="#"]')) e.preventDefault();
+});
+</script>
+
+<script>
+// ----- Focus and Tab starting point tracker -----
+(function () {
+  const RED = '#d00000', BLUE = '#1565c0';
+
+  function makeBox(color, label, pad, labelAtBottom) {
+    const box = document.createElement('div');
+    box.setAttribute('data-tracker', '');
+    box.setAttribute('aria-hidden', 'true');
+    box.dataset.pad = pad;
+    Object.assign(box.style, {
+      position: 'fixed', pointerEvents: 'none', zIndex: 2147483646, display: 'none',
+      border: '3px solid ' + color, boxSizing: 'border-box', borderRadius: '4px'
+    });
+    const tag = document.createElement('span');
+    tag.textContent = label;
+    Object.assign(tag.style, {
+      position: 'absolute', left: '-3px', background: color, color: '#fff',
+      font: '600 11px/1.4 system-ui, sans-serif', padding: '0 4px', whiteSpace: 'nowrap',
+      [labelAtBottom ? 'bottom' : 'top']: '-17px'
+    });
+    box.appendChild(tag);
+    document.body.appendChild(box);
+    return box;
+  }
+  const focusBox = makeBox(RED, 'focus', 2, false);
+  const startBox = makeBox(BLUE, 'Tab starts here', 7, true);
+
+  // --- The model of where the next Tab press starts ---
+  let sp = null;
+  function setSP(el) { sp = el; }
+  // Focus moving somewhere moves the starting point with it
+  document.addEventListener('focusin', (e) => setSP(e.target), true);
+  // Clicking moves it to where you clicked, even on non-focusable content
+  document.addEventListener('mousedown', (e) => {
+    if (e.target instanceof Element && !e.target.closest('[data-tracker]')) setSP(e.target);
+  }, true);
+  // In-page links move it to the target, even when the target can't take focus
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!id) return;
+    setTimeout(() => {
+      const t = document.getElementById(id);
+      if (t && document.activeElement !== t) setSP(t);
+    }, 0);
+  });
+  // Removal leaves the starting point where the element used to be. The
+  // mutation record carries that position: previousSibling is the node that sat
+  // immediately before the removed one. Falling back to the parent instead is
+  // only right when there was no previous sibling, and it is wrong outright
+  // when the parent was removed too, which sends the starting point to the top
+  // of the page.
+  new MutationObserver((records) => {
+    for (const rec of records) {
+      for (const removed of rec.removedNodes) {
+        if (!sp) continue;
+        if (removed !== sp && !(removed.contains && removed.contains(sp))) continue;
+        let prev = rec.previousSibling;
+        while (prev && prev.nodeType !== 1) prev = prev.previousSibling;
+        sp = prev && prev.isConnected ? prev
+           : (rec.target && rec.target.isConnected ? rec.target : document.body);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  // Note: nothing here reacts to blur(), because blur() doesn't move the starting point.
+
+  // --- Drawing ---
+  function place(box, el) {
+    if (!el || el === document.body || el === document.documentElement || !el.isConnected) { box.style.display = 'none'; return; }
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) { box.style.display = 'none'; return; }
+    const pad = +box.dataset.pad;
+    Object.assign(box.style, {
+      display: 'block', left: (r.left - pad) + 'px', top: (r.top - pad) + 'px',
+      width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px'
+    });
+  }
+  (function frame() {
+    place(focusBox, document.activeElement);
+    place(startBox, sp);
+    requestAnimationFrame(frame);
+  })();
+
+  // --- Self-check: compare the prediction with what Tab actually did ---
+  // The blue box is a model, so it can be wrong. Safari moves the starting
+  // point on blur() where other browsers leave it, and a positive tabindex
+  // reorders the sequence in a way this plain DOM-order walk ignores. Rather
+  // than quietly mispredict, check every Tab press and say when it misses.
+  const verdict = document.createElement('div');
+  verdict.setAttribute('data-tracker', '');
+  // aria-hidden, and deliberately not a live region. This page is used for
+  // screen reader testing, so anything that announces itself would land in the
+  // middle of the test being run and change its result.
+  verdict.setAttribute('aria-hidden', 'true');
+  Object.assign(verdict.style, {
+    position: 'fixed', left: '12px', bottom: '12px', zIndex: 2147483646,
+    maxWidth: 'min(460px, calc(100vw - 24px))', display: 'none',
+    background: '#1a1a1a', color: '#fff', padding: '10px 12px',
+    font: '400 13px/1.5 system-ui, sans-serif', borderRadius: '6px',
+    boxShadow: '0 2px 12px rgba(0,0,0,.4)', pointerEvents: 'none'
+  });
+  document.body.appendChild(verdict);
+
+  const FOCUSABLE = 'a[href],area[href],button,input,select,textarea,summary,iframe,[contenteditable],[tabindex]';
+
+  function tabbables() {
+    return [...document.querySelectorAll(FOCUSABLE)].filter((e) => {
+      if (e.closest('[data-tracker]')) return false;
+      if (e.disabled || e.matches(':disabled')) return false;
+      if (e.closest('[inert]')) return false;
+      if (e.tabIndex < 0) return false;
+      const r = e.getBoundingClientRect();
+      if (!r.width && !r.height) return false;
+      return getComputedStyle(e).visibility !== 'hidden';
+    });
+  }
+
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  // Name it the way a person would recognise it. A link whose content is an
+  // image has no text of its own, so fall back the way the accessible name
+  // does: aria-label, then the image's alt, then a value.
+  function describe(el) {
+    if (!el) return 'nothing';
+    const tag = el.tagName.toLowerCase();
+    let text = (el.textContent || '').trim();
+    if (!text) text = el.getAttribute('aria-label') || '';
+    if (!text) {
+      const img = el.querySelector && el.querySelector('img[alt]');
+      if (img) text = img.getAttribute('alt') || '';
+    }
+    if (!text) text = el.value || '';
+    text = text.replace(/\s+/g, ' ').trim().slice(0, 34);
+    return text ? tag + ' \u201c' + esc(text) + '\u201d' : esc(tag + (el.id ? '#' + el.id : ''));
+  }
+
+  // The same walk the blue box implies: the next tabbable after the starting
+  // point in document order, or the previous one for Shift + Tab.
+  function predict(backwards) {
+    const list = tabbables();
+    if (!sp || !sp.isConnected) return backwards ? null : (list[0] || null);
+    if (backwards) {
+      const before = list.filter((e) => sp.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
+      return before[before.length - 1] || null;
+    }
+    return list.find((e) => sp.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+  }
+
+  let pending = null;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    pending = { predicted: predict(e.shiftKey), backwards: e.shiftKey };
+  }, true);
+
+  document.addEventListener('keyup', (e) => {
+    if (e.key !== 'Tab' || !pending) return;
+    const p = pending;
+    pending = null;
+    const active = document.activeElement;
+    const landed = (active && active !== document.body && active !== document.documentElement) ? active : null;
+    const key = p.backwards ? 'Shift + Tab' : 'Tab';
+    let html;
+
+    if (!landed) {
+      html = '<b style="color:#ffd27f">Focus left the page.</b> ' + key +
+             ' moved out of the document, so there is nothing to compare.';
+    } else if (landed === p.predicted) {
+      html = '<b style="color:#8bd98b">Prediction held.</b> ' + key + ' went to ' +
+             describe(landed) + ', which is where the blue box pointed.';
+    } else {
+      const list = tabbables();
+      const atTop = list.length > 0 && landed === list[0];
+      // A positive tabindex reorders the real sequence, so a miss here is the
+      // model's DOM-order walk being wrong rather than the starting point
+      // having moved. Worth separating, because the fix is a different one.
+      const positives = [...document.querySelectorAll('[tabindex]')]
+        .some((e) => e.tabIndex > 0 && !e.closest('[data-tracker]'));
+      let why;
+      if (positives) {
+        why = ' This page uses a positive tabindex somewhere, which reorders the real sequence. This model walks the page in document order, so it cannot follow that.';
+      } else if (atTop) {
+        why = ' That is the first item on the page, so the starting point had gone back to the top.';
+      } else {
+        why = ' So the starting point was somewhere before that, not where the blue box was.';
+      }
+      html = '<b style="color:#ff9b8a">Prediction missed.</b> The blue box expected ' +
+             describe(p.predicted) + ', but ' + key + ' went to ' + describe(landed) + '.' + why;
+    }
+    verdict.innerHTML = html;
+    verdict.style.display = 'block';
+  }, true);
+})();
+</script>
+
+</body>
+</html>

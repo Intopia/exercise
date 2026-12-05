@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing aria-hidden on the body element</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing <code>aria-hidden</code> on the body element</h1>
+
+<p>Putting <code>aria-hidden="true"</code> on the <code>&lt;body&gt;</code> element looks like it should hide the whole page from screen readers. This exercise tests whether it does. It uses two pages: a test page with the attribute on the <code>&lt;body&gt;</code>, and a control page that is identical but has no attribute.</p>
+
+<div class="note">
+  <p><strong>Short answer:</strong> in the browser and screen reader combinations tested, nothing is hidden. Browsers now ignore <code>aria-hidden="true"</code> on the <code>&lt;body&gt;</code> element. Automated tools such as axe-core still report the page as failing.</p>
+</div>
+
+
+<!-- section -->
+
+
+<h2>1. The two test pages</h2>
+
+<p>Open both pages and run the same four checks on each, then compare. The only difference between them is the attribute on the <code>&lt;body&gt;</code>.</p>
+
+<div class="example">
+  <ul>
+    <li><a href="body-hidden-test.html">Test page: <code>aria-hidden="true"</code> on the body</a></li>
+    <li><a href="body-hidden-control.html">Control page: no <code>aria-hidden</code></a></li>
+  </ul>
+</div>
+
+<p>On each page:</p>
+
+<ol>
+  <li>Read the page from the top, such as with VO + Right Arrow, or the Down Arrow in NVDA.</li>
+  <li>Press Tab to move through the links, button and field.</li>
+  <li>Open the list of headings and links, such as the VoiceOver rotor, or NVDA + F7.</li>
+  <li>Jump between headings, such as VO + Command + H, or H in NVDA.</li>
+</ol>
+
+<details>
+  <summary>HTML markup</summary>
+<pre><code>&lt;body <span class="highlight">aria-hidden="true"</span>&gt;
+  &lt;!-- the whole page --&gt;
+&lt;/body&gt;</code></pre>
+</details>
+
+
+<!-- section -->
+
+
+<h2>2. Results</h2>
+
+<p>The test page and the control page were checked with Chrome's accessibility tree and with three browser and screen reader combinations.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Tested with</th>
+      <th scope="col">Test page</th>
+      <th scope="col">Control page</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Chrome accessibility tree</th>
+      <td>Nothing hidden</td>
+      <td>Nothing hidden</td>
+    </tr>
+    <tr>
+      <th scope="row">VoiceOver with Chrome</th>
+      <td>Read as normal</td>
+      <td>Read as normal</td>
+    </tr>
+    <tr>
+      <th scope="row">VoiceOver with Safari</th>
+      <td>Read as normal, with all headings and links reachable</td>
+      <td>Read as normal, with all headings and links reachable</td>
+    </tr>
+    <tr>
+      <th scope="row">NVDA with Firefox</th>
+      <td>Read as normal</td>
+      <td>Read as normal</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <p><strong>Expected result:</strong> the two pages behave the same in every combination. A page with <code>aria-hidden="true"</code> on the body is not empty or silent for screen reader users.</p>
+</div>
+
+<p>Voice Control and Dragon were not tested separately. They use the same accessibility tree from the browser, and the browser has already ignored the attribute, so they are expected to behave the same way.</p>
+
+
+<!-- section -->
+
+
+<h2>3. Why nothing is hidden</h2>
+
+<p>The attribute never reaches the screen reader. The browser drops it before it builds the accessibility tree that it passes to the platform accessibility API. That is why Chrome's tree was identical for both pages, and why every screen reader read them the same.</p>
+
+<p>This is deliberate, and recent. The ARIA specification now says:</p>
+
+<blockquote>
+  <p>To prevent authors erroneously hiding entire window-rendered documents only to those using assistive technology, user agents MUST NOT expose the hidden state to assistive technologies if it is specified on the root element or the host language element that represents the contents of the primary document in view.</p>
+</blockquote>
+
+<p>The change came from <a href="https://github.com/w3c/aria/pull/1880" class="external">a pull request to the ARIA specification<span class="sr-only"> (external site)</span></a> by Scott O&rsquo;Hara, opened in March 2023 and merged in December 2024. Browsers have followed:</p>
+
+<ul>
+  <li><strong>Firefox:</strong> <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1880578" class="external">bug 1880578<span class="sr-only"> (external site)</span></a> is marked resolved and fixed.</li>
+  <li><strong>Safari (WebKit):</strong> <a href="https://bugs.webkit.org/show_bug.cgi?id=269523" class="external">bug 269523<span class="sr-only"> (external site)</span></a> was reported in February 2024 and committed in April 2024.</li>
+  <li><strong>Chrome:</strong> no matching change was found, but the test shows the same behaviour.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2>4. Axe still reports the test page</h2>
+
+<p>Automated tools have not caught up. axe-core fails the test page on four rules, and passes the control page.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Rule</th>
+      <th scope="col">Impact in axe-core</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row"><code>aria-hidden-body</code></th>
+      <td>Critical</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>aria-hidden-focus</code></th>
+      <td>Serious</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>landmark-one-main</code></th>
+      <td>Moderate</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>page-has-heading-one</code></th>
+      <td>Moderate</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Axe still treats the page as hidden, so it reports a missing main landmark and heading level 1, and focusable elements inside a hidden area. The critical impact on <code>aria-hidden-body</code> assumes the page is silent for screen reader users, which the results above do not show. The mismatch has been raised as <a href="https://github.com/dequelabs/axe-core/issues/5593" class="external">axe-core issue 5593<span class="sr-only"> (external site)</span></a>.</p>
+
+<p>For test cases showing how axe-core treats this rule, including capital letters, the <code>&lt;html&gt;</code> element and <code>inert</code>, see <a href="testing-axe-rule-aria-hidden-body.html">Testing the axe rule <code>aria-hidden-body</code></a>.</p>
+
+
+<!-- section -->
+
+
+<h2>5. What this means for testing</h2>
+
+<ul>
+  <li><strong>Check the impact before rating severity.</strong> The "page seems empty" impact does not happen in the combinations tested, so a critical rating may overstate it.</li>
+  <li><strong>Still remove the attribute.</strong> Older browsers and screen readers could hide the whole page, and behaviour could change again. The attribute does nothing useful on the body.</li>
+  <li><strong>Expect the issue to keep appearing.</strong> Axe will keep failing the page until it is updated.</li>
+</ul>
+
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+</main>
+</body>
+</html>

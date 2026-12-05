@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hiding tiny iframes: Tab and screen reader test</title>
+  <meta name="description" content="Test whether tiny iframes can be hidden from keyboard and screen reader users, using no name, title, aria-label, aria-hidden and tabindex.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+    html { scroll-padding-top: 4rem; }
+
+    iframe { width: 40px; height: 20px; border: 2px dashed #c03c0c; vertical-align: middle; margin: 0 .5rem; }
+    iframe.wide { width: 160px; height: 40px; }
+
+    @media (prefers-color-scheme: dark) {
+      iframe { border-color: #ff9d70; }
+    }
+
+    #status { position: sticky; top: 0; background: #1d1d1f; color: #fff; padding: .5rem .75rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<main>
+
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Hiding tiny iframes: Tab and screen reader test</h1>
+
+<p>Each section has a tiny iframe between two buttons. The iframes have a dashed border so you can see them. Examples 1 to 5 each hold a small page with just the text "Tracking frame", and nothing interactive. Examples 6 and 7 hold a link.</p>
+
+<p>To test, Tab from the "Before" button in each section, and check whether focus lands on the iframe before reaching the "After" button. With a screen reader, also listen for what's announced, and read through the page to check whether the iframe is found.</p>
+
+<div class="note note-warning">
+  <h2 class="h3">Expected axe-core failures</h2>
+  <p>axe-core reports failures on examples 4 to 7, where the iframe is hidden with <code>aria-hidden="true"</code>. Example 1 also fails because the iframe has no name. These failures are expected, because the page is testing what happens when an iframe is hidden.</p>
+</div>
+
+<p id="status" aria-live="off">Focus: nothing yet</p>
+
+
+<!-- section -->
+
+
+<h2>1. <code>&lt;iframe&gt;</code> with no name</h2>
+
+<div class="example">
+  <button type="button">Before 1</button>
+  <iframe id="f1" srcdoc="<p>Tracking frame</p>"></iframe>
+  <button type="button">After 1</button>
+</div>
+
+<pre><code>&lt;iframe id="f1" srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>2. <code>&lt;iframe&gt;</code> with <code>title</code></h2>
+
+<div class="example">
+  <button type="button">Before 2</button>
+  <iframe id="f2" title="Tracking frame two" srcdoc="<p>Tracking frame</p>"></iframe>
+  <button type="button">After 2</button>
+</div>
+
+<pre><code>&lt;iframe id="f2" <span class="highlight">title="Tracking frame two"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>3. <code>&lt;iframe&gt;</code> with <code>aria-label</code></h2>
+
+<div class="example">
+  <button type="button">Before 3</button>
+  <iframe id="f3" aria-label="Tracking frame three" srcdoc="<p>Tracking frame</p>"></iframe>
+  <button type="button">After 3</button>
+</div>
+
+<pre><code>&lt;iframe id="f3" <span class="highlight">aria-label="Tracking frame three"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>4. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code></h2>
+
+<div class="example">
+  <button type="button">Before 4</button>
+  <iframe id="f4" aria-hidden="true" srcdoc="<p>Tracking frame</p>"></iframe>
+  <button type="button">After 4</button>
+</div>
+
+<pre><code>&lt;iframe id="f4" <span class="highlight">aria-hidden="true"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>5. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code></h2>
+
+<div class="example">
+  <button type="button">Before 5</button>
+  <iframe id="f5" aria-hidden="true" tabindex="-1" srcdoc="<p>Tracking frame</p>"></iframe>
+  <button type="button">After 5</button>
+</div>
+
+<pre><code>&lt;iframe id="f5" <span class="highlight">aria-hidden="true"</span> <span class="highlight">tabindex="-1"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>6. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code>, with a link inside</h2>
+
+<div class="example">
+  <button type="button">Before 6</button>
+  <iframe id="f6" aria-hidden="true" class="wide" srcdoc="<a href='#'>Hidden link</a>"></iframe>
+  <button type="button">After 6</button>
+</div>
+
+<pre><code>&lt;iframe id="f6" <span class="highlight">aria-hidden="true"</span> srcdoc="&lt;a href='#'&gt;Hidden link&lt;/a&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<!-- section -->
+
+
+<h2>7. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code>, with a link inside</h2>
+
+<div class="example">
+  <button type="button">Before 7</button>
+  <iframe id="f7" aria-hidden="true" tabindex="-1" class="wide" srcdoc="<a href='#'>Hidden link</a>"></iframe>
+  <button type="button">After 7</button>
+</div>
+
+<pre><code>&lt;iframe id="f7" <span class="highlight">aria-hidden="true"</span> <span class="highlight">tabindex="-1"</span> srcdoc="&lt;a href='#'&gt;Hidden link&lt;/a&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<script>
+  // Shows which element has focus, including when focus is inside an iframe.
+  // Useful because focus inside an iframe can be hard to see.
+  var statusEl = document.getElementById('status');
+  setInterval(function () {
+    var el = document.activeElement;
+    var text;
+    if (el && el.tagName === 'IFRAME') {
+      var inner = null;
+      try { inner = el.contentDocument.activeElement; } catch (e) {}
+      text = 'Focus: inside iframe ' + el.id.replace('f', '') +
+        (inner && inner.tagName === 'A' ? ', on the link "' + inner.textContent + '"' : '');
+    } else if (el && el.tagName === 'BUTTON') {
+      text = 'Focus: "' + el.textContent + '" button';
+    } else {
+      text = 'Focus: nothing in particular';
+    }
+    if (statusEl.textContent !== text) statusEl.textContent = text;
+  }, 150);
+</script>
+
+</body>
+</html>
+
