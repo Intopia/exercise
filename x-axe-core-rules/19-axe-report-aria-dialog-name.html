@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>axe report: Testing the axe rule aria-dialog-name</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem; color: #1d1d1f; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+  code { font-size: .85rem; word-break: break-word; }
+  h2 { border-top: 3px solid #1d1d1f; padding-top: 1rem; margin-top: 2.5rem; }
+</style></head><body>
+<h1>axe report</h1>
+<ul>
+  <li>Page: <a href="https://intopia.github.io/exercise/testing-axe-rule-aria-dialog-name.html">Testing the axe rule aria-dialog-name</a></li>
+  <li>Run: 06/12/2026, 10:43:46</li>
+  <li>axe-core 4.14.0</li>
+  <li>Rules passed: 41. Rules not applicable: 49.</li>
+</ul>
+<h2>Fails (14)</h2><h3>aria-allowed-role: ARIA role should be appropriate for the element (1)</h3>
+        <p>Impact: minor. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;fieldset role=&quot;dialog&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/fieldset&gt;</code></td><td><code>fieldset</code></td><td>ARIA role dialog is not allowed for given element</td></tr></tbody></table><h3>aria-dialog-name: ARIA dialog and alertdialog nodes should have an accessible name (11)</h3>
+        <p>Impact: serious. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;div role=&quot;dialog&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[data-case=&quot;a1&quot;] &gt; div[role=&quot;dialog&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>2</td><td><code>&lt;div role=&quot;alertdialog&quot;&gt;
+  &lt;h4&gt;Session expiring&lt;/h4&gt;
+  &lt;p&gt;You'll be signed out in 2 minutes.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[data-case=&quot;a2&quot;] &gt; div[role=&quot;alertdialog&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>3</td><td><code>&lt;div role=&quot;dialog&quot; aria-label=&quot;&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-label=&quot;&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>4</td><td><code>&lt;div role=&quot;dialog&quot; aria-label=&quot;   &quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-label=&quot;   &quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>5</td><td><code>&lt;div role=&quot;dialog&quot; title=&quot;&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[title=&quot;&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has an empty title attribute</td></tr><tr><td>6</td><td><code>&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;a6-headng&quot;&gt;
+  &lt;h4 id=&quot;a6-heading&quot;&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-labelledby=&quot;a6-headng&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>7</td><td><code>&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;a7-heading&quot;&gt;
+  &lt;h4 id=&quot;a7-heading&quot;&gt;&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-labelledby=&quot;a7-heading&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>8</td><td><code>&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;a8-heading&quot;&gt;
+  &lt;h4 id=&quot;a8-heading&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Delete file?&lt;/span&gt;&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-labelledby=&quot;a8-heading&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>9</td><td><code>&lt;div role=&quot;dialog&quot; aria-describedby=&quot;a9-desc&quot;&gt;
+  &lt;p id=&quot;a9-desc&quot;&gt;Delete file? This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-describedby=&quot;a9-desc&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>10</td><td><code>&lt;div role=&quot;dialog&quot;&gt;
+  &lt;h4 aria-label=&quot;Delete file&quot;&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[data-case=&quot;a10&quot;] &gt; div[role=&quot;dialog&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>11</td><td><code>&lt;dialog open=&quot;&quot; role=&quot;dialog&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/dialog&gt;</code></td><td><code>div[data-case=&quot;a11&quot;] &gt; dialog[open=&quot;&quot;]</code></td><td>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr></tbody></table><h3>empty-heading: Headings should not be empty (2)</h3>
+        <p>Impact: minor. <a href="https://dequeuniversity.com/rules/axe/4.14/empty-heading?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;h4 id=&quot;a7-heading&quot;&gt;&lt;/h4&gt;</code></td><td><code>#a7-heading</code></td><td>Element does not have text that is visible to screen readers<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr><tr><td>2</td><td><code>&lt;h4 id=&quot;a8-heading&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Delete file?&lt;/span&gt;&lt;/h4&gt;</code></td><td><code>#a8-heading</code></td><td>Element does not have text that is visible to screen readers<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute</td></tr></tbody></table>
+<h2>Needs review (2)</h2><h3>aria-hidden-focus: ARIA hidden element must not be focusable or contain focusable elements (1)</h3>
+        <p>Impact: serious. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;div role=&quot;dialog&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+  &lt;button type=&quot;button&quot;&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-hidden=&quot;true&quot;][role=&quot;dialog&quot;]</code></td><td>Check that focusable elements are not tabbable in the current state</td></tr></tbody></table><h3>aria-valid-attr-value: ARIA attributes must conform to valid values (1)</h3>
+        <p>Impact: critical. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;a6-headng&quot;&gt;
+  &lt;h4 id=&quot;a6-heading&quot;&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can't be undone.&lt;/p&gt;
+&lt;/div&gt;</code></td><td><code>div[aria-labelledby=&quot;a6-headng&quot;]</code></td><td>ARIA attribute element ID does not exist on the page: aria-labelledby=&quot;a6-headng&quot;</td></tr></tbody></table>
+</body></html>
