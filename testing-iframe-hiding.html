@@ -38,13 +38,24 @@
 
 <h1>Hiding tiny iframes: Tab and screen reader test</h1>
 
-<p>Each section has a tiny iframe between two buttons. The iframes have a dashed border so you can see them. Examples 1 to 5 each hold a small page with just the text "Tracking frame", and nothing interactive. Examples 6 and 7 hold a link.</p>
+<p>Each section has a tiny iframe between two buttons. The iframes have a dashed border so you can see them. Examples 1 to 4 and 6 each hold a small page with just the text "Tracking frame", and nothing interactive. Examples 5 and 7 hold a link.</p>
 
 <p>To test, Tab from the "Before" button in each section, and check whether focus lands on the iframe before reaching the "After" button. With a screen reader, also listen for what's announced, and read through the page to check whether the iframe is found.</p>
 
-<div class="note note-warning">
-  <h2 class="h3">Expected axe-core failures</h2>
-  <p>axe-core reports failures on examples 4 to 7, where the iframe is hidden with <code>aria-hidden="true"</code>. Example 1 also fails because the iframe has no name. These failures are expected, because the page is testing what happens when an iframe is hidden.</p>
+<p>"Recommended" and "poor practice" here refer to hiding an iframe from keyboard and screen reader users. An iframe with a name, as in examples 2 and 3, is the right choice when the iframe should be found.</p>
+
+<div class="status status-good">
+  <p><strong>Simplest approach:</strong> to hide an iframe from keyboard and screen reader users, add <code>aria-hidden="true"</code> and <code>tabindex="-1"</code>. See <a href="#example-6">example 6</a> and <a href="#example-7">example 7</a>.</p>
+</div>
+
+<div class="note">
+  <p><strong>Hidden iframes do not need a name.</strong> <code>aria-hidden="true"</code> removes the iframe from the accessibility tree, so assistive technology never announces it. Examples 4 to 7 have no <code>title</code> or <code>aria-label</code> for that reason.</p>
+</div>
+
+<div class="note">
+  <h2 class="h3">Expected axe-core results</h2>
+  <p>axe-core 4.14.0 reports one failure: example 1, because the iframe has no name (<code>frame-title</code>). It also marks examples 1 to 3 as needing review, because it cannot test inside the frames (<code>frame-tested</code>). Examples 4 to 7 are not reported.</p>
+  <p><strong>Examples 4 and 5 are not reported, even though focus can still move into the iframe.</strong> A clean axe-core result does not show that an iframe is hidden from keyboard users. Check this by tabbing.</p>
 </div>
 
 <p id="status" aria-live="off">Focus: nothing yet</p>
@@ -63,6 +74,10 @@
 
 <pre><code>&lt;iframe id="f1" srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The iframe has no name.</p>
+</div>
+
 
 <!-- section -->
 
@@ -76,6 +91,10 @@
 </div>
 
 <pre><code>&lt;iframe id="f2" <span class="highlight">title="Tracking frame two"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> While the iframe has a name from <code>title</code>, focus can still move into the iframe.</p>
+</div>
 
 
 <!-- section -->
@@ -91,6 +110,10 @@
 
 <pre><code>&lt;iframe id="f3" <span class="highlight">aria-label="Tracking frame three"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> While the iframe has a name from <code>aria-label</code>, focus can still move into the iframe.</p>
+</div>
+
 
 <!-- section -->
 
@@ -105,39 +128,51 @@
 
 <pre><code>&lt;iframe id="f4" <span class="highlight">aria-hidden="true"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Uses <code>aria-hidden="true"</code> only, so focus can still move into the iframe.</p>
+</div>
+
 
 <!-- section -->
 
 
-<h2>5. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code></h2>
+<h2>5. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code>, with a link inside</h2>
 
 <div class="example">
   <button type="button">Before 5</button>
-  <iframe id="f5" aria-hidden="true" tabindex="-1" srcdoc="<p>Tracking frame</p>"></iframe>
+  <iframe id="f5" aria-hidden="true" class="wide" srcdoc="<a href='#'>Hidden link</a>"></iframe>
   <button type="button">After 5</button>
 </div>
 
-<pre><code>&lt;iframe id="f5" <span class="highlight">aria-hidden="true"</span> <span class="highlight">tabindex="-1"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+<pre><code>&lt;iframe id="f5" <span class="highlight">aria-hidden="true"</span> srcdoc="&lt;a href='#'&gt;Hidden link&lt;/a&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Uses <code>aria-hidden="true"</code> only, so focus can still move into the iframe.</p>
+</div>
 
 
 <!-- section -->
 
 
-<h2>6. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code>, with a link inside</h2>
+<h2 id="example-6">6. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code></h2>
 
 <div class="example">
   <button type="button">Before 6</button>
-  <iframe id="f6" aria-hidden="true" class="wide" srcdoc="<a href='#'>Hidden link</a>"></iframe>
+  <iframe id="f6" aria-hidden="true" tabindex="-1" srcdoc="<p>Tracking frame</p>"></iframe>
   <button type="button">After 6</button>
 </div>
 
-<pre><code>&lt;iframe id="f6" <span class="highlight">aria-hidden="true"</span> srcdoc="&lt;a href='#'&gt;Hidden link&lt;/a&gt;"&gt;&lt;/iframe&gt;</code></pre>
+<pre><code>&lt;iframe id="f6" <span class="highlight">aria-hidden="true"</span> <span class="highlight">tabindex="-1"</span> srcdoc="&lt;p&gt;Tracking frame&lt;/p&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> Uses <code>aria-hidden="true"</code> and <code>tabindex="-1"</code> so focus does not move into the iframe.</p>
+</div>
 
 
 <!-- section -->
 
 
-<h2>7. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code>, with a link inside</h2>
+<h2 id="example-7">7. <code>&lt;iframe&gt;</code> with <code>aria-hidden="true"</code> and <code>tabindex="-1"</code>, with a link inside</h2>
 
 <div class="example">
   <button type="button">Before 7</button>
@@ -146,6 +181,10 @@
 </div>
 
 <pre><code>&lt;iframe id="f7" <span class="highlight">aria-hidden="true"</span> <span class="highlight">tabindex="-1"</span> srcdoc="&lt;a href='#'&gt;Hidden link&lt;/a&gt;"&gt;&lt;/iframe&gt;</code></pre>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> Uses <code>aria-hidden="true"</code> and <code>tabindex="-1"</code> so focus does not move into the iframe.</p>
+</div>
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
