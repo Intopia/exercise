@@ -69,6 +69,10 @@
 
 <p>The test page and the control page were checked with Chrome's accessibility tree and with three browser and screen reader combinations.</p>
 
+<div class="note">
+  <p><strong>Expected result:</strong> the two pages behave the same in every combination. A page with <code>aria-hidden="true"</code> on the body is not empty or silent for screen reader users.</p>
+</div>
+
 <table>
   <thead>
     <tr>
@@ -101,10 +105,6 @@
   </tbody>
 </table>
 
-<div class="note">
-  <p><strong>Expected result:</strong> the two pages behave the same in every combination. A page with <code>aria-hidden="true"</code> on the body is not empty or silent for screen reader users.</p>
-</div>
-
 <p>Voice Control and Dragon were not tested separately. They use the same accessibility tree from the browser, and the browser has already ignored the attribute, so they are expected to behave the same way.</p>
 
 
@@ -121,13 +121,15 @@
   <p>To prevent authors erroneously hiding entire window-rendered documents only to those using assistive technology, user agents MUST NOT expose the hidden state to assistive technologies if it is specified on the root element or the host language element that represents the contents of the primary document in view.</p>
 </blockquote>
 
-<p>The change came from <a href="https://github.com/w3c/aria/pull/1880" class="external">a pull request to the ARIA specification<span class="sr-only"> (external site)</span></a> by Scott O&rsquo;Hara, opened in March 2023 and merged in December 2024. Browsers have followed:</p>
+<p>The change came from <a href="https://github.com/w3c/aria/pull/1880" class="external">a pull request to the ARIA specification<span class="sr-only"> (external site)</span></a> by Scott O&rsquo;Hara, opened in March 2023 and merged in December 2024. Browsers did not wait for the merge, and started implementing it in 2024:</p>
 
 <ul>
   <li><strong>Firefox:</strong> <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1880578" class="external">bug 1880578<span class="sr-only"> (external site)</span></a> is marked resolved and fixed.</li>
   <li><strong>Safari (WebKit):</strong> <a href="https://bugs.webkit.org/show_bug.cgi?id=269523" class="external">bug 269523<span class="sr-only"> (external site)</span></a> was reported in February 2024 and committed in April 2024.</li>
-  <li><strong>Chrome:</strong> no matching change was found, but the test shows the same behaviour.</li>
+  <li><strong>Chrome:</strong> <a href="https://issues.chromium.org/issues/325302202" class="external">bug 325302202<span class="sr-only"> (external site)</span></a> was reported in February 2024. <a href="https://chromium.googlesource.com/chromium/src/+/efc2af33b3b596824d72bd579321c10421d87cb3" class="external">The fix<span class="sr-only"> (external site)</span></a> was committed in May 2024 and ignores <code>aria-hidden</code> on the <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code> elements.</li>
 </ul>
+
+<p>The rule only applies to the primary document. During the Chrome change, a reviewer noted that <code>aria-hidden</code> is still allowed on the <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code> of a document inside an iframe.</p>
 
 
 <!-- section -->
@@ -135,7 +137,7 @@
 
 <h2>4. Axe still reports the test page</h2>
 
-<p>Automated tools have not caught up. axe-core fails the test page on four rules, and passes the control page.</p>
+<p>Automated tools have not caught up. axe-core 4.14.0 fails the test page on four rules, and passes the control page. See the <a href="x-axe-core-rules/axe-report-aria-hidden-body01.html">axe report for the test page</a> and the <a href="x-axe-core-rules/axe-report-aria-hidden-body02.html">axe report for the control page</a>.</p>
 
 <table>
   <thead>
