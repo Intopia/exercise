@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing required on checkbox groups - Intopia</title>
-  <meta name="description" content="Test ways to mark a checkbox group as at least one required, comparing aria-required and required on the group or checkboxes with text in the name or a hint.">
+  <title>Testing required on checkbox groups</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
+h2 {
+  font-size: 1.75rem;
+  margin: 7rem 0 1rem;
+}
+
 h3 {
   margin: 3rem 0 1rem;
 }
 
-.note-extra {
-  margin-top: 4rem;
+.example {
+  margin: 1em 0;
 }
 
 .example h4 {
@@ -54,11 +57,25 @@ h3 {
   <p><strong>Simplest approach:</strong> for any group of checkboxes or radios, add the requirement to the <a href="#recommended-name">group's name</a>, or add it as a <a href="#recommended-hint">hint</a>.</p>
 </div>
 
+<p>Every example has a coloured box below it showing how to read it:</p>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> not allowed by the HTML or ARIA specifications.</p>
+</div>
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> the approach to use.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>1. Requirement as text outside the group</h2>
+
+<p>The requirement is written in the visible text outside the group.</p>
 
 <!-- sub-section -->
 
@@ -85,10 +102,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Nothing associates the paragraph with the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code><span class="highlight">&lt;p&gt;Required: Choose at least one pet.&lt;/p&gt;</span>
@@ -109,11 +122,17 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Nothing associates the paragraph with the group.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>2. <code>aria-required</code> on the container</h2>
+
+<p><code>aria-required</code> is not supported on the <code>group</code> role, which <code>fieldset</code> has implicitly.</p>
 
 <!-- sub-section -->
 
@@ -139,10 +158,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role, which <code>fieldset</code> has implicitly.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-required="true"</span>&gt;
@@ -162,6 +177,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role, which <code>fieldset</code> has implicitly.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 2.2: On the <code>div</code> with <code>role="group"</code></h3>
@@ -170,7 +189,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c9-label" aria-required="true">
-    <h4 id="c9-label">Which pets do you have?</h4>
+    <p id="c9-label">Which pets do you have?</p>
     <div>
       <input type="checkbox" id="c9-dog" name="c9" value="dog">
       <label for="c9-dog">Dog</label>
@@ -186,14 +205,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c9-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;h4 id="c9-label"&gt;Which pets do you have?&lt;/h4&gt;
+  &lt;p id="c9-label"&gt;Which pets do you have?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c9-dog" name="c9" value="dog"&gt;
     &lt;label for="c9-dog"&gt;Dog&lt;/label&gt;
@@ -209,11 +224,17 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>3. <code>required</code> on the container</h2>
+
+<p><code>required</code> is an HTML attribute that is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
 
 <!-- sub-section -->
 
@@ -239,10 +260,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">required</span>&gt;
@@ -262,6 +279,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 3.2: On the <code>div</code> with <code>role="group"</code></h3>
@@ -270,7 +291,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c11-label" required>
-    <h4 id="c11-label">Which pets do you have?</h4>
+    <p id="c11-label">Which pets do you have?</p>
     <div>
       <input type="checkbox" id="c11-dog" name="c11" value="dog">
       <label for="c11-dog">Dog</label>
@@ -286,14 +307,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c11-label" <span class="highlight">required</span>&gt;
-  &lt;h4 id="c11-label"&gt;Which pets do you have?&lt;/h4&gt;
+  &lt;p id="c11-label"&gt;Which pets do you have?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c11-dog" name="c11" value="dog"&gt;
     &lt;label for="c11-dog"&gt;Dog&lt;/label&gt;
@@ -309,11 +326,21 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
+</div>
+
+<div class="status status-invalid">
+  <p><strong>None of these options is valid.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>4. Requirement on the checkboxes</h2>
+
+<p>Attributes on the checkboxes themselves. Each checkbox is its own control, so a requirement on a checkbox applies to that checkbox only.</p>
 
 <!-- sub-section -->
 
@@ -339,10 +366,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> It marks every checkbox as required, which implies all of them must be ticked.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -361,6 +384,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> It marks every checkbox as required, which implies all of them must be ticked.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -386,10 +413,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> It marks only that checkbox as required. It says nothing about the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -408,6 +431,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> It marks only that checkbox as required. It says nothing about the group.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -433,10 +460,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Native validation forces every checkbox to be ticked before the form submits.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -455,6 +478,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Native validation forces every checkbox to be ticked before the form submits.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -480,10 +507,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Native validation only forces that one checkbox to be ticked. It does not make the group require at least one.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -503,11 +526,21 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Native validation only forces that one checkbox to be ticked. It does not make the group require at least one.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>None of these options is good practice.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended-name">5. Requirement as text in the group's name</h2>
+
+<p>The requirement is written in the visible text as part of the group's name: the legend, or the labelling element.</p>
 
 <!-- sub-section -->
 
@@ -533,10 +566,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -556,6 +585,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 5.2: <code>div</code> with <code>role="group"</code></h3>
@@ -564,7 +597,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c4-label">
-    <h4 id="c4-label">Which pets do you have? (required)</h4>
+    <p id="c4-label">Which pets do you have? (required)</p>
     <div>
       <input type="checkbox" id="c4-dog" name="c4" value="dog">
       <label for="c4-dog">Dog</label>
@@ -580,14 +613,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c4-label"&gt;
-  &lt;h4 id="c4-label"&gt;Which pets do you have? <span class="highlight">(required)</span>&lt;/h4&gt;
+  &lt;p id="c4-label"&gt;Which pets do you have? <span class="highlight">(required)</span>&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c4-dog" name="c4" value="dog"&gt;
     &lt;label for="c4-dog"&gt;Dog&lt;/label&gt;
@@ -603,11 +632,17 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended-hint">6. Requirement as a hint</h2>
+
+<p>The requirement is a hint linked to the group with <code>aria-describedby</code>.</p>
 
 <!-- sub-section -->
 
@@ -634,10 +669,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="c6-hint"</span>&gt;
@@ -657,6 +688,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -683,10 +718,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c7-label" <span class="highlight">aria-describedby="c7-hint"</span>&gt;
@@ -706,6 +737,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>

@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing hints on radio groups - Intopia</title>
-  <meta name="description" content="Test ways to associate hints with radio groups, comparing unlinked text, hints in the legend and aria-describedby on radios, group or radiogroup.">
+  <title>Testing hints on radio groups</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
+h2 {
+  font-size: 1.75rem;
+  margin: 7rem 0 1rem;
+}
+
 h3 {
   margin: 3rem 0 1rem;
 }
 
-.note-extra {
-  margin-top: 4rem;
+.example {
+  margin: 1em 0;
 }
 
 .example h4 {
@@ -54,11 +57,25 @@ h3 {
   <p><strong>Simplest approach:</strong> link the hint to the group with <code>aria-describedby</code>. See the <a href="#recommended">recommended examples</a>.</p>
 </div>
 
+<p>Every example has a coloured box below it showing how to read it:</p>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> allowed, and does part of the job. The box says what it does and does not give you.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> the approach to use.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>1. Text with no association</h2>
+
+<p>The hint is visible, but nothing links it to the group.</p>
 
 <!-- sub-section -->
 
@@ -85,10 +102,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Nothing associates the hint with the group, so assistive technology users may not hear it.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -109,11 +122,17 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Nothing associates the hint with the group, so assistive technology users may not hear it.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>2. Hint as text in the group's name</h2>
+
+<p>The hint is written into the group's name: the legend, or the labelling element.</p>
 
 <!-- sub-section -->
 
@@ -139,10 +158,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -161,6 +176,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -186,10 +205,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r3-label"&gt;
@@ -208,6 +223,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -233,10 +252,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r4-label"&gt;
@@ -256,11 +271,17 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>3. <code>aria-describedby</code> on the radios</h2>
+
+<p>The hint is linked to the radios themselves.</p>
 
 <!-- sub-section -->
 
@@ -287,10 +308,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The hint is repeated on every radio, and it is not associated with the group itself.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -310,6 +327,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The hint is repeated on every radio, and it is not associated with the group itself.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -336,10 +357,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Only that radio has the hint description, so users may think it applies to that radio only, not the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -360,11 +377,21 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Only that radio has the hint description, so users may think it applies to that radio only, not the group.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>None of these options is good practice.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended">4. Hint linked to the group</h2>
+
+<p>The hint is linked to the group with <code>aria-describedby</code>.</p>
 
 <!-- sub-section -->
 
@@ -391,10 +418,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="r7-hint"</span>&gt;
@@ -414,6 +437,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -440,10 +467,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r8-label" <span class="highlight">aria-describedby="r8-hint"</span>&gt;
@@ -463,6 +486,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -489,10 +516,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r9-label" <span class="highlight">aria-describedby="r9-hint"</span>&gt;
@@ -513,12 +536,16 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
+</div>
+
 
 <!-- section -->
 
 
-<div class="note note-extra">
-  <h3>Using hints and errors together</h3>
+<div class="note">
+  <h2>Using hints and errors together</h2>
   <p>A group can have both a hint and an error. Hints and errors use the same method, so list both IDs in one <code>aria-describedby</code>, separated by a space. See <a href="testing-errors-radio-groups.html">Testing errors on radio groups</a>.</p>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="pets-hint pets-error"</span>&gt;
   &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;

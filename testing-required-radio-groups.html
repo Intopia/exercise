@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing required on radio groups - Intopia</title>
-  <meta name="description" content="Test ways to mark a radio group as required, comparing aria-required and required on fieldset, group, radiogroup and radios with text in the name or a hint.">
+  <title>Testing required on radio groups</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
+h2 {
+  font-size: 1.75rem;
+  margin: 7rem 0 1rem;
+}
+
 h3 {
   margin: 3rem 0 1rem;
 }
 
-.note-extra {
-  margin-top: 4rem;
+.example {
+  margin: 1em 0;
 }
 
 .example h4 {
@@ -54,11 +57,28 @@ h3 {
   <p><strong>Simplest approach:</strong> for any group of checkboxes or radios, add the requirement to the <a href="#recommended-name">group's name</a>, or add it as a <a href="#recommended-hint">hint</a>.</p>
 </div>
 
+<p>Every example has a coloured box below it showing how to read it:</p>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> not allowed by the HTML or ARIA specifications.</p>
+</div>
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> allowed, and does part of the job. The box says what it does and does not give you.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> the approach to use.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>1. Requirement as text outside the group</h2>
+
+<p>The requirement is written in the visible text outside the group.</p>
 
 <!-- sub-section -->
 
@@ -85,10 +105,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Nothing associates the paragraph with the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code><span class="highlight">&lt;p&gt;Required: Choose one pet.&lt;/p&gt;</span>
@@ -109,11 +125,17 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Nothing associates the paragraph with the group.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>2. <code>aria-required</code> on the container</h2>
+
+<p>Only <code>radiogroup</code> supports <code>aria-required</code>. It is not supported on the <code>group</code> role.</p>
 
 <!-- sub-section -->
 
@@ -139,10 +161,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role, which <code>fieldset</code> has implicitly.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-required="true"</span>&gt;
@@ -162,6 +180,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role, which <code>fieldset</code> has implicitly.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 2.2: On the <code>div</code> with <code>role="group"</code></h3>
@@ -170,7 +192,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r12-label" aria-required="true">
-    <h4 id="r12-label">Which is your favourite pet?</h4>
+    <p id="r12-label">Which is your favourite pet?</p>
     <div>
       <input type="radio" id="r12-dog" name="r12" value="dog">
       <label for="r12-dog">Dog</label>
@@ -186,14 +208,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r12-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;h4 id="r12-label"&gt;Which is your favourite pet?&lt;/h4&gt;
+  &lt;p id="r12-label"&gt;Which is your favourite pet?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r12-dog" name="r12" value="dog"&gt;
     &lt;label for="r12-dog"&gt;Dog&lt;/label&gt;
@@ -209,6 +227,10 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>group</code> role.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 2.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
@@ -217,7 +239,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r13-label" aria-required="true">
-    <h4 id="r13-label">Which is your favourite pet?</h4>
+    <p id="r13-label">Which is your favourite pet?</p>
     <div>
       <input type="radio" id="r13-dog" name="r13" value="dog">
       <label for="r13-dog">Dog</label>
@@ -233,14 +255,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> <code>radiogroup</code> is the only group role that supports <code>aria-required</code>, so this exposes a required state to assistive technology. It adds nothing visible, so use it together with the group's name or a hint, not instead of them.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r13-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;h4 id="r13-label"&gt;Which is your favourite pet?&lt;/h4&gt;
+  &lt;p id="r13-label"&gt;Which is your favourite pet?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r13-dog" name="r13" value="dog"&gt;
     &lt;label for="r13-dog"&gt;Dog&lt;/label&gt;
@@ -256,11 +274,17 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> <code>radiogroup</code> is the only group role that supports <code>aria-required</code>, so this exposes a required state to assistive technology. It adds nothing visible, so use it together with the group's name or a hint, not instead of them.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>3. <code>required</code> on the container</h2>
+
+<p><code>required</code> is an HTML attribute that is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
 
 <!-- sub-section -->
 
@@ -286,10 +310,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">required</span>&gt;
@@ -309,6 +329,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 3.2: On the <code>div</code> with <code>role="group"</code></h3>
@@ -317,7 +341,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r15-label" required>
-    <h4 id="r15-label">Which is your favourite pet?</h4>
+    <p id="r15-label">Which is your favourite pet?</p>
     <div>
       <input type="radio" id="r15-dog" name="r15" value="dog">
       <label for="r15-dog">Dog</label>
@@ -333,14 +357,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r15-label" <span class="highlight">required</span>&gt;
-  &lt;h4 id="r15-label"&gt;Which is your favourite pet?&lt;/h4&gt;
+  &lt;p id="r15-label"&gt;Which is your favourite pet?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r15-dog" name="r15" value="dog"&gt;
     &lt;label for="r15-dog"&gt;Dog&lt;/label&gt;
@@ -356,6 +376,10 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 3.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
@@ -364,7 +388,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r16-label" required>
-    <h4 id="r16-label">Which is your favourite pet?</h4>
+    <p id="r16-label">Which is your favourite pet?</p>
     <div>
       <input type="radio" id="r16-dog" name="r16" value="dog">
       <label for="r16-dog">Dog</label>
@@ -380,14 +404,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r16-label" <span class="highlight">required</span>&gt;
-  &lt;h4 id="r16-label"&gt;Which is your favourite pet?&lt;/h4&gt;
+  &lt;p id="r16-label"&gt;Which is your favourite pet?&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r16-dog" name="r16" value="dog"&gt;
     &lt;label for="r16-dog"&gt;Dog&lt;/label&gt;
@@ -403,11 +423,21 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
+</div>
+
+<div class="status status-invalid">
+  <p><strong>None of these options is valid.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>4. Requirement on the radios</h2>
+
+<p>Attributes on the radio buttons themselves. Radios that share a <code>name</code> form one set.</p>
 
 <!-- sub-section -->
 
@@ -433,10 +463,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>radio</code> role.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -455,6 +481,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>radio</code> role.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -480,10 +510,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>radio</code> role, and one radio does not set a requirement for the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -502,6 +528,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> <code>aria-required</code> is not supported on the <code>radio</code> role, and one radio does not set a requirement for the group.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -527,10 +557,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Native validation blocks submission until one radio is chosen. It relies on the browser's built-in message, which you can't word or style, and which only appears on submit.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -549,6 +575,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Native validation blocks submission until one radio is chosen. It relies on the browser's built-in message, which you can't word or style, and which only appears on submit.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -574,10 +604,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Native validation treats the whole named set as required, but the attribute is on one radio only, so users of assistive technology may take it to mean that one radio is required, not the group. It relies on the browser's built-in message, which you can't word or style, and which only appears on submit.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -597,11 +623,21 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Native validation treats the whole named set as required, but the attribute is on one radio only, so users of assistive technology may take it to mean that one radio is required, not the group. It relies on the browser's built-in message, which you can't word or style, and which only appears on submit.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>None of these options is good practice.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended-name">5. Requirement as text in the group's name</h2>
+
+<p>The requirement is written in the visible text as part of the group's name: the legend, or the labelling element.</p>
 
 <!-- sub-section -->
 
@@ -627,10 +663,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -650,6 +682,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 5.2: <code>div</code> with <code>role="group"</code></h3>
@@ -658,7 +694,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r5-label">
-    <h4 id="r5-label">Which is your favourite pet? (required)</h4>
+    <p id="r5-label">Which is your favourite pet? (required)</p>
     <div>
       <input type="radio" id="r5-dog" name="r5" value="dog">
       <label for="r5-dog">Dog</label>
@@ -674,14 +710,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r5-label"&gt;
-  &lt;h4 id="r5-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/h4&gt;
+  &lt;p id="r5-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r5-dog" name="r5" value="dog"&gt;
     &lt;label for="r5-dog"&gt;Dog&lt;/label&gt;
@@ -697,6 +729,10 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
+
 <!-- sub-section -->
 
 <h3>Example 5.3: <code>div</code> with <code>role="radiogroup"</code></h3>
@@ -705,7 +741,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r6-label">
-    <h4 id="r6-label">Which is your favourite pet? (required)</h4>
+    <p id="r6-label">Which is your favourite pet? (required)</p>
     <div>
       <input type="radio" id="r6-dog" name="r6" value="dog">
       <label for="r6-dog">Dog</label>
@@ -721,14 +757,10 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r6-label"&gt;
-  &lt;h4 id="r6-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/h4&gt;
+  &lt;p id="r6-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r6-dog" name="r6" value="dog"&gt;
     &lt;label for="r6-dog"&gt;Dog&lt;/label&gt;
@@ -744,11 +776,17 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The requirement is in the group's accessible name, so it is available in text and associated with the group (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended-hint">6. Requirement as a hint</h2>
+
+<p>The requirement is a hint linked to the group with <code>aria-describedby</code>.</p>
 
 <!-- sub-section -->
 
@@ -775,10 +813,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="r8-hint"</span>&gt;
@@ -798,6 +832,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -824,10 +862,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r9-label" <span class="highlight">aria-describedby="r9-hint"</span>&gt;
@@ -847,6 +881,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -873,10 +911,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r10-label" <span class="highlight">aria-describedby="r10-hint"</span>&gt;
@@ -896,6 +930,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so the requirement is available in text (WCAG 1.3.1 and 3.3.2). It does not expose a required state to assistive technology.</p>
+</div>
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>

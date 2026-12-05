@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing aria-invalid on checkbox groups - Intopia</title>
-  <meta name="description" content="Test how to expose an invalid state on checkbox groups, comparing aria-invalid on a fieldset, role=group, one checkbox and every checkbox.">
+  <title>Testing aria-invalid on checkbox groups</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
+h2 {
+  font-size: 1.75rem;
+  margin: 7rem 0 1rem;
+}
+
 h3 {
   margin: 3rem 0 1rem;
 }
 
-.note-extra {
-  margin-top: 4rem;
+.example {
+  margin: 1em 0;
 }
 
 .example h4 {
@@ -54,11 +57,22 @@ h3 {
   <p><strong>Simplest approach:</strong> add <code>aria-invalid="true"</code> to each checkbox. See the <a href="#recommended">recommended example</a>.</p>
 </div>
 
+<p>Every example has a coloured box below it showing how to read it:</p>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> the approach to use.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>1. <code>aria-invalid</code> on the group</h2>
+
+<p><code>aria-invalid</code> marks the group as being in error. It is deprecated as a global attribute in ARIA 1.2 and is not supported on the <code>group</code> role, which both <code>fieldset</code> and <code>div</code> with <code>role="group"</code> have.</p>
 
 <!-- sub-section -->
 
@@ -85,10 +99,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-invalid="true"</span>&gt;
@@ -108,6 +118,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -134,10 +148,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c2-label" <span class="highlight">aria-invalid="true"</span>&gt;
@@ -159,6 +169,10 @@ h3 {
 </details>
 
 <div class="status status-poor">
+  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
+</div>
+
+<div class="status status-poor">
   <p><strong>None of these options is good practice.</strong></p>
 </div>
 
@@ -167,6 +181,8 @@ h3 {
 
 
 <h2 id="recommended">2. <code>aria-invalid</code> on the checkboxes</h2>
+
+<p><code>aria-invalid</code> is supported on the <code>checkbox</code> role.</p>
 
 <!-- sub-section -->
 
@@ -193,10 +209,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Only that checkbox is marked invalid, so users may think only that checkbox is in error, when the error is about the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -216,6 +228,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Only that checkbox is marked invalid, so users may think only that checkbox is in error, when the error is about the group.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -242,10 +258,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>checkbox</code>, so each checkbox exposes an invalid state.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -265,6 +277,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>checkbox</code>, so each checkbox exposes an invalid state.</p>
+</div>
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>

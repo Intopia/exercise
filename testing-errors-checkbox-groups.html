@@ -2,22 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing errors on checkbox groups - Intopia</title>
-  <meta name="description" content="Test ways to associate error messages with checkbox groups, comparing unlinked text, errors in the legend and aria-describedby on checkboxes or the group.">
+  <title>Testing errors on checkbox groups</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
+h2 {
+  font-size: 1.75rem;
+  margin: 7rem 0 1rem;
+}
+
 h3 {
   margin: 3rem 0 1rem;
 }
 
-.note-extra {
-  margin-top: 4rem;
+.example {
+  margin: 1em 0;
 }
 
 .example h4 {
@@ -54,11 +57,22 @@ h3 {
   <p><strong>Simplest approach:</strong> link the error to the group with <code>aria-describedby</code>. See the <a href="#recommended">recommended examples</a>.</p>
 </div>
 
+<p>Every example has a coloured box below it showing how to read it:</p>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
+</div>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> the approach to use.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>1. Text with no association</h2>
+
+<p>The error is visible, but nothing links it to the group.</p>
 
 <!-- sub-section -->
 
@@ -85,10 +99,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Nothing associates the error with the group, so assistive technology users may not hear it.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -109,11 +119,17 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Nothing associates the error with the group, so assistive technology users may not hear it.</p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>2. Error as text in the group's name</h2>
+
+<p>The error message is written into the group's name: the legend, or the labelling element.</p>
 
 <!-- sub-section -->
 
@@ -139,10 +155,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, so it is announced when users enter the group. But it makes the name longer and changes it whenever there is an error, and it does not expose an invalid state. Prefer <code>aria-describedby</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -161,6 +173,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, so it is announced when users enter the group. But it makes the name longer and changes it whenever there is an error, and it does not expose an invalid state. Prefer <code>aria-describedby</code>.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -186,10 +202,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, so it is announced when users enter the group. But it makes the name longer and changes it whenever there is an error, and it does not expose an invalid state. Prefer <code>aria-describedby</code>.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c3-label"&gt;
@@ -209,11 +221,21 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, so it is announced when users enter the group. But it makes the name longer and changes it whenever there is an error, and it does not expose an invalid state. Prefer <code>aria-describedby</code>.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>None of these options is good practice.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2>3. <code>aria-describedby</code> on the checkboxes</h2>
+
+<p>The error is linked to the checkboxes themselves.</p>
 
 <!-- sub-section -->
 
@@ -240,10 +262,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is repeated on every checkbox, and it is not associated with the group itself.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -263,6 +281,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The error is repeated on every checkbox, and it is not associated with the group itself.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -289,10 +311,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Only that checkbox has the error description, so users may think it applies to that checkbox only, not the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -313,11 +331,21 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Only that checkbox has the error description, so users may think it applies to that checkbox only, not the group.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>None of these options is good practice.</strong></p>
+</div>
+
 
 <!-- section -->
 
 
 <h2 id="recommended">4. Error linked to the group</h2>
+
+<p>The error is linked to the group with <code>aria-describedby</code>.</p>
 
 <!-- sub-section -->
 
@@ -344,10 +372,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The error is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description. It does not expose an invalid state.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="c6-error"</span>&gt;
@@ -367,6 +391,10 @@ h3 {
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The error is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description. It does not expose an invalid state.</p>
+</div>
 
 <!-- sub-section -->
 
@@ -393,10 +421,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The error is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description. It does not expose an invalid state.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c7-label" <span class="highlight">aria-describedby="c7-error"</span>&gt;
@@ -417,12 +441,16 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The error is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description. It does not expose an invalid state.</p>
+</div>
+
 
 <!-- section -->
 
 
-<div class="note note-extra">
-  <h3>Using hints and errors together</h3>
+<div class="note">
+  <h2>Using hints and errors together</h2>
   <p>A group can have both a hint and an error. Hints and errors use the same method, so list both IDs in one <code>aria-describedby</code>, separated by a space. See <a href="testing-hints-checkbox-groups.html">Testing hints on checkbox groups</a>.</p>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="pets-hint pets-error"</span>&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
