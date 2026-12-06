@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule aria-tooltip-name</title>
+  <meta name="description" content="Test cases for the axe-core rule aria-tooltip-name, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>aria-tooltip-name</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name"><code>aria-tooltip-name</code></a> (axe-core 4.14). The rule checks that elements with <code>role="tooltip"</code> have an accessible name.</p>
+
+<p>The element passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>has-visible-text</code>: it has text content that screen readers can get to.</li>
+  <li><code>aria-label</code>: it has a non-empty <code>aria-label</code>.</li>
+  <li><code>aria-labelledby</code>: it points to an element that has text.</li>
+  <li><code>non-empty-title</code>: it has a non-empty <code>title</code>.</li>
+</ul>
+
+<p>Three things to know about how the rule works:</p>
+
+<ul>
+  <li>In practice, a tooltip's "name" is just its text. An empty tooltip is the real problem this rule catches.</li>
+  <li>Most tooltips are hidden until you hover or focus, and axe doesn't test hidden content. So in a normal scan, axe usually never sees your tooltips at all. See the "Changes after interaction" section.</li>
+  <li>The rule only looks for an exact <code>role="tooltip"</code> attribute.</li>
+</ul>
+
+<p>The tooltips on this page are shown all the time (not on hover) so axe can see them.</p>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/25-axe-report-aria-tooltip-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>10</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>1</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#false-positives">Fails, but it&#x27;s actually fine</a></li>
+  <li><a href="#names">Ways to give a name</a></li>
+  <li><a href="#not-tested">Not tested at all</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. An empty tooltip gives a screen reader user nothing.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Empty tooltip</h3>
+  <div class="example" data-case="a1" data-expected="fail">
+<div role="tooltip"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Only spaces</h3>
+  <div class="example" data-case="a2" data-expected="fail">
+<div role="tooltip">   </div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;   &lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Icon-only tooltip with a hidden icon</h3>
+  <div class="example" data-case="a3" data-expected="fail">
+<div role="tooltip"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Text hidden with aria-hidden</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<div role="tooltip"><span aria-hidden="true">Copy link</span></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Copy link&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Text hidden with display: none</h3>
+  <div class="example" data-case="a5" data-expected="fail">
+<div role="tooltip"><span style="display: none;">Copy link</span></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;&lt;span style=&quot;display: none;&quot;&gt;Copy link&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Empty aria-label</h3>
+  <div class="example" data-case="a6" data-expected="fail">
+<div role="tooltip" aria-label=""></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; aria-label=&quot;&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Empty title</h3>
+  <div class="example" data-case="a7" data-expected="fail">
+<div role="tooltip" title=""></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; title=&quot;&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> aria-labelledby points to a missing ID</h3>
+  <p>A typo in the ID. The text's ID is <code>a8-text</code>, but the tooltip points to <code>a8-txet</code>.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<span id="a8-text" hidden>Copy link</span>
+<div role="tooltip" aria-labelledby="a8-txet"></div>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a8-text&quot; hidden&gt;Copy link&lt;/span&gt;
+&lt;div role=&quot;tooltip&quot; aria-labelledby=&quot;a8-txet&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> aria-labelledby points to an empty element</h3>
+  <div class="example" data-case="a9" data-expected="fail">
+<span id="a9-text"></span>
+<div role="tooltip" aria-labelledby="a9-text"></div>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a9-text&quot;&gt;&lt;/span&gt;
+&lt;div role=&quot;tooltip&quot; aria-labelledby=&quot;a9-text&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but it&#x27;s actually fine</h2>
+
+<p>Axe says there's no name, but browsers disagree.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Text from CSS generated content</h3>
+  <p>A very common way to build tooltips: the text lives in a <code>data-tip</code> attribute and CSS shows it with <code>content: attr(data-tip)</code>. Chrome includes it, so this tooltip is named "Copy link". Axe doesn't look at CSS content, so it fails. Real text in the HTML is still the better way to go.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<div role="tooltip" class="css-tip" data-tip="Copy link"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; class=&quot;css-tip&quot; data-tip=&quot;Copy link&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give a name</h2>
+
+<p>Control cases. All of these pass.</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Text inside the tooltip</h3>
+  <p>The normal way.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<div role="tooltip">Copy link</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;Copy link&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Visually hidden text</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<div role="tooltip"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg><span class="visually-hidden">Copy link</span></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Copy link&lt;/span&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-label</h3>
+  <div class="example" data-case="c3" data-expected="pass">
+<div role="tooltip" aria-label="Copy link"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; aria-label=&quot;Copy link&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> aria-labelledby</h3>
+  <div class="example" data-case="c4" data-expected="pass">
+<span id="c4-text" hidden>Copy link</span>
+<div role="tooltip" aria-labelledby="c4-text"></div>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c4-text&quot; hidden&gt;Copy link&lt;/span&gt;
+&lt;div role=&quot;tooltip&quot; aria-labelledby=&quot;c4-text&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> Only a title</h3>
+  <p>Passes, but a tooltip with only a <code>title</code> is a tooltip on a tooltip.</p>
+  <div class="example" data-case="c5" data-expected="pass">
+<div role="tooltip" title="Copy link"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; title=&quot;Copy link&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Not tested at all</h2>
+
+<p>The rule only looks for an exact <code>role="tooltip"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Uppercase role</h3>
+  <div class="example" data-case="d1" data-expected="miss">
+<div role="Tooltip"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;Tooltip&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Trailing space in the role</h3>
+  <div class="example" data-case="d2" data-expected="miss">
+<div role="tooltip "></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip &quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> Empty tooltip hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> content. There's nothing focusable in it, so <code>aria-hidden-focus</code> has nothing to say either.</p>
+  <div class="example" data-case="d3" data-expected="miss">
+<div role="tooltip" aria-hidden="true"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule skips native elements, but their own rule picks them up.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Button with role=&quot;tooltip&quot; and no text</h3>
+  <p>An odd one, but it happens. The role isn't allowed on a button, and the button has no name.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="button-name">
+<button type="button" role="tooltip"></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; role=&quot;tooltip&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>button-name</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Empty tooltip, shown on hover or focus</h3>
+  <p>The usual tooltip pattern, with a bug: the tooltip has no text. Axe doesn't test hidden content, so on load it never sees the tooltip. Move focus to the button (or hover) and run axe again to catch it.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<div class="tip-wrap">
+  <button type="button" id="f1-button" aria-describedby="f1-tip"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg><span class="visually-hidden">Copy link</span></button>
+  <div role="tooltip" id="f1-tip" hidden></div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div class=&quot;tip-wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;f1-button&quot; aria-describedby=&quot;f1-tip&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Copy link&lt;/span&gt;&lt;/button&gt;
+  &lt;div role=&quot;tooltip&quot; id=&quot;f1-tip&quot; hidden&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. With focus or hover: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Tooltip whose text is added too late</h3>
+  <p>Pressing the button opens the tooltip straight away, but the script only fills in the text after a 3 second delay. Run axe in that gap and it fails. Run it later and it passes.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<div class="tip-wrap">
+  <button type="button" id="f2-button" aria-describedby="f2-tip">Help</button>
+  <div role="tooltip" id="f2-tip" hidden></div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div class=&quot;tip-wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;f2-button&quot; aria-describedby=&quot;f2-tip&quot;&gt;Help&lt;/button&gt;
+  &lt;div role=&quot;tooltip&quot; id=&quot;f2-tip&quot; hidden&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. Just after pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name is any good, or the thing actually works, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Tooltip that isn&#x27;t connected to anything</h3>
+  <p>The tooltip has text, but no element points to it with <code>aria-describedby</code>. A screen reader user on the button never hears it.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<button type="button">Share</button>
+<div role="tooltip">Copy a link to this page</div>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot;&gt;Share&lt;/button&gt;
+&lt;div role=&quot;tooltip&quot;&gt;Copy a link to this page&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Tooltip that repeats the button&#x27;s name</h3>
+  <p>Announced as "Share, button, Share". It adds nothing.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<button type="button" aria-describedby="g2-tip">Share</button>
+<div role="tooltip" id="g2-tip">Share</div>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-describedby=&quot;g2-tip&quot;&gt;Share&lt;/button&gt;
+&lt;div role=&quot;tooltip&quot; id=&quot;g2-tip&quot;&gt;Share&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Tooltip with a link inside</h3>
+  <p>Passes, but tooltips can't hold interactive content. You can't move into a tooltip to reach the link, and it disappears when focus moves.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<div role="tooltip">Need help? <a href="#g3">Read the guide</a></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tooltip&quot;&gt;Need help? &lt;a href=&quot;#g3&quot;&gt;Read the guide&lt;/a&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Tooltip you can&#x27;t dismiss or hover over</h3>
+  <p>WCAG 1.4.13 Content on hover or focus. Can you close it with Escape without moving focus? Can you move the mouse onto it without it vanishing? Does it stay until you're done? Only testing it by hand will tell you.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<div class="tip-wrap">
+  <button type="button" id="g4-button" aria-describedby="g4-tip">Delete</button>
+  <div role="tooltip" id="g4-tip" hidden>Removes the file for everyone</div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div class=&quot;tip-wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;g4-button&quot; aria-describedby=&quot;g4-tip&quot;&gt;Delete&lt;/button&gt;
+  &lt;div role=&quot;tooltip&quot; id=&quot;g4-tip&quot; hidden&gt;Removes the file for everyone&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  /* Tooltip look */
+  .example [role="tooltip"], .example [role="Tooltip"], .example [role="tooltip "] {
+    display: inline-block; min-width: 2em; min-height: 1.5em; padding: 0.25em 0.6em;
+    background: #1d1d1f; color: #fff; border-radius: 4px; font-size: 0.9em; vertical-align: middle;
+  }
+  .example [role="tooltip"] a { color: #fff; }
+  .example [role="tooltip"] svg { fill: #fff; vertical-align: middle; }
+  .example [role="tooltip"][hidden] { display: none; }
+  .example .css-tip::after { content: attr(data-tip); }
+  .example .tip-wrap { display: inline-flex; align-items: center; gap: 0.5em; }
+  .example .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<script>
+  // Show a tooltip on hover or focus, hide it on blur, mouse leave or Escape
+  function tooltip(buttonId, tipId, onShow) {
+    var button = document.getElementById(buttonId);
+    var tip = document.getElementById(tipId);
+    function show() { tip.hidden = false; if (onShow) { onShow(tip); } }
+    function hide() { tip.hidden = true; }
+    button.addEventListener('mouseenter', show);
+    button.addEventListener('focus', show);
+    button.addEventListener('click', show);
+    button.addEventListener('mouseleave', hide);
+    button.addEventListener('blur', hide);
+    button.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); } });
+  }
+
+  // F1: tooltip with no text (bug)
+  tooltip('f1-button', 'f1-tip');
+
+  // F2: text only arrives after 3 seconds (bug)
+  tooltip('f2-button', 'f2-tip', function (tip) {
+    if (!tip.textContent) {
+      setTimeout(function () { tip.textContent = 'Opens the help panel'; }, 3000);
+    }
+  });
+
+  // G4: shown on hover or focus (the manual checks are about how it behaves)
+  tooltip('g4-button', 'g4-tip');
+</script>
+</body>
+</html>
