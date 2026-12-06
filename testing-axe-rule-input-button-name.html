@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule input-button-name</title>
+  <meta name="description" content="Test cases for the axe-core rule input-button-name, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>input-button-name</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/input-button-name"><code>input-button-name</code></a> (axe-core 4.14). The rule checks that <code>&lt;input type="button"&gt;</code>, <code>&lt;input type="submit"&gt;</code> and <code>&lt;input type="reset"&gt;</code> have an accessible name.</p>
+
+<p>The input passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>non-empty-if-present</code>: it's a submit or reset button with <em>no</em> <code>value</code> attribute at all, so the browser gives it a default name like "Submit".</li>
+  <li><code>non-empty-value</code>: it has a non-empty <code>value</code>.</li>
+  <li><code>aria-label</code>, <code>aria-labelledby</code> or <code>non-empty-title</code>.</li>
+  <li><code>implicit-label</code> or <code>explicit-label</code>: it has a <code>&lt;label&gt;</code>.</li>
+  <li><code>presentational-role</code>: it has <code>role="none"</code> or <code>role="presentation"</code>, and that role actually applies.</li>
+</ul>
+
+<p>Three things to know about how the rule works:</p>
+
+<ul>
+  <li>Unlike a <code>&lt;button&gt;</code>, an input button has no content. Its visible text comes from the <code>value</code> attribute.</li>
+  <li>Submit and reset buttons get a default name from the browser. <code>type="button"</code> doesn't.</li>
+  <li>Axe maps this rule to WCAG 4.1.2 Name, role, value.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/29-axe-report-input-button-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>12</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>9</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>3</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#names">Ways to give a name</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader just announces "button".</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Button with no value</h3>
+  <p><code>type="button"</code> has no default name.</p>
+  <div class="example" data-case="a1" data-expected="fail">
+<input type="button">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Button with an empty value</h3>
+  <div class="example" data-case="a2" data-expected="fail">
+<input type="button" value="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; value=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Value with only spaces</h3>
+  <div class="example" data-case="a3" data-expected="fail">
+<input type="button" value="   ">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; value=&quot;   &quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Value with only a non-breaking space</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<input type="button" value="&nbsp;">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; value=&quot;&amp;nbsp;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Submit with an empty value</h3>
+  <p>Adding <code>value=""</code> wipes out the default "Submit" name. Compare with B2.</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<input type="submit" value="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Reset with an empty value</h3>
+  <div class="example" data-case="a6" data-expected="fail">
+<input type="reset" value="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;reset&quot; value=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Empty aria-label</h3>
+  <div class="example" data-case="a7" data-expected="fail">
+<input type="button" aria-label="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; aria-label=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Empty title</h3>
+  <div class="example" data-case="a8" data-expected="fail">
+<input type="button" title="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; title=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> aria-labelledby points to a missing ID</h3>
+  <p>A typo in the ID. The text's ID is <code>a9-text</code>, but the button points to <code>a9-txet</code>.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<span id="a9-text" hidden>Save</span>
+<input type="button" aria-labelledby="a9-txet">
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a9-text&quot; hidden&gt;Save&lt;/span&gt;
+&lt;input type=&quot;button&quot; aria-labelledby=&quot;a9-txet&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> aria-labelledby points to an empty element</h3>
+  <div class="example" data-case="a10" data-expected="fail">
+<span id="a10-text"></span>
+<input type="button" aria-labelledby="a10-text">
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a10-text&quot;&gt;&lt;/span&gt;
+&lt;input type=&quot;button&quot; aria-labelledby=&quot;a10-text&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> Disabled button with no value</h3>
+  <p>Still fails. A disabled button is still announced.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<input type="button" disabled>
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; disabled&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> Empty button with role=&quot;none&quot;</h3>
+  <p>A focusable button can't be made presentational, so the role is ignored. Also flagged by <code>presentation-role-conflict</code> and <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a12" data-expected="fail">
+<input type="button" role="none">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; role=&quot;none&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give a name</h2>
+
+<p>Control cases. All of these pass.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Button with a value</h3>
+  <p>The normal way.</p>
+  <div class="example" data-case="b1" data-expected="pass">
+<input type="button" value="Save">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; value=&quot;Save&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b2" aria-labelledby="b2-title">
+  <h3 id="b2-title"><span class="case-id">B2</span> Submit with no value attribute</h3>
+  <p>The browser gives it a default name. In an English browser, that's "Submit". See also F1.</p>
+  <div class="example" data-case="b2" data-expected="pass">
+<input type="submit">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b3" aria-labelledby="b3-title">
+  <h3 id="b3-title"><span class="case-id">B3</span> Reset with no value attribute</h3>
+  <p>Named "Reset" by default.</p>
+  <div class="example" data-case="b3" data-expected="pass">
+<input type="reset">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;reset&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b4" aria-labelledby="b4-title">
+  <h3 id="b4-title"><span class="case-id">B4</span> aria-label with an empty value</h3>
+  <p>Nothing but a magnifying glass (a background image) shows on the button, but it's named "Search". The background image also triggers a <code>color-contrast</code> needs review, as axe can't check text over an image.</p>
+  <div class="example" data-case="b4" data-expected="pass">
+<input type="submit" value="" aria-label="Search" class="search-icon">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;&quot; aria-label=&quot;Search&quot; class=&quot;search-icon&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b5" aria-labelledby="b5-title">
+  <h3 id="b5-title"><span class="case-id">B5</span> aria-labelledby</h3>
+  <div class="example" data-case="b5" data-expected="pass">
+<span id="b5-text" hidden>Save</span>
+<input type="button" aria-labelledby="b5-text">
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;b5-text&quot; hidden&gt;Save&lt;/span&gt;
+&lt;input type=&quot;button&quot; aria-labelledby=&quot;b5-text&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b6" aria-labelledby="b6-title">
+  <h3 id="b6-title"><span class="case-id">B6</span> Only a title</h3>
+  <p>Passes, but <code>title</code> is the weakest option.</p>
+  <div class="example" data-case="b6" data-expected="pass">
+<input type="button" title="Save">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; title=&quot;Save&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b7" aria-labelledby="b7-title">
+  <h3 id="b7-title"><span class="case-id">B7</span> Label element with for</h3>
+  <p>An input button is labelable, so this works.</p>
+  <div class="example" data-case="b7" data-expected="pass">
+<label for="b7-button">Save</label>
+<input type="button" id="b7-button">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b7-button&quot;&gt;Save&lt;/label&gt;
+&lt;input type=&quot;button&quot; id=&quot;b7-button&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b8" aria-labelledby="b8-title">
+  <h3 id="b8-title"><span class="case-id">B8</span> Wrapped in a label</h3>
+  <div class="example" data-case="b8" data-expected="pass">
+<label>Save
+  <input type="button">
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;Save
+  &lt;input type=&quot;button&quot;&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b9" aria-labelledby="b9-title">
+  <h3 id="b9-title"><span class="case-id">B9</span> Label replaces the default name</h3>
+  <p>The submit button shows "Submit", but the label wins, so Chrome names it "Send". Fine here, but compare with C3.</p>
+  <div class="example" data-case="b9" data-expected="pass">
+<label for="b9-button">Send</label>
+<input type="submit" id="b9-button">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b9-button&quot;&gt;Send&lt;/label&gt;
+&lt;input type=&quot;submit&quot; id=&quot;b9-button&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes these, or doesn't test them, but a screen reader user gets no name or the wrong one.</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Uppercase type</h3>
+  <p>Browsers treat <code>type="SUBMIT"</code> as a submit button, but axe's selector doesn't match it, so the empty value isn't caught.</p>
+  <div class="example" data-case="c1" data-expected="miss">
+<input type="SUBMIT" value="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;SUBMIT&quot; value=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Visible value not in the name</h3>
+  <p>The button shows "Go" but is named "Search". <code>label-content-name-mismatch</code> doesn't catch it, because it only compares the name with text content, and an input has none. A voice control user saying "click Go" won't find it.</p>
+  <div class="example" data-case="c2" data-expected="miss">
+<input type="submit" value="Go" aria-label="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;Go&quot; aria-label=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> Label contradicts the value</h3>
+  <p>The button shows "Save", but the label wins, so it's announced as "Delete". Nothing in axe flags it.</p>
+  <div class="example" data-case="c3" data-expected="miss">
+<label for="c3-button">Delete</label>
+<input type="submit" id="c3-button" value="Save">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c3-button&quot;&gt;Delete&lt;/label&gt;
+&lt;input type=&quot;submit&quot; id=&quot;c3-button&quot; value=&quot;Save&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule doesn't flag these, but another rule does.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Empty button element</h3>
+  <p>For comparison. An empty <code>&lt;button type="submit"&gt;</code> gets no default name, and it's left to <code>button-name</code>.</p>
+  <div class="example" data-case="d1" data-expected="other" data-other="button-name">
+<button type="submit"></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>button-name</code> instead</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Submit hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> elements, so this rule never sees it. But you can still tab to it.</p>
+  <div class="example" data-case="d2" data-expected="other" data-other="aria-hidden-focus">
+<input type="submit" aria-hidden="true">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot; aria-hidden=&quot;true&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Value cleared while saving</h3>
+  <p>Press Save, and the value is cleared so a spinner (a background image) can show. For those few seconds, the button has no name.</p>
+  <div class="example" data-case="e1" data-expected="dynamic">
+<input type="button" id="e1-button" value="Save">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; id=&quot;e1-button&quot; value=&quot;Save&quot;&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Button added by script with no value</h3>
+  <p>Pressing the button adds an "Undo" button, but the script forgets the value.</p>
+  <div class="example" data-case="e2" data-expected="dynamic">
+<input type="button" id="e2-button" value="Delete row">
+<span id="e2-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; id=&quot;e2-button&quot; value=&quot;Delete row&quot;&gt;
+&lt;span id=&quot;e2-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name is any good, or the thing actually works, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Default &quot;Submit&quot; on a search form</h3>
+  <p>Passes with the default name. But "Submit" says nothing about what happens, and the default changes with the browser's language.</p>
+  <div class="example" data-case="f1" data-expected="manual">
+<form action="#f1" role="search" onsubmit="return false">
+  <label for="f1-search">Search</label>
+  <input type="search" id="f1-search">
+  <input type="submit">
+</form>
+  </div>
+  <pre><code class="language-html">&lt;form action=&quot;#f1&quot; role=&quot;search&quot; onsubmit=&quot;return false&quot;&gt;
+  &lt;label for=&quot;f1-search&quot;&gt;Search&lt;/label&gt;
+  &lt;input type=&quot;search&quot; id=&quot;f1-search&quot;&gt;
+  &lt;input type=&quot;submit&quot;&gt;
+&lt;/form&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> A symbol as the value</h3>
+  <p>Named "»". Most screen readers announce it as "right-pointing double angle quotation mark", or skip it entirely.</p>
+  <div class="example" data-case="f2" data-expected="manual">
+<input type="button" value="&raquo;">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;button&quot; value=&quot;&amp;raquo;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f3" aria-labelledby="f3-title">
+  <h3 id="f3-title"><span class="case-id">F3</span> Same value on every row</h3>
+  <p>Each one passes. Together, you can't tell them apart.</p>
+  <div class="example" data-case="f3" data-expected="manual">
+<ul>
+  <li>Invoice 101 <input type="button" value="Edit"></li>
+  <li>Invoice 102 <input type="button" value="Edit"></li>
+</ul>
+  </div>
+  <pre><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Invoice 101 &lt;input type=&quot;button&quot; value=&quot;Edit&quot;&gt;&lt;/li&gt;
+  &lt;li&gt;Invoice 102 &lt;input type=&quot;button&quot; value=&quot;Edit&quot;&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example input[type="button"], .example input[type="submit"], .example input[type="reset"], .example input[type="SUBMIT"],
+  .example button { min-width: 2em; min-height: 2em; vertical-align: middle; }
+  .example .search-icon {
+    width: 2.25em; background: #f0f0f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='6.5' cy='6.5' r='5' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M10 10l5 5' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center no-repeat;
+  }
+  .example .is-saving {
+    width: 4em; background: #f0f0f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='black' stroke-width='2' stroke-dasharray='20 10'/%3E%3C/svg%3E") center no-repeat;
+  }
+</style>
+
+<script>
+  // E1: clear the value while "saving" (bug: no name)
+  document.getElementById('e1-button').addEventListener('click', function () {
+    var button = this;
+    button.value = '';
+    button.classList.add('is-saving');
+    setTimeout(function () { button.value = 'Save'; button.classList.remove('is-saving'); }, 10000);
+  });
+
+  // E2: add an Undo button (bug: no value)
+  document.getElementById('e2-button').addEventListener('click', function () {
+    document.getElementById('e2-output').innerHTML = '<input type="button">';
+  });
+</script>
+</body>
+</html>
