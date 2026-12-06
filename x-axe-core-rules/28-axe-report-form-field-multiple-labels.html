@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>axe report: Testing the axe rule form-field-multiple-labels</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem; color: #1d1d1f; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+  code { font-size: .85rem; word-break: break-word; }
+  h2 { border-top: 3px solid #1d1d1f; padding-top: 1rem; margin-top: 2.5rem; }
+</style></head><body>
+<h1>axe report</h1>
+<ul>
+  <li>Page: <a href="https://intopia.github.io/exercise/testing-axe-rule-form-field-multiple-labels.html">Testing the axe rule form-field-multiple-labels</a></li>
+  <li>Run: 06/12/2026, 17:06:19</li>
+  <li>axe-core 4.14.0</li>
+  <li>Rules passed: 41. Rules not applicable: 49.</li>
+</ul>
+<h2>Fails (1)</h2><h3>label: Form elements must have labels (1)</h3>
+        <p>Impact: critical. <a href="https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;input type=&quot;email&quot; id=&quot;d2-email&quot; autocomplete=&quot;email&quot;&gt;</code></td><td><code>#d2-email</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element has no placeholder attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr></tbody></table>
+<h2>Needs review (8)</h2><h3>form-field-multiple-labels: Form field must not have multiple label elements (8)</h3>
+        <p>Impact: moderate. <a href="https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;input type=&quot;email&quot; id=&quot;a1-email&quot; autocomplete=&quot;email&quot;&gt;</code></td><td><code>#a1-email</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>2</td><td><code>&lt;input type=&quot;email&quot; id=&quot;a2-email&quot; autocomplete=&quot;email&quot;&gt;</code></td><td><code>#a2-email</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>3</td><td><code>&lt;input type=&quot;checkbox&quot; id=&quot;a3-remember&quot;&gt;</code></td><td><code>#a3-remember</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>4</td><td><code>&lt;input type=&quot;tel&quot; id=&quot;a4-phone&quot; autocomplete=&quot;tel&quot;&gt;</code></td><td><code>#a4-phone</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>5</td><td><code>&lt;input type=&quot;tel&quot; id=&quot;a5-phone&quot; autocomplete=&quot;tel&quot;&gt;</code></td><td><code>#a5-phone</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>6</td><td><code>&lt;select id=&quot;a6-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a6-state</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>7</td><td><code>&lt;textarea id=&quot;a7-message&quot;&gt;&lt;/textarea&gt;</code></td><td><code>#a7-message</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr><tr><td>8</td><td><code>&lt;input type=&quot;text&quot; id=&quot;a8-postcode&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;postal-code&quot;&gt;</code></td><td><code>#a8-postcode</code></td><td>Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information.</td></tr></tbody></table>
+</body></html>

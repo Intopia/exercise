@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule form-field-multiple-labels</title>
+  <meta name="description" content="Test cases for the axe-core rule form-field-multiple-labels, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>form-field-multiple-labels</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels"><code>form-field-multiple-labels</code></a> (axe-core 4.14). The rule checks that a form field doesn't have more than one <code>&lt;label&gt;</code>.</p>
+
+<p>It has a single <code>none</code> check, <code>multiple-label</code>:</p>
+
+<ul>
+  <li>It gathers every <code>&lt;label for&gt;</code> pointing at the field (ignoring labels hidden from everyone) and every <code>&lt;label&gt;</code> wrapped around it.</li>
+  <li>If there's only one, it passes.</li>
+  <li>If there's more than one, it comes up as <strong>needs review</strong>. The only way out is when just one label can be seen by screen readers and the field points to it with <code>aria-labelledby</code>.</li>
+</ul>
+
+<p>Four things to know about how the rule works:</p>
+
+<ul>
+  <li>This rule never fails anything. Everything it finds is needs review. Its message says multiple labels aren't widely supported, so make sure the first label has everything.</li>
+  <li>It only looks at <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> and <code>&lt;textarea&gt;</code>. Buttons and <code>type="hidden"</code>, <code>image</code>, <code>button</code>, <code>submit</code> and <code>reset</code> inputs are skipped.</li>
+  <li>In Chrome, multiple labels are joined together in the order they appear in the page. Other browsers and screen readers have handled this differently over time, which is why axe flags it.</li>
+  <li>Axe maps this rule to WCAG 3.3.2 Labels or instructions.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/28-axe-report-form-field-multiple-labels.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Needs review</td><td>8</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>1</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>2</td></tr>
+      <tr><td>Changes after interaction</td><td>1</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#review">Needs review</a></li>
+  <li><a href="#names">One label, or handled properly</a></li>
+  <li><a href="#not-tested">Not tested at all</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="review">Needs review</h2>
+
+<p>All of these have more than one label. Chrome's name for each one is shown in the description.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Two labels with for</h3>
+  <p>Chrome names this "Email Work or personal".</p>
+  <div class="example" data-case="a1" data-expected="review">
+<label for="a1-email">Email</label>
+<label for="a1-email">Work or personal</label>
+<input type="email" id="a1-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a1-email&quot;&gt;Email&lt;/label&gt;
+&lt;label for=&quot;a1-email&quot;&gt;Work or personal&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;a1-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Wrapped label plus a label with for</h3>
+  <p>Chrome names this "Email We'll never share it".</p>
+  <div class="example" data-case="a2" data-expected="review">
+<label>Email
+  <input type="email" id="a2-email" autocomplete="email">
+</label>
+<label for="a2-email">We'll never share it</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;Email
+  &lt;input type=&quot;email&quot; id=&quot;a2-email&quot; autocomplete=&quot;email&quot;&gt;
+&lt;/label&gt;
+&lt;label for=&quot;a2-email&quot;&gt;We&#x27;ll never share it&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Custom checkbox styling</h3>
+  <p>A very common pattern. The checkbox is wrapped in one label for the custom tick graphic, and a second label holds the text. Chrome names it "Remember me", because the first label is empty. Axe still flags it.</p>
+  <div class="example" data-case="a3" data-expected="review">
+<label class="fake-check">
+  <input type="checkbox" id="a3-remember">
+  <span class="tick" aria-hidden="true"></span>
+</label>
+<label for="a3-remember">Remember me</label>
+  </div>
+  <pre><code class="language-html">&lt;label class=&quot;fake-check&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;a3-remember&quot;&gt;
+  &lt;span class=&quot;tick&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+&lt;/label&gt;
+&lt;label for=&quot;a3-remember&quot;&gt;Remember me&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Second label hidden visually</h3>
+  <p>Visually hidden text is still there for screen readers, so both labels count. Chrome names this "Phone Include your area code".</p>
+  <div class="example" data-case="a4" data-expected="review">
+<label for="a4-phone">Phone</label>
+<label for="a4-phone" class="visually-hidden">Include your area code</label>
+<input type="tel" id="a4-phone" autocomplete="tel">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a4-phone&quot;&gt;Phone&lt;/label&gt;
+&lt;label for=&quot;a4-phone&quot; class=&quot;visually-hidden&quot;&gt;Include your area code&lt;/label&gt;
+&lt;input type=&quot;tel&quot; id=&quot;a4-phone&quot; autocomplete=&quot;tel&quot;&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Second label hidden with aria-hidden</h3>
+  <p>Chrome names this "Phone". Only one label is left for screen readers, but axe still flags it, because the field doesn't point to the visible label with <code>aria-labelledby</code>. Compare with B3.</p>
+  <div class="example" data-case="a5" data-expected="review">
+<label for="a5-phone">Phone</label>
+<label for="a5-phone" aria-hidden="true">(required)</label>
+<input type="tel" id="a5-phone" autocomplete="tel">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a5-phone&quot;&gt;Phone&lt;/label&gt;
+&lt;label for=&quot;a5-phone&quot; aria-hidden=&quot;true&quot;&gt;(required)&lt;/label&gt;
+&lt;input type=&quot;tel&quot; id=&quot;a5-phone&quot; autocomplete=&quot;tel&quot;&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Select with two labels</h3>
+  <div class="example" data-case="a6" data-expected="review">
+<label for="a6-state">State</label>
+<label for="a6-state">or territory</label>
+<select id="a6-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a6-state&quot;&gt;State&lt;/label&gt;
+&lt;label for=&quot;a6-state&quot;&gt;or territory&lt;/label&gt;
+&lt;select id=&quot;a6-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Textarea with two labels</h3>
+  <div class="example" data-case="a7" data-expected="review">
+<label for="a7-message">Message</label>
+<textarea id="a7-message"></textarea>
+<label for="a7-message">500 characters max</label>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a7-message&quot;&gt;Message&lt;/label&gt;
+&lt;textarea id=&quot;a7-message&quot;&gt;&lt;/textarea&gt;
+&lt;label for=&quot;a7-message&quot;&gt;500 characters max&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Three labels</h3>
+  <p>Chrome names this "Postcode Required 4 digits".</p>
+  <div class="example" data-case="a8" data-expected="review">
+<label for="a8-postcode">Postcode</label>
+<label for="a8-postcode">Required</label>
+<input type="text" id="a8-postcode" inputmode="numeric" autocomplete="postal-code">
+<label for="a8-postcode">4 digits</label>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a8-postcode&quot;&gt;Postcode&lt;/label&gt;
+&lt;label for=&quot;a8-postcode&quot;&gt;Required&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;a8-postcode&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;postal-code&quot;&gt;
+&lt;label for=&quot;a8-postcode&quot;&gt;4 digits&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">One label, or handled properly</h2>
+
+<p>Control cases. None of these are flagged.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> One label</h3>
+  <div class="example" data-case="b1" data-expected="pass">
+<label for="b1-email">Email</label>
+<input type="email" id="b1-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b1-email&quot;&gt;Email&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;b1-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b2" aria-labelledby="b2-title">
+  <h3 id="b2-title"><span class="case-id">B2</span> Second label hidden with display: none</h3>
+  <p>A label hidden from everyone is ignored, so only one counts.</p>
+  <div class="example" data-case="b2" data-expected="pass">
+<label for="b2-email">Email</label>
+<label for="b2-email" style="display: none;">Work or personal</label>
+<input type="email" id="b2-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b2-email&quot;&gt;Email&lt;/label&gt;
+&lt;label for=&quot;b2-email&quot; style=&quot;display: none;&quot;&gt;Work or personal&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;b2-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b3" aria-labelledby="b3-title">
+  <h3 id="b3-title"><span class="case-id">B3</span> Second label hidden with aria-hidden, and aria-labelledby on the field</h3>
+  <p>Same as A5, but the field points to the visible label with <code>aria-labelledby</code>. This is the one way to have two labels and not get flagged.</p>
+  <div class="example" data-case="b3" data-expected="pass">
+<label for="b3-phone" id="b3-label">Phone</label>
+<label for="b3-phone" aria-hidden="true">(required)</label>
+<input type="tel" id="b3-phone" aria-labelledby="b3-label" autocomplete="tel">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b3-phone&quot; id=&quot;b3-label&quot;&gt;Phone&lt;/label&gt;
+&lt;label for=&quot;b3-phone&quot; aria-hidden=&quot;true&quot;&gt;(required)&lt;/label&gt;
+&lt;input type=&quot;tel&quot; id=&quot;b3-phone&quot; aria-labelledby=&quot;b3-label&quot; autocomplete=&quot;tel&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b4" aria-labelledby="b4-title">
+  <h3 id="b4-title"><span class="case-id">B4</span> One label, plus aria-describedby for the extra text</h3>
+  <p>The better way to add hint text. Chrome names this "Email" and gives "We'll never share it" as the description.</p>
+  <div class="example" data-case="b4" data-expected="pass">
+<label for="b4-email">Email</label>
+<input type="email" id="b4-email" aria-describedby="b4-hint" autocomplete="email">
+<p id="b4-hint">We'll never share it</p>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b4-email&quot;&gt;Email&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;b4-email&quot; aria-describedby=&quot;b4-hint&quot; autocomplete=&quot;email&quot;&gt;
+&lt;p id=&quot;b4-hint&quot;&gt;We&#x27;ll never share it&lt;/p&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="b5" aria-labelledby="b5-title">
+  <h3 id="b5-title"><span class="case-id">B5</span> Label plus aria-labelledby</h3>
+  <p><code>aria-labelledby</code> isn't a label element, so it doesn't count. It wins over the label, so Chrome names this "Your email".</p>
+  <div class="example" data-case="b5" data-expected="pass">
+<label for="b5-email">Email</label>
+<span id="b5-text">Your email</span>
+<input type="email" id="b5-email" aria-labelledby="b5-text" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b5-email&quot;&gt;Email&lt;/label&gt;
+&lt;span id=&quot;b5-text&quot;&gt;Your email&lt;/span&gt;
+&lt;input type=&quot;email&quot; id=&quot;b5-email&quot; aria-labelledby=&quot;b5-text&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Not tested at all</h2>
+
+<p>The rule only looks at <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> and <code>&lt;textarea&gt;</code>. Other labelable elements with two labels slip past.</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Button with two labels</h3>
+  <p>A <code>&lt;button&gt;</code> is labelable too. Chrome names this "Save draft" (both labels, joined). See the <a href="testing-axe-rule-button-name.html">button-name</a> page for how a label overrides a button's own text.</p>
+  <div class="example" data-case="c1" data-expected="miss">
+<label for="c1-button">Save</label>
+<label for="c1-button">draft</label>
+<button type="button" id="c1-button"></button>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c1-button&quot;&gt;Save&lt;/label&gt;
+&lt;label for=&quot;c1-button&quot;&gt;draft&lt;/label&gt;
+&lt;button type=&quot;button&quot; id=&quot;c1-button&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Meter with two labels</h3>
+  <p>Chrome names this "Storage used".</p>
+  <div class="example" data-case="c2" data-expected="miss">
+<label for="c2-meter">Storage</label>
+<label for="c2-meter">used</label>
+<meter id="c2-meter" min="0" max="100" value="60"></meter>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c2-meter&quot;&gt;Storage&lt;/label&gt;
+&lt;label for=&quot;c2-meter&quot;&gt;used&lt;/label&gt;
+&lt;meter id=&quot;c2-meter&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot;&gt;&lt;/meter&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule doesn't flag these, but another rule does.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Label pointing at the wrong ID</h3>
+  <p>Looks like two labels, but the second one has a typo in its <code>for</code>, so only one actually points to the field. This rule passes it. The real problem is the orphaned label, which nothing flags. Here it doesn't matter, because the field is still named "Email".</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<label for="d1-email">Email</label>
+<label for="d1-emial">Work or personal</label>
+<input type="email" id="d1-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d1-email&quot;&gt;Email&lt;/label&gt;
+&lt;label for=&quot;d1-emial&quot;&gt;Work or personal&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;d1-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Label pointing at the wrong ID, and no other label</h3>
+  <p>The only label has a typo in its <code>for</code>, so the field has no name. Flagged by <code>label</code>, not this rule.</p>
+  <div class="example" data-case="d2" data-expected="other" data-other="label">
+<label for="d2-emial">Email</label>
+<input type="email" id="d2-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d2-emial&quot;&gt;Email&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;d2-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Error message added as a second label</h3>
+  <p>Some validation libraries show errors by adding a new <code>&lt;label for&gt;</code> next to the field. Press Submit with the field empty, and the field now has two labels. Chrome names it "Email This field is required".</p>
+  <div class="example" data-case="e1" data-expected="dynamic">
+<form id="e1-form" novalidate>
+  <label for="e1-email">Email</label>
+  <input type="email" id="e1-email" autocomplete="email">
+  <button type="submit" id="e1-button">Submit</button>
+</form>
+  </div>
+  <pre><code class="language-html">&lt;form id=&quot;e1-form&quot; novalidate&gt;
+  &lt;label for=&quot;e1-email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;e1-email&quot; autocomplete=&quot;email&quot;&gt;
+  &lt;button type=&quot;submit&quot; id=&quot;e1-button&quot;&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After submitting: needs review</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. It can tell when there are two labels, but not whether the result makes sense. These need a human to check.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Two labels that say the same thing</h3>
+  <p>Not flagged, because one of them is a <code>&lt;span&gt;</code>, not a label. Is the name "Email" or does the visible text read twice?</p>
+  <div class="example" data-case="f1" data-expected="manual">
+<label for="f1-email">Email</label>
+<span>Email</span>
+<input type="email" id="f1-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;f1-email&quot;&gt;Email&lt;/label&gt;
+&lt;span&gt;Email&lt;/span&gt;
+&lt;input type=&quot;email&quot; id=&quot;f1-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Label text far away from the field</h3>
+  <p>One label, so it passes. But the label is a long way from the field, so a screen magnifier user may never see them together.</p>
+  <div class="example" data-case="f2" data-expected="manual">
+<label for="f2-email">Email</label>
+<p>Fill in your details below. We use them to send your receipt and any updates about your order.</p>
+<input type="email" id="f2-email" autocomplete="email">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;f2-email&quot;&gt;Email&lt;/label&gt;
+&lt;p&gt;Fill in your details below. We use them to send your receipt and any updates about your order.&lt;/p&gt;
+&lt;input type=&quot;email&quot; id=&quot;f2-email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example label, .example input, .example select, .example textarea, .example button, .example meter { margin: 0.15em 0.4em 0.15em 0; }
+  .example .fake-check { display: inline-flex; align-items: center; }
+  .example .fake-check input { opacity: 0; position: absolute; }
+  .example .fake-check .tick { display: inline-block; width: 1em; height: 1em; border: 2px solid #55555c; }
+  .example .fake-check input:checked + .tick { background: #1a4f9c; box-shadow: inset 0 0 0 2px #fff; }
+  .example .fake-check input:focus-visible + .tick { outline: 2px solid #1a4f9c; outline-offset: 2px; }
+  .example .error { color: #b00020; font-weight: bold; }
+  .example .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<script>
+  // E1: show the error as a second label (the pattern some validation libraries use)
+  document.getElementById('e1-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('e1-email');
+    var error = document.getElementById('e1-error');
+    if (input.value.trim() === '') {
+      if (!error) {
+        error = document.createElement('label');
+        error.id = 'e1-error';
+        error.className = 'error';
+        error.setAttribute('for', 'e1-email');
+        error.textContent = 'This field is required';
+        input.insertAdjacentElement('afterend', error);
+      }
+    } else if (error) {
+      error.remove();
+    }
+  });
+</script>
+</body>
+</html>
