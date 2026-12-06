@@ -21,6 +21,7 @@
   .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
   .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
   .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
   .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
   .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
   .note { font-size: .9375rem; }
@@ -72,8 +73,9 @@
       <tr><td>Fail</td><td>16</td></tr>
       <tr><td>Needs review</td><td>2</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>3</td></tr>
-      <tr><td>Passes, but broken (axe misses it)</td><td>10</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>6</td></tr>
       <tr><td>Pass (valid control cases)</td><td>9</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -87,8 +89,8 @@
   <li><a href="#skipped">Skipped by the rule</a></li>
   <li><a href="#not-tested">Not tested at all</a></li>
   <li><a href="#other-rules">Flagged by a different rule instead</a></li>
-  <li><a href="#bad-names">Has a name, but it&#x27;s no good</a></li>
   <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
 </ul>
 
 <!-- section -->
@@ -490,77 +492,77 @@
 </article>
 <!-- section -->
 
-<h2 id="bad-names">Has a name, but it&#x27;s no good</h2>
-
-<p>This rule only checks that a name <em>exists</em>, not that it makes sense. Nothing in axe flags these.</p>
-<article class="case" id="g1" aria-labelledby="g1-title">
-  <h3 id="g1-title"><span class="case-id">G1</span> aria-label=&quot;textbox&quot;</h3>
-  <p>Announced as "textbox, edit text".</p>
-  <div class="example" data-case="g1" data-expected="miss">
-<div role="textbox" contenteditable="true" aria-label="textbox"></div>
-  </div>
-  <pre><code class="language-html">&lt;div role=&quot;textbox&quot; contenteditable=&quot;true&quot; aria-label=&quot;textbox&quot;&gt;&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="g2" aria-labelledby="g2-title">
-  <h3 id="g2-title"><span class="case-id">G2</span> Name doesn&#x27;t match the visible label</h3>
-  <p>The label isn't wrapped around the field or linked to it, so axe has nothing to compare. A voice control user saying "click Email" won't find it.</p>
-  <div class="example" data-case="g2" data-expected="miss">
-<span>Email</span>
-<div role="textbox" contenteditable="true" aria-label="Username"></div>
-  </div>
-  <pre><code class="language-html">&lt;span&gt;Email&lt;/span&gt;
-&lt;div role=&quot;textbox&quot; contenteditable=&quot;true&quot; aria-label=&quot;Username&quot;&gt;&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="g3" aria-labelledby="g3-title">
-  <h3 id="g3-title"><span class="case-id">G3</span> Textbox you can&#x27;t type into</h3>
-  <p>The name is fine, but there's no <code>contenteditable</code> or <code>tabindex</code>. You can't tab to it or type in it.</p>
-  <div class="example" data-case="g3" data-expected="miss">
-<div role="textbox" aria-label="Email"></div>
-  </div>
-  <pre><code class="language-html">&lt;div role=&quot;textbox&quot; aria-label=&quot;Email&quot;&gt;&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="g4" aria-labelledby="g4-title">
-  <h3 id="g4-title"><span class="case-id">G4</span> Slider you can&#x27;t reach with the keyboard</h3>
-  <p>No <code>tabindex</code>, so keyboard users can't get to it.</p>
-  <div class="example" data-case="g4" data-expected="miss">
-<div role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">50%</div>
-  </div>
-  <pre><code class="language-html">&lt;div role=&quot;slider&quot; aria-label=&quot;Volume&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;50&quot;&gt;50%&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article>
-<!-- section -->
-
 <h2 id="dynamic">Changes after interaction</h2>
 
 <p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
-<article class="case" id="h1" aria-labelledby="h1-title">
-  <h3 id="h1-title"><span class="case-id">H1</span> Listbox with no name, hidden until opened</h3>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Listbox with no name, hidden until opened</h3>
   <p>Axe doesn't test hidden content. The missing name is only found once the list is shown.</p>
-  <div class="example" data-case="h1" data-expected="dynamic">
-<button type="button" id="h1-button" aria-expanded="false" aria-controls="h1-list">Choose a fruit</button>
-<div role="listbox" id="h1-list" tabindex="0" hidden>
+  <div class="example" data-case="g1" data-expected="dynamic">
+<button type="button" id="g1-button" aria-expanded="false" aria-controls="g1-list">Choose a fruit</button>
+<div role="listbox" id="g1-list" tabindex="0" hidden>
   <div role="option">Apple</div>
   <div role="option">Banana</div>
   <div role="option">Cherry</div>
 </div>
   </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;h1-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;h1-list&quot;&gt;Choose a fruit&lt;/button&gt;
-&lt;div role=&quot;listbox&quot; id=&quot;h1-list&quot; tabindex=&quot;0&quot; hidden&gt;
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;g1-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;g1-list&quot;&gt;Choose a fruit&lt;/button&gt;
+&lt;div role=&quot;listbox&quot; id=&quot;g1-list&quot; tabindex=&quot;0&quot; hidden&gt;
   &lt;div role=&quot;option&quot;&gt;Apple&lt;/div&gt;
   &lt;div role=&quot;option&quot;&gt;Banana&lt;/div&gt;
   &lt;div role=&quot;option&quot;&gt;Cherry&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   <p class="result"><span class="badge dynamic">On load: pass. After opening: fail</span></p>
-</article><article class="case" id="h2" aria-labelledby="h2-title">
-  <h3 id="h2-title"><span class="case-id">H2</span> Text becomes editable with no name</h3>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Text becomes editable with no name</h3>
   <p>Pressing Edit turns the paragraph into a textbox, but the script doesn't give it a name.</p>
-  <div class="example" data-case="h2" data-expected="dynamic">
-<button type="button" id="h2-button">Edit</button>
-<p id="h2-text">Sydney</p>
+  <div class="example" data-case="g2" data-expected="dynamic">
+<button type="button" id="g2-button">Edit</button>
+<p id="g2-text">Sydney</p>
   </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;h2-button&quot;&gt;Edit&lt;/button&gt;
-&lt;p id=&quot;h2-text&quot;&gt;Sydney&lt;/p&gt;</code></pre>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;g2-button&quot;&gt;Edit&lt;/button&gt;
+&lt;p id=&quot;g2-text&quot;&gt;Sydney&lt;/p&gt;</code></pre>
   <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name is any good, or the thing actually works, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="h1" aria-labelledby="h1-title">
+  <h3 id="h1-title"><span class="case-id">H1</span> aria-label=&quot;textbox&quot;</h3>
+  <p>Announced as "textbox, edit text".</p>
+  <div class="example" data-case="h1" data-expected="manual">
+<div role="textbox" contenteditable="true" aria-label="textbox"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;textbox&quot; contenteditable=&quot;true&quot; aria-label=&quot;textbox&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="h2" aria-labelledby="h2-title">
+  <h3 id="h2-title"><span class="case-id">H2</span> Name doesn&#x27;t match the visible label</h3>
+  <p>The label isn't wrapped around the field or linked to it, so axe has nothing to compare. A voice control user saying "click Email" won't find it.</p>
+  <div class="example" data-case="h2" data-expected="manual">
+<span>Email</span>
+<div role="textbox" contenteditable="true" aria-label="Username"></div>
+  </div>
+  <pre><code class="language-html">&lt;span&gt;Email&lt;/span&gt;
+&lt;div role=&quot;textbox&quot; contenteditable=&quot;true&quot; aria-label=&quot;Username&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="h3" aria-labelledby="h3-title">
+  <h3 id="h3-title"><span class="case-id">H3</span> Textbox you can&#x27;t type into</h3>
+  <p>The name is fine, but there's no <code>contenteditable</code> or <code>tabindex</code>. You can't tab to it or type in it.</p>
+  <div class="example" data-case="h3" data-expected="manual">
+<div role="textbox" aria-label="Email"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;textbox&quot; aria-label=&quot;Email&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="h4" aria-labelledby="h4-title">
+  <h3 id="h4-title"><span class="case-id">H4</span> Slider you can&#x27;t reach with the keyboard</h3>
+  <p>No <code>tabindex</code>, so keyboard users can't get to it.</p>
+  <div class="example" data-case="h4" data-expected="manual">
+<div role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">50%</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;slider&quot; aria-label=&quot;Volume&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;50&quot;&gt;50%&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
 </article>
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
@@ -578,17 +580,17 @@
 </style>
 
 <script>
-  // H1: show or hide the listbox
-  document.getElementById('h1-button').addEventListener('click', function () {
-    var list = document.getElementById('h1-list');
+  // G1: show or hide the listbox
+  document.getElementById('g1-button').addEventListener('click', function () {
+    var list = document.getElementById('g1-list');
     var open = this.getAttribute('aria-expanded') === 'true';
     this.setAttribute('aria-expanded', open ? 'false' : 'true');
     list.hidden = open;
   });
 
-  // H2: make the text editable (bug: no name is added)
-  document.getElementById('h2-button').addEventListener('click', function () {
-    var text = document.getElementById('h2-text');
+  // G2: make the text editable (bug: no name is added)
+  document.getElementById('g2-button').addEventListener('click', function () {
+    var text = document.getElementById('g2-text');
     text.setAttribute('role', 'textbox');
     text.setAttribute('contenteditable', 'true');
     text.focus();

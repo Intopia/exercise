@@ -21,6 +21,7 @@
   .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
   .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
   .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
   .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
   .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
   .note { font-size: .9375rem; }
@@ -71,8 +72,9 @@
   <tbody>
       <tr><td>Fail</td><td>11</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
-      <tr><td>Passes, but broken (axe misses it)</td><td>8</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>4</td></tr>
       <tr><td>Pass (valid control cases)</td><td>6</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -84,8 +86,8 @@
   <li><a href="#names">Ways to give a name</a></li>
   <li><a href="#not-tested">Not tested at all</a></li>
   <li><a href="#other-rules">Flagged by a different rule instead</a></li>
-  <li><a href="#bad-names">Has a name, but it&#x27;s no good</a></li>
   <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
 </ul>
 
 <!-- section -->
@@ -430,13 +432,51 @@
 </article>
 <!-- section -->
 
-<h2 id="bad-names">Has a name, but it&#x27;s no good</h2>
+<h2 id="dynamic">Changes after interaction</h2>
 
-<p>This rule only checks that a name <em>exists</em>, not that it makes sense. Nothing in axe flags these.</p>
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
-  <h3 id="e1-title"><span class="case-id">E1</span> aria-label=&quot;dialog&quot;</h3>
+  <h3 id="e1-title"><span class="case-id">E1</span> Dialog with no name, hidden until opened</h3>
+  <p>Axe doesn't test hidden content. The missing name is only found once the dialog is open.</p>
+  <div class="example" data-case="e1" data-expected="dynamic">
+<button type="button" id="e1-button" aria-expanded="false" aria-controls="e1-dialog">Delete file</button>
+<div role="dialog" id="e1-dialog" hidden>
+  <h4>Delete file?</h4>
+  <p>This can't be undone.</p>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;e1-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;e1-dialog&quot;&gt;Delete file&lt;/button&gt;
+&lt;div role=&quot;dialog&quot; id=&quot;e1-dialog&quot; hidden&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After opening: fail</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Native dialog with no name, opened by script</h3>
+  <p>Opened with <code>show()</code>. Once open, it's exposed as a dialog with no name, but it still has no <code>role</code> attribute, so axe never tests it.</p>
+  <div class="example" data-case="e2" data-expected="dynamic">
+<button type="button" id="e2-button">Delete file</button>
+<dialog id="e2-dialog">
+  <h4>Delete file?</h4>
+  <p>This can't be undone.</p>
+</dialog>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;e2-button&quot;&gt;Delete file&lt;/button&gt;
+&lt;dialog id=&quot;e2-dialog&quot;&gt;
+  &lt;h4&gt;Delete file?&lt;/h4&gt;
+  &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
+&lt;/dialog&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">Not tested, open or closed</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name is any good, or the thing actually works, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> aria-label=&quot;dialog&quot;</h3>
   <p>Announced as "dialog, dialog".</p>
-  <div class="example" data-case="e1" data-expected="miss">
+  <div class="example" data-case="f1" data-expected="manual">
 <div role="dialog" aria-label="dialog">
   <h4>Delete file?</h4>
   <p>This can't be undone.</p>
@@ -446,27 +486,27 @@
   &lt;h4&gt;Delete file?&lt;/h4&gt;
   &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e2" aria-labelledby="e2-title">
-  <h3 id="e2-title"><span class="case-id">E2</span> aria-labelledby points to the close button</h3>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> aria-labelledby points to the close button</h3>
   <p>A copy and paste slip. The dialog is now called "Close".</p>
-  <div class="example" data-case="e2" data-expected="miss">
-<div role="dialog" aria-labelledby="e2-close">
+  <div class="example" data-case="f2" data-expected="manual">
+<div role="dialog" aria-labelledby="f2-close">
   <h4>Delete file?</h4>
   <p>This can't be undone.</p>
-  <button type="button" id="e2-close">Close</button>
+  <button type="button" id="f2-close">Close</button>
 </div>
   </div>
-  <pre><code class="language-html">&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;e2-close&quot;&gt;
+  <pre><code class="language-html">&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;f2-close&quot;&gt;
   &lt;h4&gt;Delete file?&lt;/h4&gt;
   &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
-  &lt;button type=&quot;button&quot; id=&quot;e2-close&quot;&gt;Close&lt;/button&gt;
+  &lt;button type=&quot;button&quot; id=&quot;f2-close&quot;&gt;Close&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e3" aria-labelledby="e3-title">
-  <h3 id="e3-title"><span class="case-id">E3</span> Name doesn&#x27;t match the heading</h3>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f3" aria-labelledby="f3-title">
+  <h3 id="f3-title"><span class="case-id">F3</span> Name doesn&#x27;t match the heading</h3>
   <p>Someone left a placeholder name behind.</p>
-  <div class="example" data-case="e3" data-expected="miss">
+  <div class="example" data-case="f3" data-expected="manual">
 <div role="dialog" aria-label="Modal 1">
   <h4>Delete file?</h4>
   <p>This can't be undone.</p>
@@ -476,63 +516,25 @@
   &lt;h4&gt;Delete file?&lt;/h4&gt;
   &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e4" aria-labelledby="e4-title">
-  <h3 id="e4-title"><span class="case-id">E4</span> aria-labelledby points to the whole body text</h3>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f4" aria-labelledby="f4-title">
+  <h3 id="f4-title"><span class="case-id">F4</span> aria-labelledby points to the whole body text</h3>
   <p>The name is the entire message, read out every time you move into the dialog. That's what <code>aria-describedby</code> is for.</p>
-  <div class="example" data-case="e4" data-expected="miss">
-<div role="dialog" aria-labelledby="e4-body">
-  <div id="e4-body">
+  <div class="example" data-case="f4" data-expected="manual">
+<div role="dialog" aria-labelledby="f4-body">
+  <div id="f4-body">
     <h4>Delete file?</h4>
     <p>This will remove the file from all shared folders. Anyone with a link will lose access. This can't be undone.</p>
   </div>
 </div>
   </div>
-  <pre><code class="language-html">&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;e4-body&quot;&gt;
-  &lt;div id=&quot;e4-body&quot;&gt;
+  <pre><code class="language-html">&lt;div role=&quot;dialog&quot; aria-labelledby=&quot;f4-body&quot;&gt;
+  &lt;div id=&quot;f4-body&quot;&gt;
     &lt;h4&gt;Delete file?&lt;/h4&gt;
     &lt;p&gt;This will remove the file from all shared folders. Anyone with a link will lose access. This can&#x27;t be undone.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article>
-<!-- section -->
-
-<h2 id="dynamic">Changes after interaction</h2>
-
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
-<article class="case" id="f1" aria-labelledby="f1-title">
-  <h3 id="f1-title"><span class="case-id">F1</span> Dialog with no name, hidden until opened</h3>
-  <p>Axe doesn't test hidden content. The missing name is only found once the dialog is open.</p>
-  <div class="example" data-case="f1" data-expected="dynamic">
-<button type="button" id="f1-button" aria-expanded="false" aria-controls="f1-dialog">Delete file</button>
-<div role="dialog" id="f1-dialog" hidden>
-  <h4>Delete file?</h4>
-  <p>This can't be undone.</p>
-</div>
-  </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f1-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;f1-dialog&quot;&gt;Delete file&lt;/button&gt;
-&lt;div role=&quot;dialog&quot; id=&quot;f1-dialog&quot; hidden&gt;
-  &lt;h4&gt;Delete file?&lt;/h4&gt;
-  &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
-&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge dynamic">On load: pass. After opening: fail</span></p>
-</article><article class="case" id="f2" aria-labelledby="f2-title">
-  <h3 id="f2-title"><span class="case-id">F2</span> Native dialog with no name, opened by script</h3>
-  <p>Opened with <code>show()</code>. Once open, it's exposed as a dialog with no name, but it still has no <code>role</code> attribute, so axe never tests it.</p>
-  <div class="example" data-case="f2" data-expected="dynamic">
-<button type="button" id="f2-button">Delete file</button>
-<dialog id="f2-dialog">
-  <h4>Delete file?</h4>
-  <p>This can't be undone.</p>
-</dialog>
-  </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Delete file&lt;/button&gt;
-&lt;dialog id=&quot;f2-dialog&quot;&gt;
-  &lt;h4&gt;Delete file?&lt;/h4&gt;
-  &lt;p&gt;This can&#x27;t be undone.&lt;/p&gt;
-&lt;/dialog&gt;</code></pre>
-  <p class="result"><span class="badge dynamic">Not tested, open or closed</span></p>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
 </article>
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
@@ -547,17 +549,17 @@
 </style>
 
 <script>
-  // F1: show or hide the dialog
-  document.getElementById('f1-button').addEventListener('click', function () {
-    var dialog = document.getElementById('f1-dialog');
+  // E1: show or hide the dialog
+  document.getElementById('e1-button').addEventListener('click', function () {
+    var dialog = document.getElementById('e1-dialog');
     var open = this.getAttribute('aria-expanded') === 'true';
     this.setAttribute('aria-expanded', open ? 'false' : 'true');
     dialog.hidden = open;
   });
 
-  // F2: open or close the native dialog (non-modal)
-  document.getElementById('f2-button').addEventListener('click', function () {
-    var dialog = document.getElementById('f2-dialog');
+  // E2: open or close the native dialog (non-modal)
+  document.getElementById('e2-button').addEventListener('click', function () {
+    var dialog = document.getElementById('e2-dialog');
     if (dialog.open) { dialog.close(); } else { dialog.show(); }
   });
 </script>

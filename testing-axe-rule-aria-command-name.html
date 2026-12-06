@@ -10,7 +10,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
   .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
   .case h3 { margin-top: 0; }
@@ -22,9 +21,11 @@
   .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
   .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
   .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
   .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
   .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
   .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
 </style>
 </head>
 <body>
@@ -54,8 +55,6 @@
 
 <p>Native elements like <code>&lt;button&gt;</code> and <code>&lt;a href&gt;</code> are left to other rules (<code>button-name</code> and <code>link-name</code>), even when they have one of these roles.</p>
 
-<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/03-axe-report-aria-command-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
-
 <p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
 
 <table>
@@ -64,8 +63,9 @@
   <tbody>
       <tr><td>Fail</td><td>16</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>5</td></tr>
-      <tr><td>Passes, but broken (axe misses it)</td><td>7</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
       <tr><td>Pass (valid control cases)</td><td>9</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -77,8 +77,8 @@
   <li><a href="#names">Ways to give a name</a></li>
   <li><a href="#not-tested">Not tested at all</a></li>
   <li><a href="#other-rules">Flagged by a different rule instead</a></li>
-  <li><a href="#bad-names">Has a name, but it&#x27;s no good</a></li>
   <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
 </ul>
 
 <!-- section -->
@@ -415,21 +415,55 @@
 </article>
 <!-- section -->
 
-<h2 id="bad-names">Has a name, but it&#x27;s no good</h2>
+<h2 id="dynamic">Changes after interaction</h2>
 
-<p>This rule only checks that a name <em>exists</em>, not that it makes sense. Nothing in axe flags these.</p>
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
-  <h3 id="e1-title"><span class="case-id">E1</span> A symbol as the name</h3>
+  <h3 id="e1-title"><span class="case-id">E1</span> Play button loses its name</h3>
+  <p>When pressed, the script is meant to change the label to "Pause", but it sets it to an empty string.</p>
+  <div class="example" data-case="e1" data-expected="dynamic">
+<div role="button" tabindex="0" id="e1-button" aria-label="Play">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L13 8 L4 14 Z" fill="currentColor"/></svg>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;button&quot; tabindex=&quot;0&quot; id=&quot;e1-button&quot; aria-label=&quot;Play&quot;&gt;
+  &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2 L13 8 L4 14 Z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Menu with an empty item, hidden until opened</h3>
+  <p>Axe doesn't test hidden content. The empty menu item is only found once the menu is open.</p>
+  <div class="example" data-case="e2" data-expected="dynamic">
+<button type="button" id="e2-button" aria-expanded="false" aria-controls="e2-menu">Options</button>
+<div role="menu" id="e2-menu" aria-label="Options" hidden>
+  <div role="menuitem" tabindex="-1">Rename</div>
+  <div role="menuitem" tabindex="-1"></div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;e2-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;e2-menu&quot;&gt;Options&lt;/button&gt;
+&lt;div role=&quot;menu&quot; id=&quot;e2-menu&quot; aria-label=&quot;Options&quot; hidden&gt;
+  &lt;div role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;Rename&lt;/div&gt;
+  &lt;div role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After opening: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name is any good, or the thing actually works, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> A symbol as the name</h3>
   <p>Screen readers will say "times" or "multiplication sign".</p>
-  <div class="example" data-case="e1" data-expected="miss">
+  <div class="example" data-case="f1" data-expected="manual">
 <div role="button" tabindex="0">×</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;button&quot; tabindex=&quot;0&quot;&gt;×&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e2" aria-labelledby="e2-title">
-  <h3 id="e2-title"><span class="case-id">E2</span> aria-label=&quot;button&quot;</h3>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> aria-label=&quot;button&quot;</h3>
   <p>An icon button announced as "button, button".</p>
-  <div class="example" data-case="e2" data-expected="miss">
+  <div class="example" data-case="f2" data-expected="manual">
 <div role="button" tabindex="0" aria-label="button">
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2"/></svg>
 </div>
@@ -437,69 +471,35 @@
   <pre><code class="language-html">&lt;div role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;button&quot;&gt;
   &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 3 L13 13 M13 3 L3 13&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/&gt;&lt;/svg&gt;
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e3" aria-labelledby="e3-title">
-  <h3 id="e3-title"><span class="case-id">E3</span> Vague link text</h3>
-  <div class="example" data-case="e3" data-expected="miss">
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f3" aria-labelledby="f3-title">
+  <h3 id="f3-title"><span class="case-id">F3</span> Vague link text</h3>
+  <div class="example" data-case="f3" data-expected="manual">
 <div role="link" tabindex="0">Click here</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;link&quot; tabindex=&quot;0&quot;&gt;Click here&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article><article class="case" id="e4" aria-labelledby="e4-title">
-  <h3 id="e4-title"><span class="case-id">E4</span> Not keyboard accessible</h3>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="f4" aria-labelledby="f4-title">
+  <h3 id="f4-title"><span class="case-id">F4</span> Not keyboard accessible</h3>
   <p>The name is fine, but without <code>tabindex</code> you can't tab to it.</p>
-  <div class="example" data-case="e4" data-expected="miss">
+  <div class="example" data-case="f4" data-expected="manual">
 <div role="link">Read more</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;link&quot;&gt;Read more&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-</article>
-<!-- section -->
-
-<h2 id="dynamic">Changes after interaction</h2>
-
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
-<article class="case" id="f1" aria-labelledby="f1-title">
-  <h3 id="f1-title"><span class="case-id">F1</span> Play button loses its name</h3>
-  <p>When pressed, the script is meant to change the label to "Pause", but it sets it to an empty string.</p>
-  <div class="example" data-case="f1" data-expected="dynamic">
-<div role="button" tabindex="0" id="f1-button" aria-label="Play">
-  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L13 8 L4 14 Z" fill="currentColor"/></svg>
-</div>
-  </div>
-  <pre><code class="language-html">&lt;div role=&quot;button&quot; tabindex=&quot;0&quot; id=&quot;f1-button&quot; aria-label=&quot;Play&quot;&gt;
-  &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2 L13 8 L4 14 Z&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;
-&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
-</article><article class="case" id="f2" aria-labelledby="f2-title">
-  <h3 id="f2-title"><span class="case-id">F2</span> Menu with an empty item, hidden until opened</h3>
-  <p>Axe doesn't test hidden content. The empty menu item is only found once the menu is open.</p>
-  <div class="example" data-case="f2" data-expected="dynamic">
-<button type="button" id="f2-button" aria-expanded="false" aria-controls="f2-menu">Options</button>
-<div role="menu" id="f2-menu" aria-label="Options" hidden>
-  <div role="menuitem" tabindex="-1">Rename</div>
-  <div role="menuitem" tabindex="-1"></div>
-</div>
-  </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f2-button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;f2-menu&quot;&gt;Options&lt;/button&gt;
-&lt;div role=&quot;menu&quot; id=&quot;f2-menu&quot; aria-label=&quot;Options&quot; hidden&gt;
-  &lt;div role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;Rename&lt;/div&gt;
-  &lt;div role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge dynamic">On load: pass. After opening: fail</span></p>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
 </article>
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
 </main>
 <script>
-  // F1: play/pause button (bug: should set aria-label to "Pause")
-  document.getElementById('f1-button').addEventListener('click', function () {
+  // E1: play/pause button (bug: should set aria-label to "Pause")
+  document.getElementById('e1-button').addEventListener('click', function () {
     this.setAttribute('aria-label', '');
   });
 
-  // F2: show or hide the menu
-  document.getElementById('f2-button').addEventListener('click', function () {
-    var menu = document.getElementById('f2-menu');
+  // E2: show or hide the menu
+  document.getElementById('e2-button').addEventListener('click', function () {
+    var menu = document.getElementById('e2-menu');
     var open = this.getAttribute('aria-expanded') === 'true';
     this.setAttribute('aria-expanded', open ? 'false' : 'true');
     menu.hidden = open;
