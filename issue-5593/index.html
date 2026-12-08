@@ -7,6 +7,19 @@
   <style>
     body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
     code { background: #f0f0f2; padding: 0 0.2em; }
+    table {
+      border-collapse: collapse;
+      margin: 1em 0;
+    }
+    th, td {
+      padding: .5em;
+      border: 1px solid #777;
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody th[scope="row"] { font-weight: normal; }
+    .note { font-weight: normal; font-size: 0.9em; }
+
   </style>
 </head>
 <body>
@@ -19,8 +32,8 @@
 <ol>
   <li>Open it fresh in a new tab (don't reuse a tab).</li>
   <li>Read all (NVDA: Insert + Down arrow. JAWS: Insert + Down arrow. VoiceOver: VO + A).</li>
-  <li>Move through with the arrow keys (or VO + Right arrow).</li>
-  <li>Press Tab to reach the button, then try to use it.</li>
+  <li>Move through with the arrow keys (or VO + Right arrow). With VoiceOver, an iframe is a group: press VO + Shift + Down arrow to move inside it.</li>
+  <li>Press Tab to reach the button, then try to use it. The buttons don't do anything, so "use" means it's focused and announced as a button.</li>
   <li>Note "read" or "hidden" for the page, plus anything odd.</li>
 </ol>
 
@@ -34,10 +47,14 @@
 </ol>
 
 <h2>Results</h2>
+
+<p>Use "read", "hidden" or "partial" in each cell, and add details in the notes below. For cases 4 and 5, the outer heading isn't hidden, so only the "Frame button" inside the iframe is being tested.</p>
+
 <table>
   <thead>
     <tr>
       <th scope="col">Case</th>
+      <th scope="col">Method</th>
       <th scope="col">JAWS + Chrome</th>
       <th scope="col">NVDA + Firefox</th>
       <th scope="col">NVDA + Chrome</th>
@@ -46,49 +63,147 @@
   </thead>
   <tbody>
     <tr>
-      <td>1. Control</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="rowgroup" rowspan="3">1. Control</th>
+      <th scope="row">Read all</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
     <tr>
-      <td>2. body</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="row">Next item (arrows / VO + Right)</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
     <tr>
-      <td>3. html</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="row">Tab to button</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="3">2. body</th>
+      <th scope="row">Read all</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
     <tr>
-      <td>4. iframe body</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="row">Next item (arrows / VO + Right)</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
     <tr>
-      <td>5. iframe html</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="row">Tab to button</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="3">3. html</th>
+      <th scope="row">Read all</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
     <tr>
-      <td>Versions</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th scope="row">Next item (arrows / VO + Right)</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+    <tr>
+      <th scope="row">Tab to button</th>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="3">4. iframe body<br><span class="note">Frame button only</span></th>
+      <th scope="row">Read all</th>
+      <td>Read</td>
+      <td>Hidden - does not read button, stops at iframe</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+    <tr>
+      <th scope="row">Next item (arrows / VO + Right)</th>
+      <td>Read</td>
+      <td>Hidden - cannot move inside iframe to access button</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+    <tr>
+      <th scope="row">Tab to button</th>
+      <td>Read</td>
+      <td>Hidden - cannot TAB to button</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="3">5. iframe html<br><span class="note">Frame button only</span></th>
+      <th scope="row">Read all</th>
+      <td>Read</td>
+      <td>Hidden - does not read button, stops at iframe</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+    <tr>
+      <th scope="row">Next item (arrows / VO + Right)</th>
+      <td>Read</td>
+      <td>Hidden - cannot move inside iframe to access button</td>
+      <td>Read</td>
+      <td>Read</td>
+    </tr>
+    <tr>
+      <th scope="row">Tab to button</th>
+      <td>Read</td>
+      <td>Hidden - cannot move inside iframe to access button</td>
+      <td>Read</td>
+      <td>Read</td>
     </tr>
   </tbody>
 </table>
+
+<h2>Browser versions</h2>
+<ul>
+  <li>Firefox 161.0.1</li>
+  <li>Chrome Version 158.0.8127.108</li>
+  <li>Safari Version 27.2 (21625.2.8.18.4)</li>
+</ul>
+
+<h2>Screen reader versions</h2>
+<ul>
+  <li>JAWS 2026.2608.25</li>
+  <li>NVDA 2026.3 (2026.3.0.58174)</li>
+  <li>VoiceOver on macOS [add version]</li>
+</ul>
+
+
+<h2>Notes</h2>
+<ul>
+  <li>On the top-level document (cases 2 and 3), <code>aria-hidden</code> on <code>body</code> and <code>html</code> was ignored in every combination.</li>
+  <li>Inside an iframe (cases 4 and 5), only Firefox hid the content. NVDA read-all stopped at the iframe, the arrow keys couldn't move inside it, and Tab didn't reach the frame button.</li>
+  <li>With VoiceOver, you need to move inside the frame group (VO + Shift + Down arrow) to reach the iframe content. That's normal iframe behaviour, not <code>aria-hidden</code>. Once inside, the frame button was read.</li>
+</ul>
 </main>
 </body>
 </html>
