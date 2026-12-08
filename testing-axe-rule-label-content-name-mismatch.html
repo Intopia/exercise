@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule label-content-name-mismatch</title>
+  <meta name="description" content="Test cases for the axe-core rule label-content-name-mismatch, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>label-content-name-mismatch</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch"><code>label-content-name-mismatch</code></a> (axe-core 4.14). The rule checks that when a control's name comes from <code>aria-label</code> or <code>aria-labelledby</code>, its visible text is part of that name. That way, a voice control user can say what they see.</p>
+
+<p>The rule only runs on an element when <strong>all</strong> of these are true:</p>
+
+<ul>
+  <li>It has a widget role that can take its name from content (like <code>button</code>, <code>link</code>, <code>tab</code>, <code>menuitem</code> or <code>checkbox</code>).</li>
+  <li>It has a non-empty <code>aria-label</code> or <code>aria-labelledby</code>.</li>
+  <li>It has visible text content inside it.</li>
+</ul>
+
+<p>Then the <code>label-content-name-mismatch</code> check compares the two:</p>
+
+<ul>
+  <li>If the visible text is found in the name, in the same word order, it passes. Case and punctuation don't matter.</li>
+  <li>If either the visible text or the name isn't really words (a symbol like "X" or an emoji), it's needs review.</li>
+  <li>For checkboxes, radios, switches and similar, a mismatch is needs review rather than a fail, as the visible text might be the state (like "On").</li>
+  <li>Otherwise it fails.</li>
+</ul>
+
+<p>Axe maps this rule to WCAG 2.5.3 Label in name. The biggest thing to know is what it doesn't look at: anything whose visible label isn't its own text content. Form fields, input buttons, images of text and <code>&lt;label&gt;</code> elements are all left out. See the "Not tested at all" section.</p>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/32-axe-report-label-content-name-mismatch.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>10</td></tr>
+      <tr><td>Needs review</td><td>4</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>5</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>6</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>3</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#fails">Visible text not in the name</a></li>
+  <li><a href="#review">Needs review</a></li>
+  <li><a href="#false-positives">Fails, but it&#x27;s arguably fine</a></li>
+  <li><a href="#names">Visible text is in the name</a></li>
+  <li><a href="#not-tested">Not tested at all</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="fails">Visible text not in the name</h2>
+
+<p>These all fail. A voice control user saying the visible text won't find the control.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Button with a different aria-label</h3>
+  <p>Shows "Save", named "Submit form".</p>
+  <div class="example" data-case="a1" data-expected="fail">
+<button type="button" aria-label="Submit form">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Submit form&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> &quot;Read more&quot; link with a different aria-label</h3>
+  <p>A common attempt to fix vague links. It's named "Annual report 2026", so saying "click read more" doesn't work. Compare with D1.</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<a href="#a2" aria-label="Annual report 2026">Read more</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#a2&quot; aria-label=&quot;Annual report 2026&quot;&gt;Read more&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> aria-labelledby pointing to different text</h3>
+  <p>Shows "Save", named "Download".</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<span id="a3-text">Download</span>
+<button type="button" aria-labelledby="a3-text">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a3-text&quot;&gt;Download&lt;/span&gt;
+&lt;button type=&quot;button&quot; aria-labelledby=&quot;a3-text&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Custom button with a different aria-label</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<div role="button" tabindex="0" aria-label="Remove item">Delete</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Remove item&quot;&gt;Delete&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Tab with a different aria-label</h3>
+  <p>Shows "Profile", named "Tab 1".</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<div role="tablist" aria-label="Account">
+  <div role="tab" tabindex="0" aria-label="Tab 1">Profile</div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;tablist&quot; aria-label=&quot;Account&quot;&gt;
+  &lt;div role=&quot;tab&quot; tabindex=&quot;0&quot; aria-label=&quot;Tab 1&quot;&gt;Profile&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Menu item with a different aria-label</h3>
+  <div class="example" data-case="a6" data-expected="fail">
+<div role="menu" aria-label="Actions">
+  <div role="menuitem" tabindex="-1" aria-label="Remove">Delete</div>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;menu&quot; aria-label=&quot;Actions&quot;&gt;
+  &lt;div role=&quot;menuitem&quot; tabindex=&quot;-1&quot; aria-label=&quot;Remove&quot;&gt;Delete&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Same words, different order</h3>
+  <p>Shows "Send message", named "Message send". Word order counts.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<button type="button" aria-label="Message send">Send message</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Message send&quot;&gt;Send message&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Visible text hidden with aria-hidden</h3>
+  <p>The "Save" text is hidden from screen readers, but still on screen. Axe still treats it as visible text, which is right: it's what a sighted voice control user sees.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<button type="button" aria-label="Delete"><span aria-hidden="true">Save</span></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Delete&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> Different form of the word</h3>
+  <p>Shows "Saved", named "Save". "saved" isn't found in "save".</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<button type="button" aria-label="Save">Saved</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Save&quot;&gt;Saved&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="review">Needs review</h2>
+
+<p>Axe can't decide these.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> &quot;X&quot; as a close button</h3>
+  <p>A single letter isn't counted as real words, so axe can't tell if "Close" is a match.</p>
+  <div class="example" data-case="b1" data-expected="review">
+<button type="button" aria-label="Close">X</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;X&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="b2" aria-labelledby="b2-title">
+  <h3 id="b2-title"><span class="case-id">B2</span> Multiplication sign as a close button</h3>
+  <div class="example" data-case="b2" data-expected="review">
+<button type="button" aria-label="Close">&times;</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="b3" aria-labelledby="b3-title">
+  <h3 id="b3-title"><span class="case-id">B3</span> Emoji</h3>
+  <div class="example" data-case="b3" data-expected="review">
+<button type="button" aria-label="Delete">&#128465;&#65039;</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Delete&quot;&gt;&amp;#128465;&amp;#65039;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article><article class="case" id="b4" aria-labelledby="b4-title">
+  <h3 id="b4-title"><span class="case-id">B4</span> Checkbox showing its state</h3>
+  <p>Shows "On", named "Dark mode". For checkbox-like roles, the visible text might be the state, so axe asks rather than fails. The report gives a different message for this one.</p>
+  <div class="example" data-case="b4" data-expected="review">
+<div role="checkbox" aria-checked="true" tabindex="0" aria-label="Dark mode">On</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;checkbox&quot; aria-checked=&quot;true&quot; tabindex=&quot;0&quot; aria-label=&quot;Dark mode&quot;&gt;On&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge review">Expected result: needs review</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but it&#x27;s arguably fine</h2>
+
+<p></p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Digits vs words</h3>
+  <p>Shows "Page 2", named "Page two". Axe compares the text, so it fails. But speech recognition software turns "two" into "2" anyway, so a voice user saying "click page 2" may well get there. Still, matching exactly is easier.</p>
+  <div class="example" data-case="c1" data-expected="fail">
+<button type="button" aria-label="Page two">Page 2</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Page two&quot;&gt;Page 2&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Visible text is in the name</h2>
+
+<p>Control cases. All of these pass.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Name starts with the visible text</h3>
+  <p>The best way to add context. Named "Read more about the annual report".</p>
+  <div class="example" data-case="d1" data-expected="pass">
+<a href="#d1" aria-label="Read more about the annual report">Read more</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#d1&quot; aria-label=&quot;Read more about the annual report&quot;&gt;Read more&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Different case</h3>
+  <div class="example" data-case="d2" data-expected="pass">
+<button type="button" aria-label="save">SAVE</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;save&quot;&gt;SAVE&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> Extra punctuation</h3>
+  <div class="example" data-case="d3" data-expected="pass">
+<button type="button" aria-label="Save">Save!</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Save&quot;&gt;Save!&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="d4" aria-labelledby="d4-title">
+  <h3 id="d4-title"><span class="case-id">D4</span> Hyphen vs space</h3>
+  <p>Shows "Sign-in", named "Sign in".</p>
+  <div class="example" data-case="d4" data-expected="pass">
+<button type="button" aria-label="Sign in">Sign-in</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Sign in&quot;&gt;Sign-in&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="d5" aria-labelledby="d5-title">
+  <h3 id="d5-title"><span class="case-id">D5</span> aria-labelledby including itself</h3>
+  <p>The button points to its own text and then the row's text, so it's named "Edit Invoice 101".</p>
+  <div class="example" data-case="d5" data-expected="pass">
+<span id="d5-row">Invoice 101</span>
+<button type="button" id="d5-button" aria-labelledby="d5-button d5-row">Edit</button>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;d5-row&quot;&gt;Invoice 101&lt;/span&gt;
+&lt;button type=&quot;button&quot; id=&quot;d5-button&quot; aria-labelledby=&quot;d5-button d5-row&quot;&gt;Edit&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="d6" aria-labelledby="d6-title">
+  <h3 id="d6-title"><span class="case-id">D6</span> No aria-label at all</h3>
+  <p>The rule doesn't run, because the name comes from the content. Wherever you can, this is the fix: drop the <code>aria-label</code> and let the visible text be the name. No mismatch is possible.</p>
+  <div class="example" data-case="d6" data-expected="pass">
+<button type="button">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Not tested at all</h2>
+
+<p>The rule only compares an <code>aria-label</code> or <code>aria-labelledby</code> with the element's own text content. If the visible label is anywhere else, it's never checked.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Form field with a different aria-label</h3>
+  <p>Probably the most common real-world failure of 2.5.3. The visible label says "Email", but the field is named "Username". A text field has no text content, so the rule never runs.</p>
+  <div class="example" data-case="e1" data-expected="miss">
+<label for="e1-field">Email</label>
+<input type="text" id="e1-field" aria-label="Username">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;e1-field&quot;&gt;Email&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;e1-field&quot; aria-label=&quot;Username&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Input button with a different aria-label</h3>
+  <p>Shows "Go", named "Search". The visible text comes from <code>value</code>, not content.</p>
+  <div class="example" data-case="e2" data-expected="miss">
+<input type="submit" value="Go" aria-label="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;Go&quot; aria-label=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Label element that contradicts the button</h3>
+  <p>Shows "Save", but the <code>&lt;label&gt;</code> wins and names it "Delete". There's no <code>aria-label</code> or <code>aria-labelledby</code>, so the rule doesn't run.</p>
+  <div class="example" data-case="e3" data-expected="miss">
+<label for="e3-button">Delete</label>
+<button type="button" id="e3-button">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;e3-button&quot;&gt;Delete&lt;/label&gt;
+&lt;button type=&quot;button&quot; id=&quot;e3-button&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> Text inside an image</h3>
+  <p>The image shows the word "Save" (here it's a blank stand-in with <code>alt="Save"</code>). Alt text isn't visible text, so the rule doesn't run.</p>
+  <div class="example" data-case="e4" data-expected="miss">
+<button type="button" aria-label="Delete"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Save" width="16" height="16"></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Delete&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; alt=&quot;Save&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="e5" aria-labelledby="e5-title">
+  <h3 id="e5-title"><span class="case-id">E5</span> Text from CSS generated content</h3>
+  <p>Shows "Save" from a <code>::before</code> rule, named "Delete". Axe doesn't see CSS content as visible text.</p>
+  <div class="example" data-case="e5" data-expected="miss">
+<button type="button" aria-label="Delete" class="css-text"></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Delete&quot; class=&quot;css-text&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Text changes, aria-label doesn&#x27;t</h3>
+  <p>Press the button and its text changes to "Saved", but the script leaves <code>aria-label="Save"</code> as it is.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<button type="button" id="f1-button" aria-label="Save">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f1-button&quot; aria-label=&quot;Save&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Show more becomes Show less</h3>
+  <p>A disclosure button whose text flips, with an <code>aria-label</code> that was written for the first state only.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<button type="button" id="f2-button" aria-expanded="false" aria-label="Show more details">Show more</button>
+<p id="f2-details" hidden>Delivery takes 3 to 5 days.</p>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f2-button&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Show more details&quot;&gt;Show more&lt;/button&gt;
+&lt;p id=&quot;f2-details&quot; hidden&gt;Delivery takes 3 to 5 days.&lt;/p&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The visible text is in the name, so it passes. Whether the name actually means the same thing is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Visible text at the end of the name</h3>
+  <p>Named "Annual report, read more". It passes, because the visible text is in there. But WCAG's advice is to start the name with the visible text, and some voice software works better that way.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<a href="#g1" aria-label="Annual report, read more">Read more</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#g1&quot; aria-label=&quot;Annual report, read more&quot;&gt;Read more&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Name that changes the meaning</h3>
+  <p>Shows "Save", named "Don't save". "save" is found in the name, so it passes. It does the opposite of what it says.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<button type="button" aria-label="Don't save">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Don&#x27;t save&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Name that adds something important</h3>
+  <p>Shows "Save", named "Save and delete the original". It passes, but a sighted user has no idea the original gets deleted.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<button type="button" aria-label="Save and delete the original">Save</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Save and delete the original&quot;&gt;Save&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example button, .example [role="button"], .example input { vertical-align: middle; min-height: 2em; }
+  .example [role="button"], .example [role="tab"], .example [role="menuitem"], .example [role="checkbox"] {
+    display: inline-block; padding: 0.25em 0.75em; border: 1px solid #55555c; border-radius: 4px; cursor: pointer;
+  }
+  .example .css-text::before { content: "Save"; }
+</style>
+
+<script>
+  // F1: change the text but not the aria-label (bug)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    this.textContent = 'Saved';
+  });
+
+  // F2: flip the text but not the aria-label (bug)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    var open = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', open ? 'false' : 'true');
+    this.textContent = open ? 'Show more' : 'Show less';
+    document.getElementById('f2-details').hidden = open;
+  });
+</script>
+</body>
+</html>
