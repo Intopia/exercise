@@ -18,8 +18,22 @@
     .swatch-red { background: #d00000; }
     .swatch-blue { background: #1565c0; }
 
+    html { scroll-padding-top: 7rem; }
+
+    /* Readout bar: sits in the page flow, then sticks to the top while scrolling */
+    #verdict { position: sticky; top: 0; z-index: 10; margin: 1rem 0; padding: .6rem .8rem; background: #1a1a1a; color: #fff; border: 1px solid #767676; border-radius: 4px; font-size: 1rem; line-height: 1.5; }
+
     .revealed { background: #f0f7ff; color: #1a1a1a; padding: .75rem 1rem; border-radius: 6px; margin-top: 1rem; }
     .revealed a { color: #0b4f9c; }
+
+    .button:focus-visible,
+    button:focus-visible {
+      outline: none;
+    }
+
+    a:focus-visible {
+      color: #fff !important; 
+    }
   </style>
 </head>
 <body>
@@ -40,7 +54,21 @@
 
 <p><span class="swatch swatch-red">Red</span> = what has focus right now.</p>
 
-<p><span class="swatch swatch-blue">Blue</span> = where the next Tab press starts from (modelled).</p>
+<p><span class="swatch swatch-blue">Blue</span> = the sequential focus navigation starting point, where the next Tab press begins (modelled).</p>
+
+<p id="verdict" data-tracker aria-hidden="true">Press Tab. This bar says whether the blue box predicted where focus went.</p>
+
+
+<!-- section -->
+
+
+<h2>Paragraph example</h2>
+
+<div class="example">
+  <button type="button">Button A</button>
+  <p>A paragraph of text.</p>
+  <button type="button">Button B</button>
+</div>
 
 
 <!-- section -->
@@ -265,13 +293,13 @@ document.addEventListener('click', (e) => {
 (function () {
   const RED = '#d00000', BLUE = '#1565c0';
 
-  function makeBox(color, label, pad, labelAtBottom) {
+  function makeBox(color, label, pad, labelAtBottom, z, labelGap) {
     const box = document.createElement('div');
     box.setAttribute('data-tracker', '');
     box.setAttribute('aria-hidden', 'true');
     box.dataset.pad = pad;
     Object.assign(box.style, {
-      position: 'fixed', pointerEvents: 'none', zIndex: 2147483646, display: 'none',
+      position: 'fixed', pointerEvents: 'none', zIndex: z, display: 'none',
       border: '3px solid ' + color, boxSizing: 'border-box', borderRadius: '4px'
     });
     const tag = document.createElement('span');
@@ -279,14 +307,16 @@ document.addEventListener('click', (e) => {
     Object.assign(tag.style, {
       position: 'absolute', left: '-3px', background: color, color: '#fff',
       font: '600 11px/1.4 system-ui, sans-serif', padding: '0 4px', whiteSpace: 'nowrap',
-      [labelAtBottom ? 'bottom' : 'top']: '-17px'
+      [labelAtBottom ? 'bottom' : 'top']: '-' + labelGap + 'px'
     });
     box.appendChild(tag);
     document.body.appendChild(box);
     return box;
   }
-  const focusBox = makeBox(RED, 'focus', 2, false);
-  const startBox = makeBox(BLUE, 'Tab starts here', 7, true);
+  // The red box sits inside the blue one when they overlap. It is drawn on top,
+  // and its label is lifted clear of the blue outline so nothing is cut off.
+  const focusBox = makeBox(RED, 'focus', 2, false, 2147483647, 26);
+  const startBox = makeBox(BLUE, 'Focus starting point', 7, true, 2147483646, 17);
 
   // --- The model of where the next Tab press starts ---
   let sp = null;
@@ -350,20 +380,11 @@ document.addEventListener('click', (e) => {
   // point on blur() where other browsers leave it, and a positive tabindex
   // reorders the sequence in a way this plain DOM-order walk ignores. Rather
   // than quietly mispredict, check every Tab press and say when it misses.
-  const verdict = document.createElement('div');
-  verdict.setAttribute('data-tracker', '');
-  // aria-hidden, and deliberately not a live region. This page is used for
-  // screen reader testing, so anything that announces itself would land in the
-  // middle of the test being run and change its result.
-  verdict.setAttribute('aria-hidden', 'true');
-  Object.assign(verdict.style, {
-    position: 'fixed', left: '12px', bottom: '12px', zIndex: 2147483646,
-    maxWidth: 'min(460px, calc(100vw - 24px))', display: 'none',
-    background: '#1a1a1a', color: '#fff', padding: '10px 12px',
-    font: '400 13px/1.5 system-ui, sans-serif', borderRadius: '6px',
-    boxShadow: '0 2px 12px rgba(0,0,0,.4)', pointerEvents: 'none'
-  });
-  document.body.appendChild(verdict);
+  // The readout is the #verdict bar in the page. It is aria-hidden, and
+  // deliberately not a live region. This page is used for screen reader
+  // testing, so anything that announces itself would land in the middle of the
+  // test being run and change its result.
+  const verdict = document.getElementById('verdict');
 
   const FOCUSABLE = 'a[href],area[href],button,input,select,textarea,summary,iframe,[contenteditable],[tabindex]';
 
@@ -453,7 +474,6 @@ document.addEventListener('click', (e) => {
              describe(p.predicted) + ', but ' + key + ' went to ' + describe(landed) + '.' + why;
     }
     verdict.innerHTML = html;
-    verdict.style.display = 'block';
   }, true);
 })();
 </script>

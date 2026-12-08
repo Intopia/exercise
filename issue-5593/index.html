@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aria-hidden on html and body: screen reader tests for axe-core issue 5593</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+    code { background: #f0f0f2; padding: 0 0.2em; }
+  </style>
+</head>
+<body>
+<main>
+<h1>aria-hidden on html and body: screen reader tests</h1>
+
+<p>Test pages for <a href="https://github.com/dequelabs/axe-core/issues/5593">axe-core issue 5593</a>. Each page is one of the five snippets from the issue, used as a whole page. The only things added are a doctype, <code>lang="en"</code> and a <code>&lt;title&gt;</code>, so each page can be told apart in the browser.</p>
+
+<h2>For each page</h2>
+<ol>
+  <li>Open it fresh in a new tab (don't reuse a tab).</li>
+  <li>Read all (NVDA: Insert + Down arrow. JAWS: Insert + Down arrow. VoiceOver: VO + A).</li>
+  <li>Move through with the arrow keys (or VO + Right arrow).</li>
+  <li>Press Tab to reach the button, then try to use it.</li>
+  <li>Note "read" or "hidden" for the page, plus anything odd.</li>
+</ol>
+
+<h2>Test pages</h2>
+<ol>
+  <li><a href="aria-hidden-5593-1-control.html">Control</a></li>
+  <li><a href="aria-hidden-5593-2-body.html">aria-hidden on body</a></li>
+  <li><a href="aria-hidden-5593-3-html.html">aria-hidden on html</a></li>
+  <li><a href="aria-hidden-5593-4-iframe-body.html">aria-hidden on body in an iframe</a></li>
+  <li><a href="aria-hidden-5593-5-iframe-html.html">aria-hidden on html in an iframe</a></li>
+</ol>
+</main>
+</body>
+</html>

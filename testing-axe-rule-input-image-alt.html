@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule input-image-alt</title>
+  <meta name="description" content="Test cases for the axe-core rule input-image-alt, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>input-image-alt</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/input-image-alt"><code>input-image-alt</code></a> (axe-core 4.14). The rule checks that <code>&lt;input type="image"&gt;</code> buttons have alternative text.</p>
+
+<p>The input passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>non-empty-alt</code>: it has a non-empty <code>alt</code>.</li>
+  <li><code>aria-label</code>, <code>aria-labelledby</code> or <code>non-empty-title</code>.</li>
+  <li><code>implicit-label</code> or <code>explicit-label</code>: it has a <code>&lt;label&gt;</code>.</li>
+</ul>
+
+<p>Three things to know about how the rule works:</p>
+
+<ul>
+  <li>An image input is a submit button that shows a picture. Its alt text is the button's name, so it should say what the button does, not describe the picture.</li>
+  <li>With no alt, Chrome falls back to the name "Submit". So the button isn't silent, but you lose whatever the image was telling sighted users.</li>
+  <li>Axe maps this rule to both WCAG 1.1.1 Non-text content and 4.1.2 Name, role, value.</li>
+</ul>
+
+<p>Every image input on this page shows a magnifying glass. To keep the code short, the image is a tiny transparent GIF and the magnifying glass is drawn with CSS.</p>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/30-axe-report-input-image-alt.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>10</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>2</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>7</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>3</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No alt text</a></li>
+  <li><a href="#grey-area">Fails, but Chrome gives it a name</a></li>
+  <li><a href="#names">Ways to give alt text</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No alt text</h2>
+
+<p>These all fail. Chrome names most of them "Submit".</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> No alt</h3>
+  <p>Chrome names this "Submit".</p>
+  <div class="example" data-case="a1" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Empty alt</h3>
+  <p><code>alt=""</code> means decorative on an <code>&lt;img&gt;</code>, but a button can't be decorative. Chrome still names it "Submit".</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Alt with only spaces</h3>
+  <p>Chrome names this with the spaces, which is announced as nothing.</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="   ">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;   &quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Only a name attribute</h3>
+  <p><code>name</code> is sent with the form. It's never used as the accessible name.</p>
+  <div class="example" data-case="a4" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" name="search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; name=&quot;search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> No src and no alt</h3>
+  <p>With nothing to show, Chrome draws a small default button and names it "Submit".</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<input type="image">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Empty aria-label</h3>
+  <div class="example" data-case="a6" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" aria-label="">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; aria-label=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> aria-labelledby points to a missing ID</h3>
+  <p>A typo in the ID. The text's ID is <code>a7-text</code>, but the input points to <code>a7-txet</code>.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<span id="a7-text" hidden>Search</span>
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" aria-labelledby="a7-txet">
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a7-text&quot; hidden&gt;Search&lt;/span&gt;
+&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; aria-labelledby=&quot;a7-txet&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Disabled with no alt</h3>
+  <p>Still fails.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" disabled>
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; disabled&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> role=&quot;none&quot; with no alt</h3>
+  <p>A focusable button can't be made presentational. Also flagged by <code>presentation-role-conflict</code> and <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" role="none">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; role=&quot;none&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="grey-area">Fails, but Chrome gives it a name</h2>
+
+<p>Axe and Chrome disagree here, and it's reasonable to side with axe.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Only a value attribute</h3>
+  <p>Chrome uses <code>value</code> as a fallback, so this is named "Search". But <code>value</code> isn't a reliable source for an image input's name, and axe doesn't count it. Add <code>alt</code>.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" value="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; value=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give alt text</h2>
+
+<p>Control cases. All of these pass.</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Alt text that says what the button does</h3>
+  <p>The best option.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> aria-label</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" aria-label="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; aria-label=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-labelledby</h3>
+  <div class="example" data-case="c3" data-expected="pass">
+<span id="c3-text" hidden>Search</span>
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" aria-labelledby="c3-text">
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c3-text&quot; hidden&gt;Search&lt;/span&gt;
+&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; aria-labelledby=&quot;c3-text&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> Only a title</h3>
+  <p>Passes, but <code>title</code> is the weakest option.</p>
+  <div class="example" data-case="c4" data-expected="pass">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" title="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; title=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> Label element with for</h3>
+  <p>An image input is labelable.</p>
+  <div class="example" data-case="c5" data-expected="pass">
+<label for="c5-input">Search</label>
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" id="c5-input">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c5-input&quot;&gt;Search&lt;/label&gt;
+&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; id=&quot;c5-input&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> Wrapped in a label</h3>
+  <div class="example" data-case="c6" data-expected="pass">
+<label>Search
+  <input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32">
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;Search
+  &lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot;&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> Broken image with alt text</h3>
+  <p>The image doesn't load, so the alt text is shown instead. It still works as a button.</p>
+  <div class="example" data-case="c7" data-expected="pass">
+<input type="image" src="this-image-does-not-exist.png" alt="Search">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;this-image-does-not-exist.png&quot; alt=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes or skips these, but the name is missing or wrong.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Uppercase type</h3>
+  <p>Browsers treat <code>type="IMAGE"</code> as an image input, but axe's selector doesn't match it, so the missing alt isn't caught.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<input type="IMAGE" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;IMAGE&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Label contradicts the alt</h3>
+  <p>The alt says "Save", but the label wins, so Chrome names it "Delete". Nothing in axe flags it.</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<label for="d2-input">Delete</label>
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" id="d2-input" alt="Save">
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d2-input&quot;&gt;Delete&lt;/label&gt;
+&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; id=&quot;d2-input&quot; alt=&quot;Save&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule doesn't flag these, but another rule does.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Image input hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> elements, so this rule never sees it. But you can still tab to it.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="aria-hidden-focus">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" aria-hidden="true">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; aria-hidden=&quot;true&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> An img inside a button, with no alt</h3>
+  <p>For comparison. The same idea built with <code>&lt;button&gt;&lt;img&gt;</code> is caught by <code>image-alt</code> and <code>button-name</code> instead.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="button-name">
+<button type="submit"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32"></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot;&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>button-name</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Image input added by script with no alt</h3>
+  <p>Pressing the button adds a search button to the page, with no alt.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<button type="button" id="f1-button">Show search</button>
+<span id="f1-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Show search&lt;/button&gt;
+&lt;span id=&quot;f1-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Alt removed when the image is swapped</h3>
+  <p>A hover-style image swap done badly. Pressing the button swaps the image, and the script sets the alt from the new image's file name, which doesn't have one, so the alt ends up empty.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<button type="button" id="f2-button">Swap image</button>
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" id="f2-input" alt="Search">
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Swap image&lt;/button&gt;
+&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; id=&quot;f2-input&quot; alt=&quot;Search&quot;&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that alt text exists, and it does. Whether it's any good is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> File name as alt text</h3>
+  <p>Announced as "btn underscore search underscore v2 dot png, button".</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="btn_search_v2.png">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;btn_search_v2.png&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Alt describes the picture, not the action</h3>
+  <p>"Magnifying glass" is accurate, but the button searches. Alt text on a button should say what it does.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="Magnifying glass">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;Magnifying glass&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> alt=&quot;image&quot;</h3>
+  <p>Announced as "image, button". Tells you nothing.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="image">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;32&quot; height=&quot;32&quot; alt=&quot;image&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  /* The image is a transparent GIF (to keep the code short). The magnifying glass is drawn with CSS. */
+  .example input[type="image"], .example input[type="IMAGE"], .example button img {
+    vertical-align: middle; border-radius: 4px;
+    background: #1a4f9c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l7 7' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center no-repeat;
+  }
+  .example button img { vertical-align: middle; }
+</style>
+
+<script>
+  // F1: add an image input (bug: no alt)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    document.getElementById('f1-output').innerHTML =
+      '<input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32">';
+  });
+
+  // F2: swap the image (bug: alt is set from data that doesn't exist, so it ends up empty)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    var input = document.getElementById('f2-input');
+    input.alt = input.dataset.altText || '';
+  });
+</script>
+</body>
+</html>
