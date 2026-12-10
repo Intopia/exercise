@@ -49,7 +49,9 @@
   <li><code>unsupportedrole</code>: the role isn't well supported. No roles are on that list in 4.14.</li>
 </ul>
 
-<p>Role names aren't case sensitive, and an empty <code>role</code> attribute isn't tested. Deprecated roles, such as <code>directory</code>, are checked by a different rule, <code>aria-deprecated-role</code>.</p>
+<p>Axe ignores capitals when it checks for invalid roles, but not when it checks for abstract roles (see D1). ARIA is being updated to say role names aren't case sensitive (<a href="https://github.com/w3c/aria/pull/2838">w3c/aria pull request 2838</a>), and Chrome already treats them that way. An empty <code>role</code> attribute isn't tested. Deprecated roles, such as <code>directory</code>, are checked by a different rule, <code>aria-deprecated-role</code>.</p>
+
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
 
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules. Results on this page were checked in Chrome, including how Chrome exposes each role.</p>
 
@@ -62,8 +64,10 @@
   <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
   <tbody>
       <tr><td>Fail</td><td>12</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>1</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>9</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>5</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>1</td></tr>
   </tbody>
 </table>
@@ -74,6 +78,7 @@
   <li><a href="#invalid">Roles that don&#x27;t exist</a></li>
   <li><a href="#abstract">Abstract roles</a></li>
   <li><a href="#accepted">Accepted by axe, but worth knowing</a></li>
+  <li><a href="#missed">Can't be used, but axe passes it</a></li>
   <li><a href="#other-rules">Flagged by a different rule instead</a></li>
   <li><a href="#passing">Ways to pass</a></li>
   <li><a href="#dynamic">Changes after interaction</a></li>
@@ -203,14 +208,14 @@
 
 <h2 id="accepted">Accepted by axe, but worth knowing</h2>
 
-<p>These pass, but each has a catch.</p>
+<p>These pass, but each has a catch, so they're not control cases.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> A role in capitals</h3>
   <div class="example" data-case="c1" data-expected="pass">
 <div role="Button" tabindex="0">Subscribe</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;Button&quot; tabindex=&quot;0&quot;&gt;Subscribe&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
   <p class="note">In Chrome, this is exposed as a button. Note that <code>aria-command-name</code> doesn't test it, because its selector only matches an exact <code>role="button"</code>.</p>
 </article><article class="case" id="c2" aria-labelledby="c2-title">
   <h3 id="c2-title"><span class="case-id">C2</span> A misspelled role, then a real one</h3>
@@ -219,7 +224,7 @@
 <div role="buton button" tabindex="0">Download</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;buton button&quot; tabindex=&quot;0&quot;&gt;Download&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
   <p class="note">In Chrome, this is exposed as a button, so it works.</p>
 </article><article class="case" id="c3" aria-labelledby="c3-title">
   <h3 id="c3-title"><span class="case-id">C3</span> role=&quot;image&quot;</h3>
@@ -228,7 +233,7 @@
 <span role="image" aria-label="Five stars">*****</span>
   </div>
   <pre><code class="language-html">&lt;span role=&quot;image&quot; aria-label=&quot;Five stars&quot;&gt;*****&lt;/span&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
   <p class="note">In Chrome, this is exposed as an image. Older browsers and screen readers may not know it.</p>
 </article><article class="case" id="c4" aria-labelledby="c4-title">
   <h3 id="c4-title"><span class="case-id">C4</span> role=&quot;text&quot;</h3>
@@ -237,7 +242,7 @@
 <span role="text">Now <strong>$24.99</strong></span>
   </div>
   <pre><code class="language-html">&lt;span role=&quot;text&quot;&gt;Now &lt;strong&gt;$24.99&lt;/strong&gt;&lt;/span&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
   <p class="note">In Chrome, this is exposed as a generic element. Safari reads the content as one phrase.</p>
 </article><article class="case" id="c5" aria-labelledby="c5-title">
   <h3 id="c5-title"><span class="case-id">C5</span> role=&quot;mark&quot; and role=&quot;comment&quot;</h3>
@@ -248,26 +253,42 @@
   </div>
   <pre><code class="language-html">&lt;p&gt;Our &lt;span role=&quot;mark&quot;&gt;best seller&lt;/span&gt; is back.&lt;/p&gt;
 &lt;div role=&quot;comment&quot;&gt;Check this price.&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
   <p class="note">Chrome exposes both. Support in screen readers varies.</p>
+</article>
+<!-- section -->
+
+<h2 id="missed">Can't be used, but axe passes it</h2>
+
+<p>Nothing in axe flags this.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> An abstract role in capitals</h3>
+  <p>The invalid role check ignores capitals, and counts abstract roles as real roles, so it passes. The abstract role check only matches lowercase names, so it passes too.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<div role="Widget" tabindex="0">Date picker</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;Widget&quot; tabindex=&quot;0&quot;&gt;Date picker&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+  <p class="note">In Chrome, this is exposed as a generic element, the same as B1. Because role names aren't case sensitive, this should fail just like B1.</p>
+  <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
 </article>
 <!-- section -->
 
 <h2 id="other-rules">Flagged by a different rule instead</h2>
 
-<p></p>
-<article class="case" id="d1" aria-labelledby="d1-title">
-  <h3 id="d1-title"><span class="case-id">D1</span> A deprecated role</h3>
+<p>This rule passes these, because the roles are still real. But they've been deprecated, and another rule picks that up.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> A deprecated role</h3>
   <p><code>directory</code> was deprecated in ARIA 1.2, but it's still a valid role, so this rule passes it.</p>
-  <div class="example" data-case="d1" data-expected="other" data-other="aria-deprecated-role">
+  <div class="example" data-case="e1" data-expected="other" data-other="aria-deprecated-role">
 <div role="directory">Staff list</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;directory&quot;&gt;Staff list&lt;/div&gt;</code></pre>
   <p class="result"><span class="badge other">Expected result: flagged by <code>aria-deprecated-role</code> instead</span></p>
   <p class="route"><strong>Template routing:</strong> <code>aria-deprecated-role</code>. Routes to: NEW-32.</p>
-</article><article class="case" id="d2" aria-labelledby="d2-title">
-  <h3 id="d2-title"><span class="case-id">D2</span> A deprecated DPUB role</h3>
-  <div class="example" data-case="d2" data-expected="other" data-other="aria-deprecated-role">
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> A deprecated DPUB role</h3>
+  <div class="example" data-case="e2" data-expected="other" data-other="aria-deprecated-role">
 <div role="doc-biblioentry">Smith, J. (2024). Accessible forms.</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;doc-biblioentry&quot;&gt;Smith, J. (2024). Accessible forms.&lt;/div&gt;</code></pre>
@@ -279,32 +300,32 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
-<article class="case" id="e1" aria-labelledby="e1-title">
-  <h3 id="e1-title"><span class="case-id">E1</span> A standard role</h3>
-  <div class="example" data-case="e1" data-expected="pass">
+<p>These pass because each role is real and none are abstract. That's all this rule checks. Whether the role suits the element is a job for other rules, and whether it suits the content needs a human to check.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> A standard role</h3>
+  <div class="example" data-case="f1" data-expected="pass">
 <div role="navigation" aria-label="Footer">About | Careers</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;navigation&quot; aria-label=&quot;Footer&quot;&gt;About | Careers&lt;/div&gt;</code></pre>
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
-</article><article class="case" id="e2" aria-labelledby="e2-title">
-  <h3 id="e2-title"><span class="case-id">E2</span> A DPUB role</h3>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> A DPUB role</h3>
   <p>Digital publishing roles start with <code>doc-</code>.</p>
-  <div class="example" data-case="e2" data-expected="pass">
+  <div class="example" data-case="f2" data-expected="pass">
 <div role="doc-chapter">Chapter 1</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;doc-chapter&quot;&gt;Chapter 1&lt;/div&gt;</code></pre>
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
-</article><article class="case" id="e3" aria-labelledby="e3-title">
-  <h3 id="e3-title"><span class="case-id">E3</span> A graphics role</h3>
-  <div class="example" data-case="e3" data-expected="pass">
+</article><article class="case" id="f3" aria-labelledby="f3-title">
+  <h3 id="f3-title"><span class="case-id">F3</span> A graphics role</h3>
+  <div class="example" data-case="f3" data-expected="pass">
 <div role="graphics-document" aria-label="Floor plan">Plan</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;graphics-document&quot; aria-label=&quot;Floor plan&quot;&gt;Plan&lt;/div&gt;</code></pre>
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
-</article><article class="case" id="e4" aria-labelledby="e4-title">
-  <h3 id="e4-title"><span class="case-id">E4</span> A fallback role list</h3>
-  <div class="example" data-case="e4" data-expected="pass">
+</article><article class="case" id="f4" aria-labelledby="f4-title">
+  <h3 id="f4-title"><span class="case-id">F4</span> A fallback role list</h3>
+  <div class="example" data-case="f4" data-expected="pass">
 <div role="none presentation">Layout</div>
   </div>
   <pre><code class="language-html">&lt;div role=&quot;none presentation&quot;&gt;Layout&lt;/div&gt;</code></pre>
@@ -315,15 +336,15 @@
 <h2 id="dynamic">Changes after interaction</h2>
 
 <p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
-<article class="case" id="f1" aria-labelledby="f1-title">
-  <h3 id="f1-title"><span class="case-id">F1</span> A script sets the role from an empty variable</h3>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> A script sets the role from an empty variable</h3>
   <p>The script means to turn the div into a tab, but the variable is never set, so the role becomes the text <code>undefined</code>.</p>
-  <div class="example" data-case="f1" data-expected="dynamic">
-<button type="button" id="f1-button">Make it a tab</button>
-<div id="f1-target">Delivery</div>
+  <div class="example" data-case="g1" data-expected="dynamic">
+<button type="button" id="g1-button">Make it a tab</button>
+<div id="g1-target">Delivery</div>
   </div>
-  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Make it a tab&lt;/button&gt;
-&lt;div id=&quot;f1-target&quot;&gt;Delivery&lt;/div&gt;</code></pre>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;g1-button&quot;&gt;Make it a tab&lt;/button&gt;
+&lt;div id=&quot;g1-target&quot;&gt;Delivery&lt;/div&gt;</code></pre>
   <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
   <p class="note">After pressing, the check is <code>invalidrole</code>, so it routes to NEW-30.</p>
 </article>
@@ -331,10 +352,10 @@
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
 </main>
 <script>
-  // F1: bug: tabRole is never set, so the role becomes "undefined"
+  // G1: bug: tabRole is never set, so the role becomes "undefined"
   var tabRole;
-  document.getElementById('f1-button').addEventListener('click', function () {
-    document.getElementById('f1-target').setAttribute('role', String(tabRole));
+  document.getElementById('g1-button').addEventListener('click', function () {
+    document.getElementById('g1-target').setAttribute('role', String(tabRole));
   });
 </script>
 </body>

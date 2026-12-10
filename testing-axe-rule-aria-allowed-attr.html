@@ -55,6 +55,8 @@
 
 <p>Global attributes, like <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-hidden</code> and <code>aria-haspopup</code>, are allowed on any role as far as this rule is concerned.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/02-axe-report-aria-allowed-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -69,7 +71,8 @@
       <tr><td>Needs review</td><td>3</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>4</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>3</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>2</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -309,7 +312,7 @@
 
 <h2 id="ignored">Things axe ignores on purpose</h2>
 
-<p>Axe skips two combinations because they do no harm.</p>
+<p>Axe deliberately skips two combinations, because the value is the default anyway. These pass, but they're still not allowed, so they're not control cases.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> aria-required=&quot;false&quot; on a button</h3>
   <p>Not allowed on a button, but <code>false</code> is the default anyway, so it has no effect. Compare with A6.</p>
@@ -317,7 +320,7 @@
 <button type="button" aria-required="false">Upload</button>
   </div>
   <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-required=&quot;false&quot;&gt;Upload&lt;/button&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
 </article><article class="case" id="d2" aria-labelledby="d2-title">
   <h3 id="d2-title"><span class="case-id">D2</span> aria-multiline=&quot;false&quot; on contenteditable</h3>
   <p>A <code>contenteditable</code> region without a role isn't a textbox, but axe lets <code>aria-multiline="false"</code> through.</p>
@@ -325,7 +328,7 @@
 <div contenteditable="true" aria-multiline="false">Type a short note</div>
   </div>
   <pre><code class="language-html">&lt;div contenteditable=&quot;true&quot; aria-multiline=&quot;false&quot;&gt;Type a short note&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
 </article><article class="case" id="d3" aria-labelledby="d3-title">
   <h3 id="d3-title"><span class="case-id">D3</span> aria-multiline=&quot;false&quot; without contenteditable</h3>
   <p>The same attribute on a plain div isn't skipped.</p>

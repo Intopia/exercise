@@ -53,6 +53,8 @@
 
 <p>The rule only tests the outermost element with <code>aria-hidden="true"</code>. <code>aria-hidden</code> on the <code>&lt;body&gt;</code> is checked by a different rule, <code>aria-hidden-body</code>.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Results on this page were checked in Chrome.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/07-axe-report-aria-hidden-focus.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -206,8 +208,8 @@
 
 <p>Axe isn't sure, because these look like they might move focus straight away.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
-  <h3 id="c1-title"><span class="case-id">C1</span> A link with a focus handler</h3>
-  <p>Axe can't tell whether the script moves focus somewhere else as soon as the link gets it.</p>
+  <h3 id="c1-title"><span class="case-id">C1</span> A link with an onfocus attribute</h3>
+  <p>Axe can't tell whether the script moves focus somewhere else as soon as the link gets it. Axe only looks for an <code>onfocus</code> attribute or property. A focus listener added with <code>addEventListener</code> isn't seen, so that version fails instead.</p>
   <div class="example" data-case="c1" data-expected="review">
 <div aria-hidden="true">
   <a href="#c1" onfocus="void 0">Back to top</a>
@@ -308,7 +310,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases. These show the right ways to hide content that can receive focus.</p>
+<p>These pass because nothing inside the <code>aria-hidden</code> element can be reached with the Tab key. That's all axe checks. Whether the content should be hidden from screen readers in the first place still needs a human to check. E7 is the one case here where hiding it is clearly right, because the text link next to it does the same job.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> tabindex=&quot;-1&quot; on the link</h3>
   <div class="example" data-case="e1" data-expected="pass">

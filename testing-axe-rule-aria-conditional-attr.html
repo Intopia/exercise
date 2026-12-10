@@ -52,9 +52,11 @@
 
 <p>One thing to know up front: the rule doesn't fail every <code>aria-checked</code> on a native checkbox. It only fails when the value <em>disagrees</em> with the real state, at the moment axe runs.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules.</p>
 
-<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/x-axe-core-rules/04-axe-report-aria-conditional-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/04-axe-report-aria-conditional-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
 
 <p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
 
@@ -140,7 +142,7 @@
 
 <h2 id="matching">States that match</h2>
 
-<p>Control cases. These pass because <code>aria-checked</code> agrees with the real state. They're still redundant, and the Deque page recommends removing <code>aria-checked</code> from native checkboxes altogether. The interaction cases at the end show why.</p>
+<p>These pass because <code>aria-checked</code> agrees with the real state. That's all axe checks: a pass here doesn't mean the markup is recommended. They're still redundant, and the Deque page recommends removing <code>aria-checked</code> from native checkboxes altogether. The interaction cases at the end show why.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Ticked and aria-checked=&quot;true&quot;</h3>
   <div class="example" data-case="c1" data-expected="pass">

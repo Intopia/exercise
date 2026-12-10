@@ -116,6 +116,8 @@
 
 <p>The axe-core rule <code>aria-valid-attr-value</code> checks that the <strong>value</strong> of an ARIA attribute is allowed. It does not check whether the attribute suits the element. This page has 55 live examples, so you can run axe over them and compare what it reports with what the examples actually do.</p>
 
+<p>The rule runs on any element with at least one <code>aria-*</code> attribute. It has three checks, and all of them must pass: <code>aria-valid-attr-value</code> (is each value allowed?), <code>aria-errormessage</code> (only checked when <code>aria-invalid</code> isn't <code>false</code>), and <code>aria-level</code> (flags levels above 6 as needs review). Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>The examples fall into five groups. Each group tells you something different about what an automated check can and cannot find.</p>
 
 <h3>Fail (31 examples)</h3>
@@ -227,7 +229,7 @@
 
 <!-- sub-section -->
 
-<h3 id="a2">Example A2: <code>aria-activedescendant</code> points to a real ID</h3>
+<h3 id="a2">Example A2: <code>aria-activedescendant</code> points to an ID that exists</h3>
 
 <p>Control case. The ID exists, so this passes.</p>
 
@@ -671,7 +673,7 @@
 
 <!-- sub-section -->
 
-<h3 id="c6">Example C6: <code>aria-errormessage</code> done right</h3>
+<h3 id="c6">Example C6: <code>aria-errormessage</code> with one visible live region</h3>
 
 <p>Control case. One ID, visible, and a live region.</p>
 
@@ -1251,7 +1253,7 @@
 
 <h2 id="empty">Empty values</h2>
 
-<p>An empty value is fine for text and ID attributes, but not for true/false, token or number attributes.</p>
+<p>Axe accepts an empty value on text and ID attributes. On true/false, token and number attributes, it asks for review.</p>
 
 <!-- sub-section -->
 

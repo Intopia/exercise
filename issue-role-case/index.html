@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role names with capitals: test cases for an axe-core issue</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+    code { background: #f0f0f2; padding: 0 0.2em; }
+    pre { background: #f0f0f2; padding: .5em; overflow-x: auto; white-space: pre-wrap; }
+    pre code { padding: 0; }
+    .case { border: 1px solid #777; border-radius: 6px; padding: 0 1rem 1rem; margin: 1.5rem 0; }
+    .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+    .example { border: 1px dashed #777; padding: .75rem; margin: .5rem 0; min-height: 2rem; }
+    .example [role] { min-height: 1.25rem; min-width: 2rem; }
+    table { border-collapse: collapse; margin: 1em 0; }
+    th, td { padding: .5em; border: 1px solid #777; text-align: left; vertical-align: top; }
+    tbody th[scope="row"] { font-weight: normal; }
+  </style>
+</head>
+<body>
+<main>
+<h1>Role names with capitals: test cases</h1>
+
+<p>Role names aren't case sensitive. Browsers already treat them that way, and ARIA is being updated to say so (<a href="https://github.com/w3c/aria/pull/2838">w3c/aria pull request 2838</a>).</p>
+
+<p>Each pair below only differs in capitals, and both versions are broken in the same way. For example, case 1 is a button with no name.</p>
+
+<ul>
+  <li><strong>Lowercase</strong> (<code>role="button"</code>): the rule picks it up as a button, sees it has no name, and fails it.</li>
+  <li><strong>Capitals</strong> (<code>role="Button"</code>): the rule never picks it up, so the missing name isn't reported. Browsers still treat it as a button, so screen reader users still get a button with no name.</li>
+</ul>
+
+<p>The elements are broken on purpose, so axe has something to report. If axe treated role names as case insensitive, both versions would fail.</p>
+
+<h2>Results</h2>
+
+<p class="report-link"><a href="axe-report-axe-issue-role-case-sensitivity.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<table>
+  <caption>axe-core 4.14.0 results for each pair</caption>
+  <thead>
+    <tr><th scope="col">Case</th><th scope="col">Test</th><th scope="col">Rule</th><th scope="col">Lowercase</th><th scope="col">Capitals</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>A button with no name</td><td><code>aria-command-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">2</th><td>A link with no name</td><td><code>aria-command-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">3</th><td>A tab with no name</td><td><code>aria-tab-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">4</th><td>A checkbox with no name</td><td><code>aria-toggle-field-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">5</th><td>A text box with no name</td><td><code>aria-input-field-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">6</th><td>A dialog with no name</td><td><code>aria-dialog-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">7</th><td>A progress bar with no name</td><td><code>aria-progressbar-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">8</th><td>A tooltip with no name</td><td><code>aria-tooltip-name</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">9</th><td>An image with no name</td><td><code>role-img-alt</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">10</th><td>An empty heading</td><td><code>empty-heading</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">11</th><td>role=&quot;text&quot; with a link inside</td><td><code>aria-text</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+    <tr><th scope="row">12</th><td>An abstract role</td><td><code>aria-roles</code></td><td>fails</td><td><strong>doesn&#x27;t fail</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Test cases</h2>
+<section class="case" aria-labelledby="h1">
+<h3 id="h1">1. A button with no name</h3>
+<p>Rule: <code>aria-command-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>1a. Lowercase</h4>
+<div class="example">
+<div role="button" id="t1a" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;button&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>1b. Capitals</h4>
+<div class="example">
+<div role="Button" id="t1b" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;Button&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h2">
+<h3 id="h2">2. A link with no name</h3>
+<p>Rule: <code>aria-command-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>2a. Lowercase</h4>
+<div class="example">
+<div role="link" id="t2a" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;link&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>2b. Capitals</h4>
+<div class="example">
+<div role="LINK" id="t2b" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;LINK&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h3">
+<h3 id="h3">3. A tab with no name</h3>
+<p>Rule: <code>aria-tab-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>3a. Lowercase</h4>
+<div class="example">
+<div role="tablist" aria-label="Delivery">
+  <div role="tab" id="t3a" aria-selected="true" tabindex="0"></div>
+</div>
+</div>
+<pre><code>&lt;div role=&quot;tablist&quot; aria-label=&quot;Delivery&quot;&gt;
+  &lt;div role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>3b. Capitals</h4>
+<div class="example">
+<div role="tablist" aria-label="Payment">
+  <div role="Tab" id="t3b" aria-selected="true" tabindex="0"></div>
+</div>
+</div>
+<pre><code>&lt;div role=&quot;tablist&quot; aria-label=&quot;Payment&quot;&gt;
+  &lt;div role=&quot;Tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h4">
+<h3 id="h4">4. A checkbox with no name</h3>
+<p>Rule: <code>aria-toggle-field-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>4a. Lowercase</h4>
+<div class="example">
+<div role="checkbox" id="t4a" aria-checked="false" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;checkbox&quot; aria-checked=&quot;false&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>4b. Capitals</h4>
+<div class="example">
+<div role="Checkbox" id="t4b" aria-checked="false" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;Checkbox&quot; aria-checked=&quot;false&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h5">
+<h3 id="h5">5. A text box with no name</h3>
+<p>Rule: <code>aria-input-field-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>5a. Lowercase</h4>
+<div class="example">
+<div role="textbox" id="t5a" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;textbox&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>5b. Capitals</h4>
+<div class="example">
+<div role="TextBox" id="t5b" tabindex="0"></div>
+</div>
+<pre><code>&lt;div role=&quot;TextBox&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h6">
+<h3 id="h6">6. A dialog with no name</h3>
+<p>Rule: <code>aria-dialog-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>6a. Lowercase</h4>
+<div class="example">
+<div role="dialog" id="t6a">
+  <p>Your cart has been updated.</p>
+</div>
+</div>
+<pre><code>&lt;div role=&quot;dialog&quot;&gt;
+  &lt;p&gt;Your cart has been updated.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>6b. Capitals</h4>
+<div class="example">
+<div role="Dialog" id="t6b">
+  <p>Your cart has been updated.</p>
+</div>
+</div>
+<pre><code>&lt;div role=&quot;Dialog&quot;&gt;
+  &lt;p&gt;Your cart has been updated.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h7">
+<h3 id="h7">7. A progress bar with no name</h3>
+<p>Rule: <code>aria-progressbar-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>7a. Lowercase</h4>
+<div class="example">
+<div role="progressbar" id="t7a" aria-valuenow="40"></div>
+</div>
+<pre><code>&lt;div role=&quot;progressbar&quot; aria-valuenow=&quot;40&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>7b. Capitals</h4>
+<div class="example">
+<div role="ProgressBar" id="t7b" aria-valuenow="40"></div>
+</div>
+<pre><code>&lt;div role=&quot;ProgressBar&quot; aria-valuenow=&quot;40&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h8">
+<h3 id="h8">8. A tooltip with no name</h3>
+<p>Rule: <code>aria-tooltip-name</code></p>
+<div class="pair">
+<div class="variant">
+<h4>8a. Lowercase</h4>
+<div class="example">
+<div role="tooltip" id="t8a"></div>
+</div>
+<pre><code>&lt;div role=&quot;tooltip&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>8b. Capitals</h4>
+<div class="example">
+<div role="Tooltip" id="t8b"></div>
+</div>
+<pre><code>&lt;div role=&quot;Tooltip&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h9">
+<h3 id="h9">9. An image with no name</h3>
+<p>Rule: <code>role-img-alt</code></p>
+<div class="pair">
+<div class="variant">
+<h4>9a. Lowercase</h4>
+<div class="example">
+<span role="img" id="t9a">***</span>
+</div>
+<pre><code>&lt;span role=&quot;img&quot;&gt;***&lt;/span&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>9b. Capitals</h4>
+<div class="example">
+<span role="Img" id="t9b">***</span>
+</div>
+<pre><code>&lt;span role=&quot;Img&quot;&gt;***&lt;/span&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h10">
+<h3 id="h10">10. An empty heading</h3>
+<p>Rule: <code>empty-heading</code></p>
+<div class="pair">
+<div class="variant">
+<h4>10a. Lowercase</h4>
+<div class="example">
+<div role="heading" id="t10a" aria-level="3"></div>
+</div>
+<pre><code>&lt;div role=&quot;heading&quot; aria-level=&quot;3&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>10b. Capitals</h4>
+<div class="example">
+<div role="Heading" id="t10b" aria-level="3"></div>
+</div>
+<pre><code>&lt;div role=&quot;Heading&quot; aria-level=&quot;3&quot;&gt;&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h11">
+<h3 id="h11">11. role=&quot;text&quot; with a link inside</h3>
+<p>Rule: <code>aria-text</code></p>
+<div class="pair">
+<div class="variant">
+<h4>11a. Lowercase</h4>
+<div class="example">
+<span role="text" id="t11a">Now <a href="#t11a">$24.99</a></span>
+</div>
+<pre><code>&lt;span role=&quot;text&quot;&gt;Now &lt;a href=&quot;#t11a&quot;&gt;$24.99&lt;/a&gt;&lt;/span&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>11b. Capitals</h4>
+<div class="example">
+<span role="Text" id="t11b">Now <a href="#t11b">$24.99</a></span>
+</div>
+<pre><code>&lt;span role=&quot;Text&quot;&gt;Now &lt;a href=&quot;#t11b&quot;&gt;$24.99&lt;/a&gt;&lt;/span&gt;</code></pre>
+</div>
+</div>
+</section>
+<section class="case" aria-labelledby="h12">
+<h3 id="h12">12. An abstract role</h3>
+<p>Rule: <code>aria-roles</code></p>
+<div class="pair">
+<div class="variant">
+<h4>12a. Lowercase</h4>
+<div class="example">
+<div role="widget" id="t12a" tabindex="0">Date picker</div>
+</div>
+<pre><code>&lt;div role=&quot;widget&quot; tabindex=&quot;0&quot;&gt;Date picker&lt;/div&gt;</code></pre>
+</div>
+<div class="variant">
+<h4>12b. Capitals</h4>
+<div class="example">
+<div role="Widget" id="t12b" tabindex="0">Date picker</div>
+</div>
+<pre><code>&lt;div role=&quot;Widget&quot; tabindex=&quot;0&quot;&gt;Date picker&lt;/div&gt;</code></pre>
+</div>
+</div>
+</section>
+
+</main>
+</body>
+</html>

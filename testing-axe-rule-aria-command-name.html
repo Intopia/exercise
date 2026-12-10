@@ -44,6 +44,8 @@
 
 <p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/aria-command-name"><code>aria-command-name</code></a> (axe-core 4.14). The rule checks that elements with <code>role="button"</code>, <code>role="link"</code> or <code>role="menuitem"</code> have an accessible name.</p>
 
+<p><strong>Why "command"?</strong> In the ARIA spec, <code>command</code> is the parent role of <code>button</code>, <code>link</code> and <code>menuitem</code>: things that do something when you activate them, but don't take any input. You'll never use <code>role="command"</code> yourself. It's an abstract role that only exists in the spec. Its other children, <code>menuitemcheckbox</code> and <code>menuitemradio</code>, do take input (they're on or off), so they're covered by <code>aria-toggle-field-name</code> instead (see D3).</p>
+
 <p>The element passes if <strong>any one</strong> of these checks passes:</p>
 
 <ul>
@@ -54,6 +56,10 @@
 </ul>
 
 <p>Native elements like <code>&lt;button&gt;</code> and <code>&lt;a href&gt;</code> are left to other rules (<code>button-name</code> and <code>link-name</code>), even when they have one of these roles.</p>
+
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/03-axe-report-aria-command-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
 
 <p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
 
@@ -300,7 +306,7 @@
 &lt;/div&gt;</code></pre>
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
 </article><article class="case" id="b7" aria-labelledby="b7-title">
-  <h3 id="b7-title"><span class="case-id">B7</span> aria-labelledby with one empty and one good ID</h3>
+  <h3 id="b7-title"><span class="case-id">B7</span> aria-labelledby with one empty element and one with text</h3>
   <p>Only one of the referenced elements needs text.</p>
   <div class="example" data-case="b7" data-expected="pass">
 <span id="b7-icon"></span>

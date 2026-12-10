@@ -267,7 +267,7 @@
 
 <h2 id="other-rules">Flagged by a different rule instead</h2>
 
-<p></p>
+<p>This rule passes these, because nothing inside them can receive focus. But <code>role="text"</code> isn't allowed on the element itself, and another rule flags that.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> role=&quot;text&quot; on the link itself</h3>
   <p>Nothing <em>inside</em> can receive focus, so this rule passes it. But the role replaces the link's own role.</p>

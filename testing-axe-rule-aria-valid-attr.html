@@ -45,6 +45,8 @@
 
 <p>This rule only checks the attribute <strong>name</strong>. Whether the <strong>value</strong> is valid is checked by <code>aria-valid-attr-value</code>, and whether the attribute suits the role is checked by <code>aria-allowed-attr</code>.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules. Results on this page were checked in Chrome.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/08-axe-report-aria-valid-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -221,7 +223,7 @@
 
 <h2 id="other-rules">Flagged by a different rule instead</h2>
 
-<p></p>
+<p>This rule passes it, because the name is real. But real isn't the same as current, and another rule picks that up.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> A deprecated attribute</h3>
   <p><code>aria-grabbed</code> is a real attribute name, so this rule passes it. It was deprecated in ARIA 1.1.</p>
@@ -236,7 +238,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because every attribute starting with <code>aria-</code> is a real ARIA attribute name. That's all this rule checks. It doesn't check the values, or whether the attributes do the job they're meant to.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> Correctly spelled attributes</h3>
   <div class="example" data-case="e1" data-expected="pass">
@@ -266,7 +268,7 @@
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
 </article><article class="case" id="e4" aria-labelledby="e4-title">
   <h3 id="e4-title"><span class="case-id">E4</span> A data attribute</h3>
-  <p><code>data-aria-label</code> isn't an ARIA attribute, it's a custom data attribute, so it's fine.</p>
+  <p><code>data-aria-label</code> isn't an ARIA attribute, it's a custom data attribute, so this rule ignores it. Browsers ignore it too, so it doesn't give the button a name.</p>
   <div class="example" data-case="e4" data-expected="pass">
 <button type="button" data-aria-label="close-button">Close</button>
   </div>
