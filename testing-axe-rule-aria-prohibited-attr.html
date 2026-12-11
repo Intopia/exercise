@@ -47,6 +47,8 @@
 
 <p>The key thing to know: <strong>the rule only fails an element if it's empty.</strong> If the element has any text inside it, the result is needs review, because the text is still read even if the name is ignored. So most real-world cases show up under needs review.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules. Results on this page were checked in Chrome.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/13-axe-report-aria-prohibited-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -59,7 +61,8 @@
   <tbody>
       <tr><td>Fail</td><td>5</td></tr>
       <tr><td>Needs review</td><td>13</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>1</td></tr>
   </tbody>
 </table>
@@ -69,7 +72,7 @@
 <ul>
   <li><a href="#empty">Empty elements with a prohibited name</a></li>
   <li><a href="#with-text">Elements with text and a prohibited name</a></li>
-  <li><a href="#labelledby">Needs review, with no template</a></li>
+  <li><a href="#labelledby">aria-labelledby with its own messages</a></li>
   <li><a href="#passing">Ways to pass</a></li>
   <li><a href="#dynamic">Changes after interaction</a></li>
 </ul>
@@ -78,7 +81,7 @@
 
 <h2 id="empty">Empty elements with a prohibited name</h2>
 
-<p>These fail. With no text inside, the name is the only content, so if it's ignored nothing is announced.</p>
+<p>These fail with "aria-label attribute cannot be used on ... elements with no valid role attribute". With no text inside, the name is the only content, so if it's ignored nothing is announced.</p>
 <article class="case" id="a1" aria-labelledby="a1-title">
   <h3 id="a1-title"><span class="case-id">A1</span> An empty div with aria-label</h3>
   <p>Often used for a map or chart drawn by a script.</p>
@@ -230,9 +233,9 @@
 </article>
 <!-- section -->
 
-<h2 id="labelledby">Needs review, with no template</h2>
+<h2 id="labelledby">aria-labelledby with its own messages</h2>
 
-<p>Two <code>aria-labelledby</code> cases have their own message keys, and the rule map gives them no template on purpose.</p>
+<p>These are needs review too, but axe gives two <code>aria-labelledby</code> cases their own messages. The rule map gives them no template on purpose.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> aria-labelledby pointing to visible text</h3>
   <p>The referenced text is already on the page, so nothing is lost if the name is ignored.</p>
@@ -258,7 +261,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because the role allows a name, or there's no name to prohibit. That's all this rule checks. Whether the name is useful needs a human to check.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> An aria-label with only spaces</h3>
   <p>Ignored, because there's no actual name.</p>
@@ -266,7 +269,8 @@
 <div aria-label="   ">Plain text</div>
   </div>
   <pre><code class="language-html">&lt;div aria-label=&quot;   &quot;&gt;Plain text&lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+  <p class="note">It passes, but it's not a control case: the empty attribute is just clutter.</p>
 </article><article class="case" id="d2" aria-labelledby="d2-title">
   <h3 id="d2-title"><span class="case-id">D2</span> A region with a name</h3>
   <div class="example" data-case="d2" data-expected="pass">
@@ -304,7 +308,7 @@
 
 <h2 id="dynamic">Changes after interaction</h2>
 
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<p>Axe only sees the page as it is when you run it. Activate the button, then run axe again.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> A loading message that leaves an empty element behind</h3>
   <p>On load, the span has text, so it's needs review. The button clears the text, which leaves only the <code>aria-label</code>, and it becomes a fail.</p>

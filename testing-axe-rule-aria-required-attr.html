@@ -56,6 +56,8 @@
 
 <p>The rule only checks explicit roles. Native elements, like <code>&lt;input type="checkbox"&gt;</code> and <code>&lt;h2&gt;</code>, already provide these states, so they always pass. An empty value counts as missing.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules. Results on this page were checked in Chrome.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/12-axe-report-aria-required-attr.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -69,7 +71,8 @@
       <tr><td>Fail</td><td>11</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>1</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>8</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>7</td></tr>
       <tr><td>Changes after interaction</td><td>1</td></tr>
   </tbody>
 </table>
@@ -196,7 +199,7 @@
 
 <h2 id="skipped">Skipped by axe on purpose</h2>
 
-<p>These pass, because axe relaxes the rule where the missing attribute isn't needed.</p>
+<p>These pass because axe relaxes the rule where the attribute isn't needed, or the element already provides it. B3 is different: ARIA still requires the attribute, axe just doesn't check it yet, so it's not a control case.</p>
 <article class="case" id="b1" aria-labelledby="b1-title">
   <h3 id="b1-title"><span class="case-id">B1</span> A slider with aria-valuetext</h3>
   <p><code>aria-valuetext</code> gives the value as text, so <code>aria-valuenow</code> isn't needed.</p>
@@ -220,7 +223,7 @@
 <input type="text" role="combobox" aria-label="Country" aria-expanded="false">
   </div>
   <pre><code class="language-html">&lt;input type=&quot;text&quot; role=&quot;combobox&quot; aria-label=&quot;Country&quot; aria-expanded=&quot;false&quot;&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
 </article><article class="case" id="b4" aria-labelledby="b4-title">
   <h3 id="b4-title"><span class="case-id">B4</span> A native checkbox with role=&quot;switch&quot;</h3>
   <p>The native checkbox already provides the checked state.</p>
@@ -242,7 +245,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p></p>
+<p>Nothing in axe flags this.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> A role list</h3>
   <p>Axe doesn't check required attributes on role lists, so the missing <code>aria-checked</code> isn't reported.</p>
@@ -280,7 +283,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because the required attribute is there and has a value. That's all this rule checks. Whether the value is valid is checked by other rules (see D1 and D2), and whether it stays there as people use the control is only checked if you run axe again after using it (see F1).</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> A checkbox with aria-checked</h3>
   <div class="example" data-case="e1" data-expected="pass">
@@ -307,7 +310,7 @@
 
 <h2 id="dynamic">Changes after interaction</h2>
 
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<p>Axe only sees the page as it is when you run it. This passes on page load. Click the checkbox, then run axe again.</p>
 <article class="case" id="f1" aria-labelledby="f1-title">
   <h3 id="f1-title"><span class="case-id">F1</span> A checkbox that loses its state</h3>
   <p>When unticked, the script removes <code>aria-checked</code> instead of setting it to <code>false</code>.</p>
