@@ -55,6 +55,8 @@
 
 <p>With a list of roles, axe checks the first valid one. Deprecated roles are still valid roles, so <code>aria-roles</code> doesn't flag them.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value, so a deprecated role is reported as a WCAG failure, not just a best practice.</p>
+
 <p>Each case also shows the axe <strong>message key</strong> and which Intopia issue template the result would go to under the current assembly rules. Results on this page were checked in Chrome.</p>
 
 <p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/11-axe-report-aria-deprecated-role.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
@@ -155,7 +157,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because the role axe checks, the first valid one, isn't deprecated. That's all this rule checks.</p>
 <article class="case" id="b1" aria-labelledby="b1-title">
   <h3 id="b1-title"><span class="case-id">B1</span> A deprecated role as the fallback</h3>
   <p><code>group</code> comes first, so browsers use it and <code>directory</code> is never used.</p>

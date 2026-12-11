@@ -65,7 +65,8 @@
       <tr><td>Fail</td><td>12</td></tr>
       <tr><td>Needs review</td><td>4</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>2</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>7</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>6</td></tr>
       <tr><td>Changes after interaction</td><td>1</td></tr>
   </tbody>
 </table>
@@ -154,7 +155,7 @@
   <p class="route"><strong>Template routing:</strong> Message key: none. Routes to: NEW-31.</p>
 </article><article class="case" id="a8" aria-labelledby="a8-title">
   <h3 id="a8-title"><span class="case-id">A8</span> A checkbox turned into a button, without aria-pressed</h3>
-  <p>A checkbox can only be a button if it's a toggle button, with <code>aria-pressed</code>. Compare with E4.</p>
+  <p>A checkbox can only be a button if it's a toggle button, with <code>aria-pressed</code>. Compare with F4.</p>
   <div class="example" data-case="a8" data-expected="fail">
 <input type="checkbox" role="button" aria-label="Bold">
   </div>
@@ -197,7 +198,7 @@
 
 <h2 id="lists">Role lists</h2>
 
-<p></p>
+<p>Axe treats a list of roles differently from browsers. Browsers use the first role they recognise. Axe skips any invalid roles, then checks that every valid role left is allowed.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Two valid roles, one not allowed</h3>
   <p>Browsers would use <code>tab</code>, which a heading allows. But axe checks every valid role in the list, and a heading doesn't allow <code>button</code>.</p>
@@ -215,8 +216,8 @@
 <h2 role="buton tab">Reviews</h2>
   </div>
   <pre><code class="language-html">&lt;h2 role=&quot;buton tab&quot;&gt;Reviews&lt;/h2&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
-  <p class="note"><code>aria-roles</code> doesn't flag the typo either, because one of the roles is valid.</p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+  <p class="note">It passes, but it's not a control case: the typo is still there. <code>aria-roles</code> doesn't flag it either, because one of the roles is valid.</p>
 </article>
 <!-- section -->
 
@@ -286,7 +287,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because each role is allowed on its element. That's all this rule checks. Whether the element then behaves like that role still needs a human to check (see E1 and E2).</p>
 <article class="case" id="f1" aria-labelledby="f1-title">
   <h3 id="f1-title"><span class="case-id">F1</span> A role the element already has</h3>
   <div class="example" data-case="f1" data-expected="pass">
@@ -303,7 +304,7 @@
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
 </article><article class="case" id="f3" aria-labelledby="f3-title">
   <h3 id="f3-title"><span class="case-id">F3</span> A div turned into a button</h3>
-  <p>A <code>&lt;div&gt;</code> allows any role.</p>
+  <p>A <code>&lt;div&gt;</code> allows any role. Like E2, it still needs a script to respond to Enter and Space. This case only shows the role is allowed.</p>
   <div class="example" data-case="f3" data-expected="pass">
 <div role="button" tabindex="0">Apply</div>
   </div>
@@ -345,7 +346,7 @@
 
 <h2 id="dynamic">Changes after interaction</h2>
 
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<p>Axe only sees the page as it is when you run it. Activate the button, then run axe again.</p>
 <article class="case" id="g1" aria-labelledby="g1-title">
   <h3 id="g1-title"><span class="case-id">G1</span> An accordion heading that&#x27;s shown later</h3>
   <p>On load, the heading is hidden, so axe only reports needs review. Show it, and the same role becomes a fail.</p>
