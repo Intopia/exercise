@@ -40,9 +40,12 @@
     ? r.url.replace(/^file:\/\/.*\//, 'https://intopia.github.io/exercise/')
     : r.url;
 
+  // 3c. Name the page by its title, or by its file name if the title is empty
+  const pageName = document.title.trim() || pageUrl.split('/').pop();
+
   // 4. Put the whole page together
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>axe report: ${esc(document.title)}</title>
+<title>axe report: ${esc(pageName)}</title>
 <style>
   body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem; color: #1d1d1f; }
   table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
@@ -53,7 +56,7 @@
 </style></head><body>
 <h1>axe report</h1>
 <ul>
-  <li>Page: <a href="${esc(pageUrl)}">${esc(document.title)}</a></li>
+  <li>Page: <a href="${esc(pageUrl)}">${esc(pageName)}</a></li>
   <li>Run: ${new Date(r.timestamp).toLocaleString()}</li>
   <li>axe-core ${esc(r.testEngine.version)}</li>
   <li>Rules passed: ${r.passes.length}. Rules not applicable: ${r.inapplicable.length}.</li>

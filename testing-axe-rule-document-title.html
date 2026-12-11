@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule document-title</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>document-title</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/document-title"><code>document-title</code></a> (axe-core 4.14). The rule checks that the page has a title.</p>
+
+<p>It has a single check, <code>doc-has-title</code>, which reads <code>document.title</code> and passes if there's any text left after trimming spaces. That's all it does.</p>
+
+<p><strong>In short, checking a page title takes two steps:</strong></p>
+
+<ol>
+  <li><strong>Automated:</strong> the browser and axe both use the first <code>&lt;title&gt;</code> in source order. If it has no text, it fails.</li>
+  <li><strong>Manual:</strong> if it passes, someone still has to check the title makes sense: that it describes the page, is unique, matches the content, and updates in single-page apps.</li>
+</ol>
+
+<p>The case names on this page describe what's in each test page, not what axe checks.</p>
+
+<p>Each case is its own page, because a page only has one title. Open a case, then run axe over that page. Each case has its own axe report.</p>
+
+<p><strong>Things to know before reading the results:</strong></p>
+
+<ul>
+  <li><strong>The rule only checks that the title isn't empty.</strong> "Untitled document", "index.html" or a single hyphen all pass. Most real title problems are in the "Beyond automated testing" section.</li>
+  <li><strong>Axe tests one page at a time</strong>, so it can't tell when every page on a site has the same title.</li>
+  <li><strong>The rule reads the live title</strong>, after scripts have run. A title added by JavaScript passes (B2), and a title emptied by JavaScript fails, but only if axe runs after it happens (D1).</li>
+  <li><strong>Single-page apps are the big gap.</strong> When the content changes but the title doesn't (D2), axe passes before and after.</li>
+  <li><strong>Pages inside an <code>&lt;iframe&gt;</code> aren't checked</strong> by this rule. Frames are covered by <code>frame-title</code>, which checks the <code>title</code> attribute on the <code>&lt;iframe&gt;</code> element instead.</li>
+  <li>Axe maps this rule to WCAG 2.4.2 Page titled.</li>
+</ul>
+
+<h2 id="a-cases">The first title is missing or empty</h2>
+
+<p>These all fail, because there's no text in the first title.</p>
+
+<table>
+  <caption>The first title is missing or empty</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">What it tests</th><th scope="col">Expected result</th><th scope="col">axe-core results</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a1.html">A1</a></th>
+      <td>No title element</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a1.html">Report A1</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a2.html">A2</a></th>
+      <td>Empty title element</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a2.html">Report A2</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a3.html">A3</a></th>
+      <td>Title with only spaces</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a3.html">Report A3</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a4.html">A4</a></th>
+      <td>Title with only a non-breaking space</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a4.html">Report A4</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a5.html">A5</a></th>
+      <td>Only an SVG title</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a5.html">Report A5</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-a6.html">A6</a></th>
+      <td>Empty title in the head, real title in the body</td>
+      <td>axe fails (no text in the first title)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-a6.html">Report A6</a></td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="b-cases">The first title has text</h2>
+
+<p>These all pass, because the first title has text. That's all axe checks. A pass says nothing about whether the title is any good, and B3 to B5 aren't even valid HTML.</p>
+
+<table>
+  <caption>The first title has text</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">What it tests</th><th scope="col">Expected result</th><th scope="col">axe-core results</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-b1.html">B1</a></th>
+      <td>Title in the head</td>
+      <td>axe passes (the first title has text)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-b1.html">Report B1</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-b2.html">B2</a></th>
+      <td>Title set by JavaScript</td>
+      <td>axe passes (the first title has text)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-b2.html">Report B2</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-b3.html">B3</a></th>
+      <td>Title in the body</td>
+      <td>axe passes (the first title has text)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-b3.html">Report B3</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-b4.html">B4</a></th>
+      <td>Two title elements</td>
+      <td>axe passes (the first title has text)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-b4.html">Report B4</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-b5.html">B5</a></th>
+      <td>Title in the head and another in the body</td>
+      <td>axe passes (the first title has text)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-b5.html">Report B5</a></td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="c-cases">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a title exists, and it does. Whether the title is any good is beyond automated testing. These need a human to check.</p>
+
+<table>
+  <caption>Beyond automated testing</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">What it tests</th><th scope="col">Expected result</th><th scope="col">axe-core results</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c1.html">C1</a></th>
+      <td>Generic title</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c1.html">Report C1</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c2.html">C2</a></th>
+      <td>Same title on every page</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c2.html">Report C2</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c3.html">C3</a></th>
+      <td>File name as the title</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c3.html">Report C3</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c4.html">C4</a></th>
+      <td>Title that doesn&#x27;t match the page</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c4.html">Report C4</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c5.html">C5</a></th>
+      <td>Site name first</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c5.html">Report C5</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-c6.html">C6</a></th>
+      <td>Just a symbol</td>
+      <td>axe passes, check manually</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-c6.html">Report C6</a></td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="d-cases">Changes after interaction</h2>
+
+<p>Run axe on load, then again after pressing the button.</p>
+
+<table>
+  <caption>Changes after interaction</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">What it tests</th><th scope="col">Expected result</th><th scope="col">axe-core results</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-d1.html">D1</a></th>
+      <td>Title emptied by a script</td>
+      <td>On load: pass. After pressing: fail</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-d1.html">Report D1 (on load)</a><br><a href="x-axe-core-rules/33-axe-report-document-title-d1-after.html">Report D1 (after pressing)</a></td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="testing-axe-rule-document-title-d2.html">D2</a></th>
+      <td>Single-page app that never updates the title</td>
+      <td>Passes, but the title is wrong after pressing (check manually)</td>
+      <td><a href="x-axe-core-rules/33-axe-report-document-title-d2.html">Report D2 (on load)</a><br><a href="x-axe-core-rules/33-axe-report-document-title-d2-after.html">Report D2 (after pressing)</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The expected results were checked by running axe-core 4.14.1 over each page in Chrome.</p>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+</body>
+</html>
