@@ -12,6 +12,22 @@
   <link href="assets/css/testing-home.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
   <script src="assets/js/table-wrap.js" defer></script>
+<style>
+.details-content {
+  padding: 1rem;
+  background: #efefef;
+}
+
+#quick-menu {
+  margin: 0 0 3rem;
+}
+
+#quick-menu ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+</style>
 </head>
 <body>
 <main>
@@ -31,6 +47,44 @@
 
 
 <!-- section -->
+
+
+<nav id="quick-menu" aria-label="Quick menu">
+  <h2>Quick menu</h2>
+
+  <details>
+    <summary>Quick menu list</summary>
+    <div class="details-content">
+      <ul>
+        <li><a href="#resources-testing-course">"Testing web accessibility for teams" course</a></li>
+        <li><a href="#resources-intopia-bookmarklets">Intopia bookmarklets</a></li>
+        <li><a href="#resources-advanced-testing">Advanced testing</a></li>
+        <li><a href="#tests-page-title-language-encoding">Page title, language, encoding</a></li>
+        <li><a href="#tests-page-structure-semantics">Page structure and semantics</a></li>
+        <li><a href="#tests-images-graphics">Images, graphics and non-text content</a></li>
+        <li><a href="#tests-links-navigation">Links and navigation</a></li>
+        <li><a href="#tests-tables">Tables</a></li>
+        <li><a href="#tests-colour">Colour</a></li>
+        <li><a href="#tests-text-formatting">Text formatting</a></li>
+        <li><a href="#tests-css-visual-styles">CSS and visual styles</a></li>
+        <li><a href="#tests-motion-animation">Motion and animation</a></li>
+        <li><a href="#tests-keyboard-focus">Keyboard, focus and focus management</a></li>
+        <li><a href="#tests-pointer-target-size">Pointer and target size</a></li>
+        <li><a href="#tests-forms">Forms and form controls</a></li>
+        <li><a href="#tests-accessible-names">Accessible names and descriptions</a></li>
+        <li><a href="#tests-states-properties">States, properties and widget behaviour</a></li>
+        <li><a href="#tests-dynamic-content">Dynamic content and live regions</a></li>
+        <li><a href="#tests-dialogs-overlays">Dialogs and overlays</a></li>
+        <li><a href="#tests-dom-components">DOM and component architecture</a></li>
+        <li><a href="#checklists-screen-readers">Screen reader checklists and tests</a></li>
+        <li><a href="#experiments-patterns">Patterns and demos</a></li>
+        <li><a href="#tests-issue-5593">issue-5593</a></li>
+        <li><a href="#tests-issue-role-case">issue-role-case</a></li>
+        <li><a href="#testing-axe-core-rules">axe-core rules</a></li>
+      </ul>
+    </div>
+  </details>
+</nav>
 
 
 <section class="page-section">
@@ -601,7 +655,7 @@
 
 
 <section class="page-section">
-  <h2 id="experiments-patterns">
+  <h2 id="tests-issue-5593">
     <span class="section-kicker">Tests<span class="visually-hidden">:</span></span>
     issue-5593
   </h2>
@@ -621,7 +675,7 @@
 
 
 <section class="page-section">
-  <h2 id="experiments-patterns">
+  <h2 id="tests-issue-role-case">
     <span class="section-kicker">Tests<span class="visually-hidden">:</span></span>
     issue-role-case
   </h2>

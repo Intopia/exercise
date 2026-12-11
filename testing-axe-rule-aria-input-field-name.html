@@ -44,6 +44,8 @@
 
 <p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/aria-input-field-name"><code>aria-input-field-name</code></a> (axe-core 4.14). The rule checks that custom input fields have an accessible name. It covers <code>role="combobox"</code>, <code>listbox</code>, <code>searchbox</code>, <code>slider</code>, <code>spinbutton</code> and <code>textbox</code>.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>The element passes if <strong>any one</strong> of these checks passes:</p>
 
 <ul>
@@ -284,7 +286,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the field has a name. That's all this rule checks. Whether the name is any good needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> aria-labelledby pointing to a visible label</h3>
   <p>The best option. The visible label and the name always match.</p>
@@ -415,7 +417,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact role attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact role attribute. Anything else slips past, and no other axe rule picks these up. E1 is part of <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals), and a fix is in progress.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> Uppercase role</h3>
   <p>Browsers generally treat this as a textbox, but axe's selector doesn't match it.</p>

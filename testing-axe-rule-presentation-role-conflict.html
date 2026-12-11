@@ -72,7 +72,8 @@
       <tr><td>Fail</td><td>19</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>6</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>1</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>3</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -336,7 +337,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because nothing undoes <code>role="none"</code> or <code>role="presentation"</code>: the element can't receive focus and has no global ARIA attribute. That's all this rule checks. Whether the element should lose its meaning at all, such as whether the image really is decorative or the table really is for layout, needs a human to check.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> Decorative image</h3>
   <div class="example" data-case="e1" data-expected="pass">
@@ -369,7 +370,7 @@
   <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
 </article><article class="case" id="e4" aria-labelledby="e4-title">
   <h3 id="e4-title"><span class="case-id">E4</span> Hidden list with a conflict</h3>
-  <p>Axe doesn't test hidden elements, and there's nothing for users to find.</p>
+  <p>Axe doesn't test hidden elements, and there's nothing for users to find. It's not a control case: the conflict is still there, and it fails as soon as the list is shown.</p>
   <div class="example" data-case="e4" data-expected="pass">
 <ul role="none" aria-label="Styles" hidden>
   <li>Bold</li>
@@ -378,13 +379,13 @@
   <pre><code class="language-html">&lt;ul role=&quot;none&quot; aria-label=&quot;Styles&quot; hidden&gt;
   &lt;li&gt;Bold&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
 </article>
 <!-- section -->
 
 <h2 id="missed">Not caught by this rule</h2>
 
-<p></p>
+<p>This rule doesn't flag any of these, even though Chrome keeps the element's role in each one. Most are caught, or at least hinted at, by a different rule. F7 isn't caught at all.</p>
 <article class="case" id="f1" aria-labelledby="f1-title">
   <h3 id="f1-title"><span class="case-id">F1</span> role=&quot;None&quot; in capitals</h3>
   <p>The rule only checks a role attribute that is exactly <code>none</code>. Chrome still shows a list called "Styles". The conflict is only hinted at by a needs review from <code>aria-prohibited-attr</code>.</p>

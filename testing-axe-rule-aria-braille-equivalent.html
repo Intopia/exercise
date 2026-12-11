@@ -50,6 +50,8 @@
 
 <p>Both are meant to <em>replace</em> something that's already there. The rule checks that it is: the element must have an accessible name for <code>aria-braillelabel</code>, and a non-empty <code>aria-roledescription</code> for <code>aria-brailleroledescription</code>. It only runs on elements that have one of the two attributes.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value, even though it never reports a fail (see below).</p>
+
 <p><strong>This rule never fails.</strong> It's set up with <code>reviewOnFail</code>, so every problem it finds is reported as needs review, not as a violation. That has a big effect on the template routing:</p>
 
 <ul>
@@ -71,7 +73,8 @@
       <tr><td>Needs review</td><td>14</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>1</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>6</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
 </table>
@@ -256,7 +259,7 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because each braille attribute has something to replace: an accessible name, or a role description. That's all this rule checks. Whether the braille version means the same thing needs a human to check (see D1). C5 and C6 aren't control cases: they pass because a blank braille attribute is ignored.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Button with a name and a braille label</h3>
   <div class="example" data-case="c1" data-expected="pass">
@@ -307,7 +310,7 @@
 <button type="button" aria-braillelabel="   ">Save</button>
   </div>
   <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-braillelabel=&quot;   &quot;&gt;Save&lt;/button&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
 </article><article class="case" id="c6" aria-labelledby="c6-title">
   <h3 id="c6-title"><span class="case-id">C6</span> Empty braille role description</h3>
   <div class="example" data-case="c6" data-expected="pass">
@@ -318,13 +321,13 @@
   <pre><code class="language-html">&lt;div role=&quot;article&quot; aria-label=&quot;Slide 5&quot; aria-brailleroledescription=&quot;&quot;&gt;
   Notes
 &lt;/div&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
 </article>
 <!-- section -->
 
 <h2 id="missed">Not caught by this rule</h2>
 
-<p></p>
+<p>This rule passes or skips all of these. D1 to D3 aren't caught by anything axe runs by default. D4 is caught by a different rule.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Braille label that says something else</h3>
   <p>The rule only checks that a name exists, not that the braille label matches it. A screen reader says "Delete account" and the braille display shows "ok".</p>

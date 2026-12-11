@@ -287,7 +287,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the meter has a name. That's all this rule checks. Whether the name is any good, or the value matches what's shown, needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> aria-labelledby pointing to a visible label</h3>
   <p>The best option. The visible label and the name always match.</p>
@@ -366,7 +366,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact <code>role="meter"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact <code>role="meter"</code> attribute. Anything else slips past, and no other axe rule picks these up. D2 is the same problem as <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals).</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Native meter element with no role and no name</h3>
   <p>Browsers expose this, but there's no <code>role</code> attribute for axe's selector to match. And <code>label</code> doesn't cover <code>&lt;meter&gt;</code>, so nothing catches it.</p>

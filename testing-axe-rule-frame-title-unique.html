@@ -51,7 +51,7 @@
   <li><strong>It ignores case and extra spaces</strong>, so <code>"Weather"</code> and <code>" WEATHER "</code> count as the same title.</li>
 </ul>
 
-<p>Axe maps the rule to WCAG 4.1.2 Name, Role, Value, following ACT rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/4b1c6c/">4b1c6c</a>. That rule says frames with the same name must embed the same or equivalent content.</p>
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value, following ACT rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/4b1c6c/">4b1c6c</a>. That rule says frames with the same name must embed the same or equivalent content.</p>
 
 <p><strong>Every title on this page is unique, except where a case shares one on purpose.</strong> The rule compares titles across the whole page, so a title reused in two different cases would link them together.</p>
 
@@ -205,7 +205,7 @@
 
 <h2 id="missed">Not caught by this rule</h2>
 
-<p></p>
+<p>This rule passes or skips all of these, and nothing else in axe flags them. Each one needs a human to check.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Different titles, same aria-label</h3>
   <p>The titles are unique, so axe is happy. But <code>aria-label</code> replaces them, so both frames are announced as "Map". This is the reverse of C1.</p>
@@ -252,14 +252,14 @@
   <pre><code class="language-html">&lt;iframe title=&quot;Frame 1&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Frame 1&lt;/title&gt;&lt;main&gt;&lt;p&gt;Our team: Alex, Sam and Jo.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;
 &lt;iframe title=&quot;Frame 2&quot; srcdoc=&quot;&lt;html lang=&#x27;en&#x27;&gt;&lt;title&gt;Frame 2&lt;/title&gt;&lt;main&gt;&lt;p&gt;Contact us on 1300 000 000.&lt;/p&gt;&lt;/main&gt;&lt;/html&gt;&quot;&gt;&lt;/iframe&gt;</code></pre>
   <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
-  <p class="note">This is the gap your colleague raised: no axe rule checks whether a frame name describes its content.</p>
+  <p class="note">This is a gap people often expect axe to cover: no axe rule checks whether a frame name describes its content.</p>
   <p class="route"><strong>Template routing:</strong> No result, so nothing to route.</p>
 </article>
 <!-- section -->
 
 <h2 id="other">Flagged by a different rule instead</h2>
 
-<p></p>
+<p>This rule skips these, but another rule picks up the problem.</p>
 <article class="case" id="e1" aria-labelledby="e1-title">
   <h3 id="e1-title"><span class="case-id">E1</span> Two empty titles</h3>
   <p>An empty <code>title</code> doesn't count, so this rule skips both frames. <code>frame-title</code> fails them instead, because they have no accessible name at all.</p>
@@ -276,9 +276,9 @@
 
 <h2 id="passing">Ways to pass</h2>
 
-<p>Control cases.</p>
+<p>These pass because no two frames that people can reach share a title. That's all this rule checks. It doesn't check that a title describes what's in the frame (see D4).</p>
 <article class="case" id="f1" aria-labelledby="f1-title">
-  <h3 id="f1-title"><span class="case-id">F1</span> Unique, descriptive titles</h3>
+  <h3 id="f1-title"><span class="case-id">F1</span> Unique titles</h3>
   <div class="example" data-case="f1" data-expected="pass">
 <iframe title="Delivery times" srcdoc="<html lang='en'><title>Delivery times</title><main><p>Orders arrive in 2 to 4 days.</p></main></html>"></iframe>
 <iframe title="Returns policy" srcdoc="<html lang='en'><title>Returns policy</title><main><p>Return anything within 30 days.</p></main></html>"></iframe>

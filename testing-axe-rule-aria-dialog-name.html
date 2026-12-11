@@ -248,7 +248,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the dialog has a name. That's all this rule checks. Whether the name is any good needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="b1" aria-labelledby="b1-title">
   <h3 id="b1-title"><span class="case-id">B1</span> aria-labelledby pointing to the heading</h3>
   <p>The best option. The visible heading and the name always match.</p>
@@ -337,7 +337,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact <code>role="dialog"</code> or <code>role="alertdialog"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact <code>role="dialog"</code> or <code>role="alertdialog"</code> attribute. Anything else slips past, and no other axe rule picks these up. C2 is part of <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals), and a fix is in progress.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Native dialog element with no role and no name</h3>
   <p>Browsers expose this as a dialog, but there's no <code>role</code> attribute for axe's selector to match. This is a big gap, as <code>&lt;dialog&gt;</code> is now the recommended way to build dialogs.</p>
