@@ -188,10 +188,10 @@
 
 <h2 id="names">Ways to give alt text</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the button has alt text, or another source for its name. That's all this rule checks. Whether the text says what the button does needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
-  <h3 id="c1-title"><span class="case-id">C1</span> Alt text that says what the button does</h3>
-  <p>The best option.</p>
+  <h3 id="c1-title"><span class="case-id">C1</span> Alt text</h3>
+  <p>The best option. Here the alt says what the button does, but axe only checks that alt text is there (compare with G2).</p>
   <div class="example" data-case="c1" data-expected="pass">
 <input type="image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="32" height="32" alt="Search">
   </div>

@@ -75,7 +75,8 @@
       <tr><td>Fail</td><td>20</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>2</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>2</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>12</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>11</td></tr>
       <tr><td>Axe passes, needs a manual check</td><td>5</td></tr>
       <tr><td>Changes after interaction</td><td>2</td></tr>
   </tbody>
@@ -270,7 +271,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the button has a name. That's all this rule checks. Whether the name is any good needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>). C11 isn't a control case: it passes, but it's not a pattern to copy.</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Visible text</h3>
   <p>The best option.</p>
@@ -360,7 +361,7 @@
 <button type="button" role="none" disabled></button>
   </div>
   <pre><code class="language-html">&lt;button type=&quot;button&quot; role=&quot;none&quot; disabled&gt;&lt;/button&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
 </article><article class="case" id="c12" aria-labelledby="c12-title">
   <h3 id="c12-title"><span class="case-id">C12</span> Label adds to the button&#x27;s text</h3>
   <p>The label wins over the button's own text. The button shows "Save", but Chrome names it "Save draft". That's fine here, because the visible text is still part of the name.</p>

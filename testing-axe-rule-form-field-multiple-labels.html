@@ -72,7 +72,8 @@
       <tr><td>Needs review</td><td>8</td></tr>
       <tr><td>Flagged by a different rule instead</td><td>1</td></tr>
       <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
-      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
       <tr><td>Axe passes, needs a manual check</td><td>2</td></tr>
       <tr><td>Changes after interaction</td><td>1</td></tr>
   </tbody>
@@ -207,7 +208,7 @@
 
 <h2 id="names">One label, or handled properly</h2>
 
-<p>Control cases. None of these are flagged.</p>
+<p>These pass because only one label counts. That's all this rule checks. Whether that label makes sense needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>). B5 isn't a control case: it passes, but the visible label is ignored.</p>
 <article class="case" id="b1" aria-labelledby="b1-title">
   <h3 id="b1-title"><span class="case-id">B1</span> One label</h3>
   <div class="example" data-case="b1" data-expected="pass">
@@ -264,7 +265,7 @@
   <pre><code class="language-html">&lt;label for=&quot;b5-email&quot;&gt;Email&lt;/label&gt;
 &lt;span id=&quot;b5-text&quot;&gt;Your email&lt;/span&gt;
 &lt;input type=&quot;email&quot; id=&quot;b5-email&quot; aria-labelledby=&quot;b5-text&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
-  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
 </article>
 <!-- section -->
 
@@ -300,7 +301,7 @@
 
 <h2 id="other-rules">Flagged by a different rule instead</h2>
 
-<p>This rule doesn't flag these, but another rule does.</p>
+<p>Both of these have a label pointing at the wrong ID, so this rule passes them. D2 is flagged by a different rule. D1 isn't flagged by anything, but it's here because it's the other half of the same mistake.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Label pointing at the wrong ID</h3>
   <p>Looks like two labels, but the second one has a typo in its <code>for</code>, so only one actually points to the field. This rule passes it. The real problem is the orphaned label, which nothing flags. Here it doesn't matter, because the field is still named "Email".</p>

@@ -199,7 +199,7 @@
   <p class="result"><span class="badge fail">Expected result: fail</span></p>
 </article><article class="case" id="a11" aria-labelledby="a11-title">
   <h3 id="a11-title"><span class="case-id">A11</span> Only aria-describedby</h3>
-  <p>A description isn't a name. Also flagged by <code>label-title-only</code>, which looks for a field that relies on a <code>title</code> <em>or</em> <code>aria-describedby</code> instead of a label. Watch out in the report: its only fail message is "Only title used to generate label for form element", even though this field has no <code>title</code>.</p>
+  <p>A description isn't a name. Also flagged by <code>label-title-only</code>, which looks for a field that relies on a <code>title</code> <em>or</em> <code>aria-describedby</code> instead of a label. Watch out in the report: its only fail message is "Only title used to generate label for form element", even though this field has no <code>title</code>. A fix for this message is in progress (<a href="https://github.com/dequelabs/axe-core/issues/5607">axe-core issue 5607</a>).</p>
   <div class="example" data-case="a11" data-expected="fail">
 <input type="email" aria-describedby="a11-hint" autocomplete="email">
 <span id="a11-hint">Your work email</span>
@@ -305,7 +305,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the field has a name. That's all this rule checks. Whether the label is any good needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Label with for</h3>
   <p>The best option.</p>

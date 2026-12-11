@@ -240,7 +240,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the treeitem has a name. That's all this rule checks. Whether the name is any good, or the tree works, needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Text inside the treeitem</h3>
   <p>The simplest option.</p>
@@ -339,7 +339,7 @@
 
 <h2 id="not-tested">Passes, but it&#x27;s broken</h2>
 
-<p>Axe passes these, but a screen reader user gets no name.</p>
+<p>Axe passes these, but a screen reader user gets no name. D2 is the same problem as <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals).</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Icon-only parent treeitem, expanded</h3>
   <p>The parent has no name of its own: Chrome names it nothing. But axe's <code>has-visible-text</code> check counts the text of the children inside it ("2025" and "2026"), so it passes. Collapse it and the children are hidden, and then axe fails it. See F1.</p>
@@ -427,7 +427,7 @@
 
 <h2 id="dynamic">Changes after interaction</h2>
 
-<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<p>Axe only sees the page as it is when you run it. Activate each button, then run axe again. F1 works the other way round to most: it fails on load and passes after.</p>
 <article class="case" id="f1" aria-labelledby="f1-title">
   <h3 id="f1-title"><span class="case-id">F1</span> Icon-only parent: fails when collapsed, passes when expanded</h3>
   <p>This one works backwards. It starts collapsed, and axe fails it, which is correct. Press Expand and the children appear, and now axe passes it, because it counts their text. Chrome names the parent nothing either way.</p>

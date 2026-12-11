@@ -44,6 +44,8 @@
 
 <p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name"><code>aria-tooltip-name</code></a> (axe-core 4.14). The rule checks that elements with <code>role="tooltip"</code> have an accessible name.</p>
 
+<p>Axe maps the rule to WCAG 4.1.2 Name, role, value.</p>
+
 <p>The element passes if <strong>any one</strong> of these checks passes:</p>
 
 <ul>
@@ -184,7 +186,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the tooltip has a name. That's all this rule checks. Whether the text helps, or the tooltip is connected and works, needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Text inside the tooltip</h3>
   <p>The normal way.</p>
@@ -229,7 +231,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact <code>role="tooltip"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact <code>role="tooltip"</code> attribute. Anything else slips past, and no other axe rule picks these up. D1 is part of <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals), and a fix is in progress.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Uppercase role</h3>
   <div class="example" data-case="d1" data-expected="miss">

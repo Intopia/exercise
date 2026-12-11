@@ -244,7 +244,7 @@
   <p class="result"><span class="badge fail">Expected result: fail</span></p>
 </article><article class="case" id="a13" aria-labelledby="a13-title">
   <h3 id="a13-title"><span class="case-id">A13</span> Native progress element with role=&quot;progressbar&quot; and no name</h3>
-  <p>Adding the role is what gets it tested. Compare with C1.</p>
+  <p>Adding the role is what gets it tested. Compare with D1.</p>
   <div class="example" data-case="a13" data-expected="fail">
 <progress role="progressbar" max="100" value="40"></progress>
   </div>
@@ -255,7 +255,7 @@
 
 <h2 id="false-positives">Fails, but it&#x27;s actually fine</h2>
 
-<p>A native <code>&lt;progress&gt;</code> is a labelable element, so a <code>&lt;label&gt;</code> gives it a name. Browsers get this right. Axe doesn't check for a label, so these fail even though a screen reader announces the name. Remove the redundant <code>role</code> and the fail goes away (but see C1).</p>
+<p>A native <code>&lt;progress&gt;</code> is a labelable element, so a <code>&lt;label&gt;</code> gives it a name. Browsers get this right. Axe doesn't check for a label, so these fail even though a screen reader announces the name. Remove the redundant <code>role</code> and the fail goes away (but see D1).</p>
 <article class="case" id="b1" aria-labelledby="b1-title">
   <h3 id="b1-title"><span class="case-id">B1</span> Native progress with role, named by label for</h3>
   <p>Chrome names this "Uploading photo.jpg".</p>
@@ -283,7 +283,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the progressbar has a name. That's all this rule checks. Whether the name is any good, or the value matches what's shown, needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> aria-labelledby pointing to a visible label</h3>
   <p>The best option. The visible label and the name always match.</p>
@@ -373,7 +373,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact <code>role="progressbar"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact <code>role="progressbar"</code> attribute. Anything else slips past, and no other axe rule picks these up. D2 is part of <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals), and a fix is in progress.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Native progress element with no role and no name</h3>
   <p>Browsers expose this as a progressbar, but there's no <code>role</code> attribute for axe's selector to match, and <code>label</code> doesn't cover <code>&lt;progress&gt;</code>. So the unlabelled version slips through completely, while the labelled one with a role (B1) fails.</p>

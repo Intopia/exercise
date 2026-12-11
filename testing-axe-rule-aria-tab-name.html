@@ -264,7 +264,7 @@
 
 <h2 id="names">Ways to give a name</h2>
 
-<p>Control cases. All of these pass.</p>
+<p>These pass because the tab has a name. That's all this rule checks. Whether the name is any good needs a human to check (see <a href="#beyond-axe">Beyond automated testing</a>).</p>
 <article class="case" id="c1" aria-labelledby="c1-title">
   <h3 id="c1-title"><span class="case-id">C1</span> Visible text</h3>
   <p>The best option.</p>
@@ -375,7 +375,7 @@
 
 <h2 id="not-tested">Not tested at all</h2>
 
-<p>The rule only looks for an exact <code>role="tab"</code> attribute. Anything else slips past, and no other axe rule picks these up.</p>
+<p>The rule only looks for an exact <code>role="tab"</code> attribute. Anything else slips past, and no other axe rule picks these up. D1 is part of <a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a> (role names with capitals), and a fix is in progress.</p>
 <article class="case" id="d1" aria-labelledby="d1-title">
   <h3 id="d1-title"><span class="case-id">D1</span> Uppercase role</h3>
   <p>Here's the odd part. Other axe rules do treat this as a tab: take away the tablist and <code>aria-required-parent</code> fails it. But this rule's selector doesn't match, so its name is never checked.</p>
