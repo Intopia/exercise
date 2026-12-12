@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule link-name</title>
+  <meta name="description" content="Test cases for the axe-core rule link-name, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>link-name</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/link-name"><code>link-name</code></a> (axe-core 4.14). The rule checks that links have an accessible name.</p>
+
+<p>The link passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>has-visible-text</code>: it has text content that screen readers can get to, including image alt text.</li>
+  <li><code>aria-label</code>: it has a non-empty <code>aria-label</code>.</li>
+  <li><code>aria-labelledby</code>: it points to an element that has text.</li>
+  <li><code>non-empty-title</code>: it has a non-empty <code>title</code>.</li>
+</ul>
+
+<p>There's also a <code>none</code> check, <code>focusable-no-name</code>, which fails a link that's in the tab order and has no name.</p>
+
+<p>Five things to know about how the rule works:</p>
+
+<ul>
+  <li>It tests every <code>&lt;a href&gt;</code>, whatever <code>role</code> it has. A link with <code>role="button"</code> is still tested here, and so are links inside an SVG. An <code>&lt;a&gt;</code> without <code>href</code> isn't tested at all (C14).</li>
+  <li>Despite its name, <code>has-visible-text</code> doesn't check that the text is visible. Visually hidden text counts (C3). It doesn't look at CSS, so text from CSS generated content doesn't count (B1).</li>
+  <li>A <code>title</code> counts as a name, even though most people only see it when they hover with a mouse (C9).</li>
+  <li>Image map <code>&lt;area&gt;</code> links have their own rule, <code>area-alt</code> (E2).</li>
+  <li>Axe maps this rule to WCAG 2.4.4 Link purpose (in context) and 4.1.2 Name, role, value. It only checks that a name exists. Whether the name makes sense, which is what 2.4.4 is really about, needs a human (see Beyond automated testing).</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/36-axe-report-link-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>19</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>4</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>2</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>4</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>2</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>8</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>6</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#false-positives">Fails, but it&#x27;s actually fine</a></li>
+  <li><a href="#names">Ways to give a name</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader announces just "link", or reads out the URL.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Empty link</h3>
+  <div class="example" data-case="a1" data-expected="fail">
+<a href="#home"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Only a non-breaking space</h3>
+  <div class="example" data-case="a2" data-expected="fail">
+<a href="#home">&nbsp;</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&amp;nbsp;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Icon-only link with a hidden SVG</h3>
+  <p>The most common real-world version, often in a header or footer.</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<a href="#home"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Icon-only link with an SVG that isn&#x27;t hidden</h3>
+  <p>Not hiding the SVG doesn't help. With no <code>&lt;title&gt;</code> or label, it adds nothing to the name.</p>
+  <div class="example" data-case="a4" data-expected="fail">
+<a href="#home"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Image with no alt</h3>
+  <p>Chrome gives it no name. Some screen readers fall back to reading out the image file name. Also flagged by <code>image-alt</code>.</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Image with empty alt</h3>
+  <p><code>alt=""</code> says the image is decorative, so the link is left with nothing. A common mistake on logo links.</p>
+  <div class="example" data-case="a6" data-expected="fail">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt=""></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Image with alt that&#x27;s only a space</h3>
+  <p>Also flagged by <code>image-alt</code>.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt=" "></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot; &quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Image with empty alt and a title</h3>
+  <p>Once <code>alt=""</code> marks the image as decorative, its <code>title</code> is ignored too. Compare with C9, where the <code>title</code> is on the link.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="" title="Home"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;&quot; title=&quot;Home&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> Image with alt, hidden with aria-hidden</h3>
+  <p>The alt text is there, but <code>aria-hidden</code> hides it.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="Home" aria-hidden="true"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Home&quot; aria-hidden=&quot;true&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> Text hidden with aria-hidden</h3>
+  <div class="example" data-case="a10" data-expected="fail">
+<a href="#home"><span aria-hidden="true">Home</span></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Home&lt;/span&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> CSS background image</h3>
+  <p>The image is added with CSS, so there's nothing in the HTML to name the link.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<a href="#home" class="bg-icon"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; class=&quot;bg-icon&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> Empty aria-label</h3>
+  <div class="example" data-case="a12" data-expected="fail">
+<a href="#home" aria-label=""></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-label=&quot;&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a13" aria-labelledby="a13-title">
+  <h3 id="a13-title"><span class="case-id">A13</span> aria-labelledby points to a missing ID</h3>
+  <p>Also gets an <code>aria-valid-attr-value</code> needs review, because the ID doesn't exist.</p>
+  <div class="example" data-case="a13" data-expected="fail">
+<a href="#home" aria-labelledby="a13-nope"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-labelledby=&quot;a13-nope&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a14" aria-labelledby="a14-title">
+  <h3 id="a14-title"><span class="case-id">A14</span> Only aria-describedby</h3>
+  <p>A description isn't a name.</p>
+  <div class="example" data-case="a14" data-expected="fail">
+<a href="#home" aria-describedby="a14-hint"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+<span id="a14-hint">Home</span>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-describedby=&quot;a14-hint&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;span id=&quot;a14-hint&quot;&gt;Home&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a15" aria-labelledby="a15-title">
+  <h3 id="a15-title"><span class="case-id">A15</span> Empty link with tabindex=&quot;-1&quot;</h3>
+  <p>Still fails. In the report it has one less message, because <code>focusable-no-name</code> only applies to links in the tab order.</p>
+  <div class="example" data-case="a15" data-expected="fail">
+<a href="#home" tabindex="-1"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; tabindex=&quot;-1&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a16" aria-labelledby="a16-title">
+  <h3 id="a16-title"><span class="case-id">A16</span> Empty link with role=&quot;button&quot;</h3>
+  <p>Tested by this rule, not by <code>aria-command-name</code>, because it's still an <code>&lt;a href&gt;</code>.</p>
+  <div class="example" data-case="a16" data-expected="fail">
+<a href="#home" role="button"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; role=&quot;button&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a17" aria-labelledby="a17-title">
+  <h3 id="a17-title"><span class="case-id">A17</span> Empty link inside an SVG</h3>
+  <p>The rule's selector is <code>a[href]</code>, which also matches links inside SVGs.</p>
+  <div class="example" data-case="a17" data-expected="fail">
+<svg width="24" height="24">
+  <a href="#home"><rect width="24" height="24"/></a>
+</svg>
+  </div>
+  <pre><code class="language-html">&lt;svg width=&quot;24&quot; height=&quot;24&quot;&gt;
+  &lt;a href=&quot;#home&quot;&gt;&lt;rect width=&quot;24&quot; height=&quot;24&quot;/&gt;&lt;/a&gt;
+&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a18" aria-labelledby="a18-title">
+  <h3 id="a18-title"><span class="case-id">A18</span> Empty link with role=&quot;none&quot;</h3>
+  <p>A link with an <code>href</code> can always take focus, so it can't be made presentational. Also flagged by <code>presentation-role-conflict</code> and <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a18" data-expected="fail">
+<a href="#home" role="none"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; role=&quot;none&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but it&#x27;s actually fine</h2>
+
+<p>Axe says there's no name, but browsers disagree.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Text from CSS generated content</h3>
+  <p>The link is empty in the HTML, and its text comes from a <code>::before</code> rule in the CSS. Chrome names it "Home". Axe doesn't look at CSS content. Still not a great idea: the text can get lost when styles change or don't load.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<a href="#home" class="css-text"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; class=&quot;css-text&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give a name</h2>
+
+<p>These pass because the link has a name. That's all this rule checks. Whether the name makes sense needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Link text</h3>
+  <p>The best option.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<a href="#home">Home</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Image with alt text</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="Home"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Home&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> Icon with visually hidden text</h3>
+  <p>Hidden from sight, but not from screen readers. Despite the name <code>has-visible-text</code>, this counts.</p>
+  <div class="example" data-case="c3" data-expected="pass">
+<a href="#home"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg><span class="visually-hidden">Home</span></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Home&lt;/span&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> Icon with aria-label</h3>
+  <div class="example" data-case="c4" data-expected="pass">
+<a href="#home" aria-label="Home"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-label=&quot;Home&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> aria-labelledby</h3>
+  <div class="example" data-case="c5" data-expected="pass">
+<span id="c5-text">Home</span>
+<a href="#home" aria-labelledby="c5-text"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c5-text&quot;&gt;Home&lt;/span&gt;
+&lt;a href=&quot;#home&quot; aria-labelledby=&quot;c5-text&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> SVG with role=&quot;img&quot; and a title</h3>
+  <div class="example" data-case="c6" data-expected="pass">
+<a href="#home"><svg role="img" width="16" height="16"><title>Home</title><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg role=&quot;img&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> Decorative image plus text</h3>
+  <p>The image has <code>alt=""</code>, so the name is just the text.</p>
+  <div class="example" data-case="c7" data-expected="pass">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="">Home</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;&quot;&gt;Home&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c8" aria-labelledby="c8-title">
+  <h3 id="c8-title"><span class="case-id">C8</span> &quot;Read more&quot; with hidden extra text</h3>
+  <p>Sighted users see "Read more". Screen reader users hear "Read more about bushfire safety".</p>
+  <div class="example" data-case="c8" data-expected="pass">
+<a href="#home">Read more<span class="visually-hidden"> about bushfire safety</span></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;Read more&lt;span class=&quot;visually-hidden&quot;&gt; about bushfire safety&lt;/span&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c9" aria-labelledby="c9-title">
+  <h3 id="c9-title"><span class="case-id">C9</span> Icon with only a title</h3>
+  <p>Passes, because a <code>title</code> gives a name. But sighted users only see it if they hover with a mouse, and never on touch screens or with a keyboard.</p>
+  <div class="example" data-case="c9" data-expected="worth">
+<a href="#home" title="Home"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; title=&quot;Home&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c10" aria-labelledby="c10-title">
+  <h3 id="c10-title"><span class="case-id">C10</span> SVG with a title, but no role</h3>
+  <p>Chrome names the link "Home" from the SVG's <code>&lt;title&gt;</code>, and axe agrees. Adding <code>role="img"</code> (C6) is still more reliable across browsers and screen readers.</p>
+  <div class="example" data-case="c10" data-expected="worth">
+<a href="#home"><svg width="16" height="16"><title>Home</title><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c11" aria-labelledby="c11-title">
+  <h3 id="c11-title"><span class="case-id">C11</span> aria-labelledby pointing to hidden text</h3>
+  <p>The text is hidden, but <code>aria-labelledby</code> still uses it. Chrome names the link "Home", so this passes correctly.</p>
+  <div class="example" data-case="c11" data-expected="worth">
+<span id="c11-text" hidden>Home</span>
+<a href="#home" aria-labelledby="c11-text"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c11-text&quot; hidden&gt;Home&lt;/span&gt;
+&lt;a href=&quot;#home&quot; aria-labelledby=&quot;c11-text&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c12" aria-labelledby="c12-title">
+  <h3 id="c12-title"><span class="case-id">C12</span> Image with no alt, but a title</h3>
+  <p>The image's <code>title</code> is used as its name, so the link gets "Home". <code>image-alt</code> accepts the <code>title</code> too. Alt text is still the better choice.</p>
+  <div class="example" data-case="c12" data-expected="worth">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" title="Home"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; title=&quot;Home&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c13" aria-labelledby="c13-title">
+  <h3 id="c13-title"><span class="case-id">C13</span> Empty link hidden with display: none</h3>
+  <p>Not tested, which is right. Nobody can reach it.</p>
+  <div class="example" data-case="c13" data-expected="skip">
+<a href="#home" style="display: none;"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; style=&quot;display: none;&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article><article class="case" id="c14" aria-labelledby="c14-title">
+  <h3 id="c14-title"><span class="case-id">C14</span> Empty a with no href</h3>
+  <p>Not tested. Without an <code>href</code>, an <code>&lt;a&gt;</code> isn't a link and can't take focus. That's fine for a placeholder, but if a script makes it act like a link, it won't work with a keyboard, and no rule will tell you.</p>
+  <div class="example" data-case="c14" data-expected="skip">
+<a class="fake-link"></a>
+  </div>
+  <pre><code class="language-html">&lt;a class=&quot;fake-link&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes these, but Chrome gives the link no useful name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Only a zero-width space</h3>
+  <p>A zero-width space is an invisible character. They sneak in when copying and pasting, or from some editors. Axe counts it as text. Chrome uses it as the name, so a screen reader has nothing to read. Compare with A2, the non-breaking space, which fails.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<a href="#home">&#8203;</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&amp;#8203;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Icon font</h3>
+  <p>Older icon fonts put each icon in Unicode's Private Use Area. Axe sees a character and passes it. Chrome strips Private Use Area characters from names, so this link has no name. (There's no icon font on this page, so you'll just see a box. On a real site, an icon would be showing.) The only hint from axe is a <code>color-contrast</code> needs review, because it can't check the contrast of icon font characters.</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<a href="#home" class="icon-font">&#xe001;</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; class=&quot;icon-font&quot;&gt;&amp;#xe001;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule passes or skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> aria-label that leaves out the visible text</h3>
+  <p>This rule passes it. <code>label-content-name-mismatch</code> flags it, because the name "Go to start" doesn't include the visible text "Home". Speech recognition users saying "click Home" won't get it.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="label-content-name-mismatch">
+<a href="#home" aria-label="Go to start">Home</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-label=&quot;Go to start&quot;&gt;Home&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label-content-name-mismatch</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Image map area with no alt</h3>
+  <p>Not covered by this rule. Flagged by <code>area-alt</code>.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="area-alt">
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="Map of Australia" usemap="#e2-map">
+<map name="e2-map">
+  <area shape="rect" coords="0,0,16,16" href="#home">
+</map>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Map of Australia&quot; usemap=&quot;#e2-map&quot;&gt;
+&lt;map name=&quot;e2-map&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;0,0,16,16&quot; href=&quot;#home&quot;&gt;
+&lt;/map&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>area-alt</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Empty link hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> elements, so this rule never sees it. But you can still tab to it.</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="aria-hidden-focus">
+<a href="#home" aria-hidden="true"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> Link text plus an image with no alt</h3>
+  <p>The link has a name from its text, so this rule passes it. <code>image-alt</code> flags the image.</p>
+  <div class="example" data-case="e4" data-expected="other" data-other="image-alt">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16"> Home</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot;&gt; Home&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>image-alt</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Share links added by script</h3>
+  <p>Pressing the button adds icon-only share links, but the script doesn't give them names.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<button type="button" id="f1-button">Show share links</button>
+<span id="f1-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Show share links&lt;/button&gt;
+&lt;span id=&quot;f1-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Text removed in compact view</h3>
+  <p>Pressing the button switches to a compact view. The script removes the link text and leaves only the icon.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<a href="#home" id="f2-link"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg> <span id="f2-text">Home</span></a>
+<button type="button" id="f2-button">Compact view</button>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot; id=&quot;f2-link&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt; &lt;span id=&quot;f2-text&quot;&gt;Home&lt;/span&gt;&lt;/a&gt;
+&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Compact view&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the name tells you where the link goes is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> &quot;Read more&quot; links that go to different places</h3>
+  <p>Both pass. Out of context, such as in a screen reader's list of links, there's no way to tell them apart. Compare with C8.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<a href="#article-1">Read more</a>
+<a href="#article-2">Read more</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#article-1&quot;&gt;Read more&lt;/a&gt;
+&lt;a href=&quot;#article-2&quot;&gt;Read more&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> &quot;Click here&quot;</h3>
+  <p>Passes. It says how to use the link, not where it goes.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<a href="#home">Click here</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;Click here&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> The URL as link text</h3>
+  <p>Passes. A screen reader reads it out character by character, or close to it.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<a href="#home">https://www.example.com/services/accessibility/audits?ref=nav</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;https://www.example.com/services/accessibility/audits?ref=nav&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Logo alt text that describes the image</h3>
+  <p>"Company logo" passes, but the link goes to the home page. Something like "Example Shop home" says where it goes.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<a href="#home"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="Company logo"></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Company logo&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g5" aria-labelledby="g5-title">
+  <h3 id="g5-title"><span class="case-id">G5</span> Link text that says the wrong thing</h3>
+  <p>The text says "Download the PDF", but the link goes to a web page. Only a human following the link will notice.</p>
+  <div class="example" data-case="g5" data-expected="manual">
+<a href="#annual-report">Download the PDF</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#annual-report&quot;&gt;Download the PDF&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g6" aria-labelledby="g6-title">
+  <h3 id="g6-title"><span class="case-id">G6</span> Opens in a new tab without warning</h3>
+  <p>Axe doesn't check <code>target="_blank"</code>. People can lose their place when a new tab opens without warning, and the Back button no longer works. Here it just opens this page again in a new tab.</p>
+  <div class="example" data-case="g6" data-expected="manual">
+<a href="#g6" target="_blank">Our partners</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#g6&quot; target=&quot;_blank&quot;&gt;Our partners&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example a { margin-right: 0.5em; }
+  .example .css-text::before { content: "Home"; }
+  .example .bg-icon { display: inline-block; width: 16px; height: 16px; background: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7) #1a4f9c; vertical-align: middle; }
+  .example .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<script>
+  // F1: add share links (bug: icon-only, no names)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    var icon = '<svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg>';
+    document.getElementById('f1-output').innerHTML = '<a href="#share-email">' + icon + '</a> <a href="#share-link">' + icon + '</a>';
+  });
+
+  // F2: compact view removes the link text (bug: leaves an icon-only link)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    var text = document.getElementById('f2-text');
+    if (text) text.remove();
+  });
+</script>
+</body>
+</html>

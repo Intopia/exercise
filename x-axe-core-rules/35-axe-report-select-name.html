@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>axe report: Testing the axe rule select-name</title>
+<style>
+  body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 2rem; color: #1d1d1f; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+  code { font-size: .85rem; word-break: break-word; }
+  h2 { border-top: 3px solid #1d1d1f; padding-top: 1rem; margin-top: 2.5rem; }
+</style></head><body>
+<h1>axe report</h1>
+<ul>
+  <li>Page: <a href="https://intopia.github.io/exercise/testing-axe-rule-select-name.html">Testing the axe rule select-name</a></li>
+  <li>Run: 12/12/2026, 15:19:44</li>
+  <li>axe-core 4.14.0</li>
+  <li>Rules passed: 42. Rules not applicable: 45.</li>
+</ul>
+<h2>Fails (27)</h2><h3>aria-allowed-role: ARIA role should be appropriate for the element (1)</h3>
+        <p>Impact: minor. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select role=&quot;none&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[role=&quot;none&quot;]</code></td><td>ARIA role none is not allowed for given element</td></tr></tbody></table><h3>aria-hidden-focus: ARIA hidden element must not be focusable or contain focusable elements (1)</h3>
+        <p>Impact: serious. <a href="https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select aria-hidden=&quot;true&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[aria-hidden=&quot;true&quot;]</code></td><td>Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden</td></tr></tbody></table><h3>label-title-only: Form elements should have a visible label (3)</h3>
+        <p>Impact: serious. <a href="https://dequeuniversity.com/rules/axe/4.14/label-title-only?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select aria-describedby=&quot;a15-hint&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[aria-describedby=&quot;a15-hint&quot;]</code></td><td>Only title used to generate label for form element</td></tr><tr><td>2</td><td><code>&lt;select title=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;e1&quot;] &gt; select[title=&quot;State&quot;]</code></td><td>Only title used to generate label for form element</td></tr><tr><td>3</td><td><code>&lt;select id=&quot;e2-state&quot; title=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#e2-state</code></td><td>Only title used to generate label for form element</td></tr></tbody></table><h3>label: Form elements must have labels (1)</h3>
+        <p>Impact: critical. <a href="https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;input type=&quot;text&quot;&gt;</code></td><td><code>input</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element has no placeholder attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr></tbody></table><h3>presentation-role-conflict: Elements marked as presentational should be consistently ignored (1)</h3>
+        <p>Impact: minor. <a href="https://dequeuniversity.com/rules/axe/4.14/presentation-role-conflict?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select role=&quot;none&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[role=&quot;none&quot;]</code></td><td>Element is not focusable.</td></tr></tbody></table><h3>select-name: Select element must have an accessible name (20)</h3>
+        <p>Impact: critical. <a href="https://dequeuniversity.com/rules/axe/4.14/select-name?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a1&quot;] &gt; select</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>2</td><td><code>&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a2&quot;] &gt; select</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>3</td><td><code>&lt;select id=&quot;a3-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a3-state</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>4</td><td><code>&lt;select id=&quot;a4-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a4-state</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>5</td><td><code>&lt;select id=&quot;a5-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a5-state</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>6</td><td><code>&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a6&quot;] &gt; label &gt; select</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>7</td><td><code>&lt;select id=&quot;a7-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a7-state</code></td><td>Form element has explicit &lt;label&gt; that is hidden</td></tr><tr><td>8</td><td><code>&lt;select id=&quot;a8-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a8-state</code></td><td>Form element has explicit &lt;label&gt; that is hidden</td></tr><tr><td>9</td><td><code>&lt;select id=&quot;a9-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a9-state</code></td><td>Form element has explicit &lt;label&gt; that is hidden</td></tr><tr><td>10</td><td><code>&lt;select id=&quot;a10-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#a10-state</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;<br>Form element has explicit &lt;label&gt; that is hidden</td></tr><tr><td>11</td><td><code>&lt;select&gt;
+  &lt;option value=&quot;&quot;&gt;Choose a state&lt;/option&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a11&quot;] &gt; select</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>12</td><td><code>&lt;select placeholder=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[placeholder=&quot;State&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>13</td><td><code>&lt;select aria-label=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[aria-label=&quot;&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>14</td><td><code>&lt;select aria-labelledby=&quot;a14-text&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[aria-labelledby=&quot;a14-text&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>15</td><td><code>&lt;select aria-describedby=&quot;a15-hint&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[aria-describedby=&quot;a15-hint&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>16</td><td><code>&lt;select multiple=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a16&quot;] &gt; select[multiple=&quot;&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>17</td><td><code>&lt;select size=&quot;3&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[size=&quot;3&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>18</td><td><code>&lt;select disabled=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a18&quot;] &gt; select</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr><tr><td>19</td><td><code>&lt;select role=&quot;none&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[role=&quot;none&quot;]</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's role is not presentational because it is focusable</td></tr><tr><td>20</td><td><code>&lt;select id=&quot;b1-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#b1-state</code></td><td>Element does not have an implicit (wrapped) &lt;label&gt;<br>Element does not have an explicit &lt;label&gt;<br>aria-label attribute does not exist or is empty<br>aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty<br>Element has no title attribute<br>Element's default semantics were not overridden with role=&quot;none&quot; or role=&quot;presentation&quot;</td></tr></tbody></table>
+<h2>Needs review (5)</h2><h3>color-contrast: Elements must meet minimum color contrast ratio thresholds (4)</h3>
+        <p>Impact: serious. <a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select multiple=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;a16&quot;] &gt; select[multiple=&quot;&quot;]</code></td><td>Element's background color could not be determined because it is overlapped by another element</td></tr><tr><td>2</td><td><code>&lt;select size=&quot;3&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>select[size=&quot;3&quot;]</code></td><td>Element's background color could not be determined because it is overlapped by another element</td></tr><tr><td>3</td><td><code>&lt;select id=&quot;c6-states&quot; multiple=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#c6-states</code></td><td>Element's background color could not be determined because it is overlapped by another element</td></tr><tr><td>4</td><td><code>&lt;select id=&quot;c8-state&quot; class=&quot;custom-select&quot;&gt;
+  &lt;button&gt;&lt;selectedcontent&gt;NSW&lt;/selectedcontent&gt;&lt;/button&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>#c8-state</code></td><td>Element's background color could not be determined because it is overlapped by another element</td></tr></tbody></table><h3>duplicate-id-aria: IDs used in ARIA and labels must be unique (1)</h3>
+        <p>Impact: critical. <a href="https://dequeuniversity.com/rules/axe/4.14/duplicate-id-aria?application=axeAPI">Rule details on Deque University</a></p>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Element</th><th scope="col">Selector</th><th scope="col">Problem</th></tr></thead><tbody><tr><td>1</td><td><code>&lt;select id=&quot;d6-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></td><td><code>div[data-case=&quot;d6&quot;] &gt; select:nth-child(2)</code></td><td>Document has multiple elements referenced with ARIA with the same id attribute: d6-state</td></tr></tbody></table>
+</body></html>

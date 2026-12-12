@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule select-name</title>
+  <meta name="description" content="Test cases for the axe-core rule select-name, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>select-name</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/select-name"><code>select-name</code></a> (axe-core 4.14). The rule checks that every <code>&lt;select&gt;</code> has an accessible name.</p>
+
+<p>The select passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>implicit-label</code>: it's wrapped in a <code>&lt;label&gt;</code> with text.</li>
+  <li><code>explicit-label</code>: a <code>&lt;label for&gt;</code> points to it.</li>
+  <li><code>aria-label</code>, <code>aria-labelledby</code> or <code>non-empty-title</code>.</li>
+  <li><code>presentational-role</code>: it has <code>role="none"</code> or <code>role="presentation"</code>, and that role actually applies. It never does for a select, because a select can always take focus.</li>
+</ul>
+
+<p>There's also a <code>none</code> check, <code>hidden-explicit-label</code>, which fails a select whose <code>&lt;label for&gt;</code> is hidden.</p>
+
+<p>Five things to know about how the rule works:</p>
+
+<ul>
+  <li>It uses the same checks as the <code>label</code> rule, minus <code>placeholder</code>, which isn't valid on a select anyway.</li>
+  <li>It tests every <code>&lt;select&gt;</code>, including ones with <code>multiple</code> or <code>size</code> (which browsers treat as a listbox), disabled ones, and the new customizable select. Hidden selects are skipped.</li>
+  <li>If a <code>&lt;label for&gt;</code> is off-screen or visually hidden, <code>explicit-label</code> passes it without checking for text. So an empty visually hidden label counts as a label (D1 and D2).</li>
+  <li>The option text never counts as a name. A first option like "Choose a state" isn't a label (A11).</li>
+  <li>Axe maps this rule to WCAG 4.1.2 Name, role, value.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/35-axe-report-select-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>20</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>4</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>6</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>6</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#false-positives">Fails, but it&#x27;s actually fine</a></li>
+  <li><a href="#names">Ways to give a name</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader announces something like "NSW, combo box" or "popup button" with no label.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> No label at all</h3>
+  <div class="example" data-case="a1" data-expected="fail">
+<select>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Visible text next to the select, but not connected</h3>
+  <p>Looks fine. Nothing in the code links the text to the select.</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<span>State</span>
+<select>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;span&gt;State&lt;/span&gt;
+&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Label for points to a missing ID</h3>
+  <p>A typo. The label points to <code>a3-stat</code>, but the select's ID is <code>a3-state</code>.</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<label for="a3-stat">State</label>
+<select id="a3-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a3-stat&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;a3-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Empty label</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<label for="a4-state"></label>
+<select id="a4-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a4-state&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;a4-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Label with only a hidden icon</h3>
+  <div class="example" data-case="a5" data-expected="fail">
+<label for="a5-state"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></label>
+<select id="a5-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a5-state&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/label&gt;
+&lt;select id=&quot;a5-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Wrapping label with only the select inside</h3>
+  <p>The only text inside the label is the option text, which doesn't count.</p>
+  <div class="example" data-case="a6" data-expected="fail">
+<label>
+<select>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;
+&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Label hidden with display: none</h3>
+  <p>In the report this one gets a single message, "Form element has explicit label that is hidden". It's the <code>hidden-explicit-label</code> check that fails it.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<label for="a7-state" style="display: none;">State</label>
+<select id="a7-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a7-state&quot; style=&quot;display: none;&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;a7-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Label hidden with the hidden attribute</h3>
+  <p>The <code>hidden</code> attribute does the same as <code>display: none</code>, and fails the same way as A7.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<label for="a8-state" hidden>State</label>
+<select id="a8-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a8-state&quot; hidden&gt;State&lt;/label&gt;
+&lt;select id=&quot;a8-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> Label hidden with visibility: hidden</h3>
+  <p>Same as A7 and A8. Hidden from everyone, so it doesn't name the select.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<label for="a9-state" style="visibility: hidden;">State</label>
+<select id="a9-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a9-state&quot; style=&quot;visibility: hidden;&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;a9-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> Label hidden with aria-hidden</h3>
+  <div class="example" data-case="a10" data-expected="fail">
+<label for="a10-state" aria-hidden="true">State</label>
+<select id="a10-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;a10-state&quot; aria-hidden=&quot;true&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;a10-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> First option used as the label</h3>
+  <p>A common pattern. The first option says what to choose, but it's an option, not a name. Once someone picks a state, the instruction is gone too.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<select>
+  <option value="">Choose a state</option>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select&gt;
+  &lt;option value=&quot;&quot;&gt;Choose a state&lt;/option&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> Placeholder attribute</h3>
+  <p><code>placeholder</code> isn't valid on a select, so it does nothing. Browsers ignore it, and so does axe.</p>
+  <div class="example" data-case="a12" data-expected="fail">
+<select placeholder="State">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select placeholder=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a13" aria-labelledby="a13-title">
+  <h3 id="a13-title"><span class="case-id">A13</span> Empty aria-label</h3>
+  <div class="example" data-case="a13" data-expected="fail">
+<select aria-label="">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select aria-label=&quot;&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a14" aria-labelledby="a14-title">
+  <h3 id="a14-title"><span class="case-id">A14</span> aria-labelledby pointing to an empty element</h3>
+  <div class="example" data-case="a14" data-expected="fail">
+<span id="a14-text"></span>
+<select aria-labelledby="a14-text">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;a14-text&quot;&gt;&lt;/span&gt;
+&lt;select aria-labelledby=&quot;a14-text&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a15" aria-labelledby="a15-title">
+  <h3 id="a15-title"><span class="case-id">A15</span> Only aria-describedby</h3>
+  <p>A description isn't a name. Also flagged by <code>label-title-only</code>.</p>
+  <div class="example" data-case="a15" data-expected="fail">
+<select aria-describedby="a15-hint">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+<span id="a15-hint">Where you live</span>
+  </div>
+  <pre><code class="language-html">&lt;select aria-describedby=&quot;a15-hint&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;span id=&quot;a15-hint&quot;&gt;Where you live&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a16" aria-labelledby="a16-title">
+  <h3 id="a16-title"><span class="case-id">A16</span> Multiple select with no label</h3>
+  <p>Browsers treat a select with <code>multiple</code> as a listbox. Still tested by this rule. Axe also asks you to review colour contrast here, because it can't work out the background behind the options. That happens with any select that shows its options on the page (A17, C6 and C8 too).</p>
+  <div class="example" data-case="a16" data-expected="fail">
+<select multiple>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select multiple&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a17" aria-labelledby="a17-title">
+  <h3 id="a17-title"><span class="case-id">A17</span> Select with a size and no label</h3>
+  <p>A <code>size</code> above 1 also makes it a listbox.</p>
+  <div class="example" data-case="a17" data-expected="fail">
+<select size="3">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select size=&quot;3&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a18" aria-labelledby="a18-title">
+  <h3 id="a18-title"><span class="case-id">A18</span> Disabled select with no label</h3>
+  <p>Still fails.</p>
+  <div class="example" data-case="a18" data-expected="fail">
+<select disabled>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select disabled&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a19" aria-labelledby="a19-title">
+  <h3 id="a19-title"><span class="case-id">A19</span> Select with role=&quot;none&quot;</h3>
+  <p>A select can always take focus, so it can't be made presentational. Also flagged by <code>presentation-role-conflict</code> and <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a19" data-expected="fail">
+<select role="none">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select role=&quot;none&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but it&#x27;s actually fine</h2>
+
+<p>Axe says there's no name, but browsers disagree.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Label text from CSS generated content</h3>
+  <p>The label is empty in the HTML, and its text comes from a <code>::before</code> rule in the CSS. Chrome names the select "State". Axe doesn't look at CSS content. Putting label text in CSS isn't a good idea anyway: it can get lost when styles change or don't load.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<label for="b1-state" class="css-label"></label>
+<select id="b1-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;b1-state&quot; class=&quot;css-label&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;b1-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give a name</h2>
+
+<p>These pass because the select has a name. That's all this rule checks. Whether the name is any good needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Label with for</h3>
+  <p>The best option.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<label for="c1-state">State</label>
+<select id="c1-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c1-state&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;c1-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Wrapped in a label</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<label>State
+<select>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;State
+&lt;select&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> Visually hidden label</h3>
+  <p>Hidden from sight, but not from screen readers.</p>
+  <div class="example" data-case="c3" data-expected="pass">
+<label for="c3-state" class="visually-hidden">State</label>
+<select id="c3-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c3-state&quot; class=&quot;visually-hidden&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;c3-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> aria-label</h3>
+  <div class="example" data-case="c4" data-expected="pass">
+<select aria-label="State">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select aria-label=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> aria-labelledby</h3>
+  <div class="example" data-case="c5" data-expected="pass">
+<span id="c5-text">State</span>
+<select aria-labelledby="c5-text">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c5-text&quot;&gt;State&lt;/span&gt;
+&lt;select aria-labelledby=&quot;c5-text&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> Multiple select with a label</h3>
+  <div class="example" data-case="c6" data-expected="pass">
+<label for="c6-states">States you have lived in</label>
+<select id="c6-states" multiple>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c6-states&quot;&gt;States you have lived in&lt;/label&gt;
+&lt;select id=&quot;c6-states&quot; multiple&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> aria-labelledby pointing to hidden text</h3>
+  <p>The text is hidden, but <code>aria-labelledby</code> still uses it. Chrome names the select "State", so this passes correctly. Sighted users see no label though.</p>
+  <div class="example" data-case="c7" data-expected="worth">
+<span id="c7-text" hidden>State</span>
+<select aria-labelledby="c7-text">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c7-text&quot; hidden&gt;State&lt;/span&gt;
+&lt;select aria-labelledby=&quot;c7-text&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c8" aria-labelledby="c8-title">
+  <h3 id="c8-title"><span class="case-id">C8</span> Customizable select with a label</h3>
+  <p>A customizable select (<code>appearance: base-select</code>) has a <code>&lt;button&gt;</code> inside it. It's still tested by this rule, and <code>button-name</code> doesn't flag the button inside it. Browsers that don't support it yet show a normal select. Like A16, it gets a colour contrast needs review.</p>
+  <div class="example" data-case="c8" data-expected="worth">
+<label for="c8-state">State</label>
+<select id="c8-state" class="custom-select">
+  <button><selectedcontent></selectedcontent></button>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;c8-state&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;c8-state&quot; class=&quot;custom-select&quot;&gt;
+  &lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c9" aria-labelledby="c9-title">
+  <h3 id="c9-title"><span class="case-id">C9</span> Select hidden with the hidden attribute</h3>
+  <p>Not tested at all, which is right. A hidden select can't be reached by anyone. Some scripts hide the real select and show a custom widget instead. In that case, test the widget. Earlier versions of axe flagged hidden selects (<a href="https://github.com/dequelabs/axe-core/issues/4383">axe-core issue 4383</a>).</p>
+  <div class="example" data-case="c9" data-expected="skip">
+<select hidden>
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select hidden&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes all of these, but Chrome gives the select no name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Empty visually hidden label</h3>
+  <p>Easy to end up with when a template visually hides the label and the label text is left blank. If a label is visually hidden, <code>explicit-label</code> passes it without checking for text. Compare with A4, the same empty label, but on screen, which fails.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<label for="d1-state" class="visually-hidden"></label>
+<select id="d1-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d1-state&quot; class=&quot;visually-hidden&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;d1-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Empty label moved off-screen</h3>
+  <p>The older way of hiding a label, by moving it far off the left of the screen. Same gap as D1.</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<label for="d2-state" class="offscreen"></label>
+<select id="d2-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d2-state&quot; class=&quot;offscreen&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;d2-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> Empty wrapping label, plus a title</h3>
+  <p>Axe passes it because of the <code>title</code>. In Chrome, an empty label stops the <code>title</code> being used as the name (<a href="https://github.com/dequelabs/axe-core/issues/4620">axe-core issue 4620</a>). Compare with E2, where <code>label-title-only</code> at least flags it.</p>
+  <div class="example" data-case="d3" data-expected="miss">
+<label>
+<select title="State">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;
+&lt;select title=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d4" aria-labelledby="d4-title">
+  <h3 id="d4-title"><span class="case-id">D4</span> Day, month and year in one label</h3>
+  <p>A label only names the first select inside it. Here the day select gets a name made of the label text plus the other selects' values, something like "Date of birth January 2000". The month and year selects get nothing, and axe passes all three.</p>
+  <div class="example" data-case="d4" data-expected="miss">
+<label>Date of birth
+  <select>
+    <option>1</option>
+    <option>2</option>
+  </select>
+  <select>
+    <option>January</option>
+    <option>February</option>
+  </select>
+  <select>
+    <option>2000</option>
+    <option>2001</option>
+  </select>
+</label>
+  </div>
+  <pre><code class="language-html">&lt;label&gt;Date of birth
+  &lt;select&gt;
+    &lt;option&gt;1&lt;/option&gt;
+    &lt;option&gt;2&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;select&gt;
+    &lt;option&gt;January&lt;/option&gt;
+    &lt;option&gt;February&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;select&gt;
+    &lt;option&gt;2000&lt;/option&gt;
+    &lt;option&gt;2001&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d5" aria-labelledby="d5-title">
+  <h3 id="d5-title"><span class="case-id">D5</span> Label wrapped around one select, pointing to another</h3>
+  <p>The label wraps the first select but points to the second. The second gets the name "Country NSW", made of the label text plus the first select's value. The first gets nothing, and axe passes both (<a href="https://github.com/dequelabs/axe-core/issues/5604">axe-core issue 5604</a>).</p>
+  <div class="example" data-case="d5" data-expected="miss">
+<label for="d5-country">Country
+<select id="d5-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+</label>
+<select id="d5-country">
+  <option>Australia</option>
+  <option>New Zealand</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d5-country&quot;&gt;Country
+&lt;select id=&quot;d5-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;select id=&quot;d5-country&quot;&gt;
+  &lt;option&gt;Australia&lt;/option&gt;
+  &lt;option&gt;New Zealand&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d6" aria-labelledby="d6-title">
+  <h3 id="d6-title"><span class="case-id">D6</span> Duplicate IDs</h3>
+  <p>Both selects have the same ID, so the label only reaches the first one. The second gets no name, but axe passes both. The only clue is a <code>duplicate-id-aria</code> needs review.</p>
+  <div class="example" data-case="d6" data-expected="miss">
+<label for="d6-state">State</label>
+<select id="d6-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+<span>Postal state</span>
+<select id="d6-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;d6-state&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;d6-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;span&gt;Postal state&lt;/span&gt;
+&lt;select id=&quot;d6-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule passes or skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Only a title</h3>
+  <p>This rule passes it, because <code>title</code> gives a name. <code>label-title-only</code> flags it for having no label.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="label-title-only">
+<select title="State">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select title=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label-title-only</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Empty label, plus a title</h3>
+  <p>This rule passes it because of the <code>title</code>, but Chrome gives it no name, as in D3. <code>label-title-only</code> flags it, though for relying on a <code>title</code>, not for having no name.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="label-title-only">
+<label for="e2-state"></label>
+<select id="e2-state" title="State">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;e2-state&quot;&gt;&lt;/label&gt;
+&lt;select id=&quot;e2-state&quot; title=&quot;State&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label-title-only</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Select hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> elements, so this rule never sees it. But you can still tab to it and choose an option.</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="aria-hidden-focus">
+<select aria-hidden="true">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;select aria-hidden=&quot;true&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> Text field with no label</h3>
+  <p>Not covered by this rule. Flagged by <code>label</code>.</p>
+  <div class="example" data-case="e4" data-expected="other" data-other="label">
+<input type="text">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;text&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Select added by script with no label</h3>
+  <p>Pressing the button adds an age select for a second passenger, but the script doesn't label it.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<label for="f1-age">Passenger 1 age group</label>
+<select id="f1-age">
+  <option>Adult</option>
+  <option>Child</option>
+</select>
+<button type="button" id="f1-button">Add passenger</button>
+<span id="f1-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;f1-age&quot;&gt;Passenger 1 age group&lt;/label&gt;
+&lt;select id=&quot;f1-age&quot;&gt;
+  &lt;option&gt;Adult&lt;/option&gt;
+  &lt;option&gt;Child&lt;/option&gt;
+&lt;/select&gt;
+&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Add passenger&lt;/button&gt;
+&lt;span id=&quot;f1-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> ID changes after the page loads</h3>
+  <p>Common in JavaScript frameworks that generate IDs. The label was written for one ID, but the script gives the select a new one. Press the button to simulate it, and the label is left pointing at nothing.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<label for="f2-state">State</label>
+<select id="f2-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+<button type="button" id="f2-button">Re-render</button>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;f2-state&quot;&gt;State&lt;/label&gt;
+&lt;select id=&quot;f2-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;
+&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Re-render&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. The rule checks that a name exists, and it does. Whether the label is any good, or the select works for everyone, is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Label that doesn&#x27;t describe the select</h3>
+  <p>"Select" passes.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<label for="g1-state">Select</label>
+<select id="g1-state">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;g1-state&quot;&gt;Select&lt;/label&gt;
+&lt;select id=&quot;g1-state&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Label that says the wrong thing</h3>
+  <p>The label says "Country", but the options are states. Only a human reading both will notice.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<label for="g2-field">Country</label>
+<select id="g2-field">
+  <option>NSW</option>
+  <option>Victoria</option>
+  <option>Queensland</option>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;g2-field&quot;&gt;Country&lt;/label&gt;
+&lt;select id=&quot;g2-field&quot;&gt;
+  &lt;option&gt;NSW&lt;/option&gt;
+  &lt;option&gt;Victoria&lt;/option&gt;
+  &lt;option&gt;Queensland&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Select that goes to a new page as soon as you choose</h3>
+  <p>A common "jump menu". Keyboard users arrowing through the options can get sent off the page before they reach the one they want. Axe can't see what a script does on change. Here it only shows a message.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<label for="g3-jump">Go to</label>
+<select id="g3-jump">
+  <option>Choose a page</option>
+  <option>About</option>
+  <option>Contact</option>
+</select>
+<span id="g3-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;g3-jump&quot;&gt;Go to&lt;/label&gt;
+&lt;select id=&quot;g3-jump&quot;&gt;
+  &lt;option&gt;Choose a page&lt;/option&gt;
+  &lt;option&gt;About&lt;/option&gt;
+  &lt;option&gt;Contact&lt;/option&gt;
+&lt;/select&gt;
+&lt;span id=&quot;g3-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Option groups with unhelpful labels</h3>
+  <p>Options are grouped with <code>&lt;optgroup&gt;</code>. The group labels "Group 1" and "Group 2" tell you nothing. Axe doesn't check that groups make sense, or that their labels are useful.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<label for="g4-city">City</label>
+<select id="g4-city">
+  <optgroup label="Group 1">
+    <option>Sydney</option>
+    <option>Newcastle</option>
+  </optgroup>
+  <optgroup label="Group 2">
+    <option>Melbourne</option>
+    <option>Geelong</option>
+  </optgroup>
+</select>
+  </div>
+  <pre><code class="language-html">&lt;label for=&quot;g4-city&quot;&gt;City&lt;/label&gt;
+&lt;select id=&quot;g4-city&quot;&gt;
+  &lt;optgroup label=&quot;Group 1&quot;&gt;
+    &lt;option&gt;Sydney&lt;/option&gt;
+    &lt;option&gt;Newcastle&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label=&quot;Group 2&quot;&gt;
+    &lt;option&gt;Melbourne&lt;/option&gt;
+    &lt;option&gt;Geelong&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example label, .example input, .example select, .example button { margin: 0.15em 0.4em 0.15em 0; vertical-align: middle; }
+  .example .css-label::before { content: "State"; }
+  .example .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .example .offscreen { position: absolute; left: -9999px; }
+  .example .custom-select, .example .custom-select::picker(select) { appearance: base-select; }
+</style>
+
+<script>
+  // F1: add a second passenger (bug: the new select has no label)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    document.getElementById('f1-output').innerHTML = '<select><option>Adult</option><option>Child</option></select>';
+  });
+
+  // F2: the framework re-renders and gives the select a new ID (bug: label no longer matches)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    document.querySelector('#f2 .example select').id = 'f2-state-' + Math.random().toString(36).slice(2, 7);
+  });
+
+  // G3: jump menu, shows a message instead of leaving the page
+  document.getElementById('g3-jump').addEventListener('change', function () {
+    document.getElementById('g3-output').textContent = 'You would now be sent to the ' + this.value + ' page.';
+  });
+</script>
+</body>
+</html>
