@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule summary-name</title>
+  <meta name="description" content="Test cases for the axe-core rule summary-name, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>summary-name</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/summary-name"><code>summary-name</code></a> (axe-core 4.14). The rule checks that the <code>&lt;summary&gt;</code> of a <code>&lt;details&gt;</code> element has an accessible name. The summary is the part you click or press to show and hide the content, so it acts like a button.</p>
+
+<p>The summary passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>has-visible-text</code>: it has text content that screen readers can get to, including image alt text. Like <code>link-name</code>, visually hidden text counts.</li>
+  <li><code>aria-label</code>: it has a non-empty <code>aria-label</code>.</li>
+  <li><code>aria-labelledby</code>: it points to an element that has text.</li>
+  <li><code>non-empty-title</code>: it has a non-empty <code>title</code>.</li>
+</ul>
+
+<p>Four things to know about how the rule works:</p>
+
+<ul>
+  <li>It only tests a summary that actually works as one: the first <code>&lt;summary&gt;</code> that's a direct child of a <code>&lt;details&gt;</code>. Any other <code>&lt;summary&gt;</code> is just text, and is skipped (C8 to C10).</li>
+  <li>It tests the summary whatever <code>role</code> it has.</li>
+  <li>A <code>&lt;details&gt;</code> with no <code>&lt;summary&gt;</code> at all isn't tested. The browser adds its own, usually "Details" (G1).</li>
+  <li>Axe maps this rule to WCAG 4.1.2 Name, role, value.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/37-axe-report-summary-name.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>12</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>3</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>2</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>3</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>4</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#false-positives">Fails, but it&#x27;s actually fine</a></li>
+  <li><a href="#names">Ways to give a name</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader announces something like "collapsed" or "disclosure triangle" with no label.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> Empty summary</h3>
+  <p>The browser still shows the triangle marker, so there's something to click, but nothing to say what it does.</p>
+  <div class="example" data-case="a1" data-expected="fail">
+<details>
+  <summary></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Only a hidden icon</h3>
+  <div class="example" data-case="a2" data-expected="fail">
+<details>
+  <summary><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Text hidden with aria-hidden</h3>
+  <div class="example" data-case="a3" data-expected="fail">
+<details>
+  <summary><span aria-hidden="true">Shipping</span></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Shipping&lt;/span&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Image with empty alt</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<details>
+  <summary><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt=""></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Empty aria-label</h3>
+  <div class="example" data-case="a5" data-expected="fail">
+<details>
+  <summary aria-label=""></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-label=&quot;&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> aria-labelledby points to a missing ID</h3>
+  <p>Also gets an <code>aria-valid-attr-value</code> needs review, because the ID doesn't exist.</p>
+  <div class="example" data-case="a6" data-expected="fail">
+<details>
+  <summary aria-labelledby="a6-nope"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-labelledby=&quot;a6-nope&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Only aria-describedby</h3>
+  <p>A description isn't a name.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<details>
+  <summary aria-describedby="a7-hint"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+<span id="a7-hint">Shipping</span>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-describedby=&quot;a7-hint&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;
+&lt;span id=&quot;a7-hint&quot;&gt;Shipping&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Empty summary that&#x27;s open</h3>
+  <p>Being open doesn't change anything.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<details open>
+  <summary></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details open&gt;
+  &lt;summary&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> Empty summary with tabindex=&quot;-1&quot;</h3>
+  <p>Still tested, and still fails.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<details>
+  <summary tabindex="-1"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary tabindex=&quot;-1&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> Empty summary with role=&quot;button&quot;</h3>
+  <p>Still tested by this rule, not by <code>aria-command-name</code>.</p>
+  <div class="example" data-case="a10" data-expected="fail">
+<details>
+  <summary role="button"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary role=&quot;button&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> Empty summary with role=&quot;none&quot;</h3>
+  <p>A summary can always take focus, so it can't be made presentational. Also flagged by <code>presentation-role-conflict</code> and <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<details>
+  <summary role="none"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary role=&quot;none&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but it&#x27;s actually fine</h2>
+
+<p>Axe says there's no name, but browsers disagree.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Text from CSS generated content</h3>
+  <p>The summary is empty in the HTML, and its text comes from an <code>::after</code> rule in the CSS. Chrome names it "Shipping". Axe doesn't look at CSS content. Still not a great idea: the text can get lost when styles change or don't load.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<details>
+  <summary class="css-text"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary class=&quot;css-text&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to give a name</h2>
+
+<p>These pass because the summary has a name. That's all this rule checks. Whether the name is any good needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Summary text</h3>
+  <p>The best option.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<details>
+  <summary>Shipping</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;Shipping&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Icon with visually hidden text</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<details>
+  <summary><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg><span class="visually-hidden">Shipping</span></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Shipping&lt;/span&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-label</h3>
+  <div class="example" data-case="c3" data-expected="pass">
+<details>
+  <summary aria-label="Shipping"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-label=&quot;Shipping&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> aria-labelledby</h3>
+  <div class="example" data-case="c4" data-expected="pass">
+<span id="c4-text">Shipping</span>
+<details>
+  <summary aria-labelledby="c4-text"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;c4-text&quot;&gt;Shipping&lt;/span&gt;
+&lt;details&gt;
+  &lt;summary aria-labelledby=&quot;c4-text&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> Image with alt text</h3>
+  <div class="example" data-case="c5" data-expected="pass">
+<details>
+  <summary><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16" alt="Shipping"></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;img src=&quot;data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;Shipping&quot;&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> Heading inside the summary</h3>
+  <p>A common way to give accordions headings. Chrome names the summary "Shipping", so it passes. But some screen readers don't announce the heading inside it, or don't list it in their headings list. Test with the screen readers you support.</p>
+  <div class="example" data-case="c6" data-expected="worth">
+<details>
+  <summary><h3>Shipping</h3></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&lt;h3&gt;Shipping&lt;/h3&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> Only a title</h3>
+  <p>Passes, because a <code>title</code> gives a name. But sighted users only see it if they hover with a mouse.</p>
+  <div class="example" data-case="c7" data-expected="worth">
+<details>
+  <summary title="Shipping"><svg aria-hidden="true" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary title=&quot;Shipping&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c8" aria-labelledby="c8-title">
+  <h3 id="c8-title"><span class="case-id">C8</span> Second summary in the same details</h3>
+  <p>Only the first summary works. The second is just text, so it isn't tested. The first one passes.</p>
+  <div class="example" data-case="c8" data-expected="skip">
+<details>
+  <summary>Shipping</summary>
+  <summary></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;Shipping&lt;/summary&gt;
+  &lt;summary&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article><article class="case" id="c9" aria-labelledby="c9-title">
+  <h3 id="c9-title"><span class="case-id">C9</span> Summary that isn&#x27;t inside a details</h3>
+  <p>Just text, so not tested.</p>
+  <div class="example" data-case="c9" data-expected="skip">
+<summary></summary>
+  </div>
+  <pre><code class="language-html">&lt;summary&gt;&lt;/summary&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article><article class="case" id="c10" aria-labelledby="c10-title">
+  <h3 id="c10-title"><span class="case-id">C10</span> Summary wrapped in a div</h3>
+  <p>It has to be a direct child of <code>&lt;details&gt;</code> to work. Here it's just text, so not tested. The browser adds its own summary instead, as in G1.</p>
+  <div class="example" data-case="c10" data-expected="skip">
+<details>
+  <div><summary></summary></div>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;div&gt;&lt;summary&gt;&lt;/summary&gt;&lt;/div&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes these, but Chrome gives the summary no useful name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Only a zero-width space</h3>
+  <p>A zero-width space is an invisible character. They sneak in when copying and pasting, or from some editors. Axe counts it as text. Chrome uses it as the name, so a screen reader has nothing to read. Same as <code>link-name</code>.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<details>
+  <summary>&#8203;</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;&amp;#8203;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> Icon font</h3>
+  <p>Older icon fonts put each icon in Unicode's Private Use Area. Axe sees a character and passes it. Chrome strips Private Use Area characters from names, so this summary has no name. (There's no icon font on this page, so you'll just see a box.) The only hint from axe is a <code>color-contrast</code> needs review.</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<details>
+  <summary class="icon-font">&#xe001;</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary class=&quot;icon-font&quot;&gt;&amp;#xe001;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule passes or skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> aria-label that leaves out the visible text</h3>
+  <p>This rule passes it. <code>label-content-name-mismatch</code> flags it, because the name "Delivery" doesn't include the visible text "Shipping".</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="label-content-name-mismatch">
+<details>
+  <summary aria-label="Delivery">Shipping</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-label=&quot;Delivery&quot;&gt;Shipping&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>label-content-name-mismatch</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Link inside the summary</h3>
+  <p>This rule passes it, with the name "Shipping costs". <code>nested-interactive</code> flags it, because a link inside something you press to open is hard to reach, and confusing to use.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="nested-interactive">
+<details>
+  <summary>Shipping <a href="#costs">costs</a></summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;Shipping &lt;a href=&quot;#costs&quot;&gt;costs&lt;/a&gt;&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>nested-interactive</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Summary hidden with aria-hidden</h3>
+  <p>Axe skips <code>aria-hidden</code> elements, so this rule never sees it. But you can still tab to it and open it.</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="aria-hidden-focus">
+<details>
+  <summary aria-hidden="true">Shipping</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary aria-hidden=&quot;true&quot;&gt;Shipping&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Text replaced by an icon when opened</h3>
+  <p>The summary says "Show more". Press it, and the script swaps the text for an arrow icon (bug: the icon has no name).</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<details>
+  <summary id="f1-summary">Show more</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary id=&quot;f1-summary&quot;&gt;Show more&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Question added by script with an empty summary</h3>
+  <p>Pressing the button adds a new FAQ item, but the script leaves the summary empty.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<button type="button" id="f2-button">Add question</button>
+<div id="f2-output"></div>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Add question&lt;/button&gt;
+&lt;div id=&quot;f2-output&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. Either the summary has a name, or there's no summary for the rule to test. Whether the name tells you what's inside is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Details with no summary</h3>
+  <p>Not tested, because there's no <code>&lt;summary&gt;</code>. The browser adds one, usually "Details", which tells you nothing about what's inside.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<details>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Vague summary</h3>
+  <p>"More" passes. More what?</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<details>
+  <summary>More</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;More&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Summary that says the wrong thing</h3>
+  <p>The summary says "Returns", but the content is about shipping. Only a human reading both will notice.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<details>
+  <summary>Returns</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;Returns&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Same summary on every item</h3>
+  <p>Both pass. In a list of questions, "Read more" twice gives no idea which is which.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<details>
+  <summary>Read more</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+<details>
+  <summary>Read more</summary>
+  <p>We deliver Australia wide in 3 to 5 business days.</p>
+</details>
+  </div>
+  <pre><code class="language-html">&lt;details&gt;
+  &lt;summary&gt;Read more&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details&gt;
+  &lt;summary&gt;Read more&lt;/summary&gt;
+  &lt;p&gt;We deliver Australia wide in 3 to 5 business days.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example details { margin: 0.25em 0; }
+  .example .css-text::after { content: "Shipping"; }
+  .example .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+
+<script>
+  // F1: swap the summary text for an icon when opened (bug: icon has no name)
+  document.getElementById('f1-summary').addEventListener('click', function () {
+    this.innerHTML = '<svg aria-hidden="true" width="16" height="16"><path d="M2 5 L8 11 L14 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  });
+
+  // F2: add an FAQ item (bug: empty summary)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    document.getElementById('f2-output').innerHTML = '<details><summary></summary><p>Yes, we ship to New Zealand.</p></details>';
+  });
+</script>
+</body>
+</html>
