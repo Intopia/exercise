@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Content after the body end tag</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+
+<h1>Content after the body end tag</h1>
+
+<p>This page has a paragraph after the <code>&lt;/body&gt;</code> end tag. The parser moves it back inside the <code>body</code>, at the end. It appears at the very bottom of this page.</p>
+
+<div class="note">
+  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+</div>
+
+<div class="note note-warning">
+  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+</div>
+
+<details open>
+<summary>HTML markup (simplified)</summary>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  …
+&lt;/head&gt;
+&lt;body&gt;
+  …
+&lt;/body&gt;
+<span class="highlight">&lt;p&gt;A paragraph after the body end tag&lt;/p&gt;</span>
+&lt;/html&gt;</code></pre>
+</details>
+
+<details open>
+<summary>What the browser built</summary>
+<pre><code data-dom-document>Needs JavaScript to show the result.</code></pre>
+</details>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> Nothing except comments and white space is allowed after the <code>body</code>.</p>
+</div>
+
+
+<!-- section -->
+
+
+<h2 id="why-care">Why should I care?</h2>
+
+<p>Usually not much. The content still shows up, but at the very end of the page and outside any landmark, which may not be where you meant it to go.</p>
+
+
+<!-- section -->
+
+
+<nav aria-label="Examples">
+<ul>
+  <li>Previous: <a href="testing-browser-repairs-content-in-head.html">Body content inside the head</a></li>
+  <li>Next: <a href="testing-browser-repairs-content-after-html.html">Content after the html end tag</a></li>
+</ul>
+</nav>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var VOID = ['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr'];
+  var COLLAPSE = ['main','script'];
+
+  function attrs(el) {
+    var out = '';
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      out += ' ' + a.name + (a.value === '' ? '' : '="' + a.value.replace(/"/g, '&quot;') + '"');
+    }
+    return out;
+  }
+
+  function text(node) {
+    return node.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function kids(node) {
+    var list = [];
+    node.childNodes.forEach(function (c) {
+      if (c.nodeType === 1 || (c.nodeType === 3 && text(c) !== '')) {
+        list.push(c);
+      }
+    });
+    return list;
+  }
+
+  function fmt(node, depth, collapse) {
+    var pad = '  '.repeat(depth);
+    if (node.nodeType === 3) {
+      return pad + text(node);
+    }
+    var tag = node.localName;
+    var open = '<' + tag + attrs(node) + '>';
+    if (VOID.indexOf(tag) > -1) {
+      return pad + open;
+    }
+    var close = '</' + tag + '>';
+    if (collapse && COLLAPSE.indexOf(tag) > -1) {
+      return pad + open + '…' + close;
+    }
+    var c = kids(node);
+    if (c.length === 0) {
+      return pad + open + close;
+    }
+    if (c.length === 1 && c[0].nodeType === 3) {
+      return pad + open + text(c[0]) + close;
+    }
+    return pad + open + '\n' + c.map(function (k) {
+      return fmt(k, depth + 1, collapse);
+    }).join('\n') + '\n' + pad + close;
+  }
+
+  document.querySelectorAll('[data-dom-live]').forEach(function (out) {
+    var ex = document.getElementById(out.dataset.domLive);
+    out.textContent = kids(ex).map(function (k) { return fmt(k, 0, false); }).join('\n');
+  });
+
+  document.querySelectorAll('[data-dom-document]').forEach(function (out) {
+    var result = fmt(document.documentElement, 0, true);
+    if (document.doctype) {
+      result = '<!doctype ' + document.doctype.name + '>\n' + result;
+    }
+    out.textContent = result;
+  });
+
+  document.querySelectorAll('[data-type-of]').forEach(function (out) {
+    out.textContent = '"' + document.getElementById(out.dataset.typeOf).type + '"';
+  });
+
+  document.querySelectorAll('[data-compat]').forEach(function (out) {
+    out.textContent = '"' + document.compatMode + '"';
+  });
+
+  document.querySelectorAll('[data-title]').forEach(function (out) {
+    out.textContent = '"' + document.title + '"';
+  });
+});
+</script>
+
+</body>
+<p>A paragraph after the body end tag</p>
+</html>

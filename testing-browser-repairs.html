@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Markup that browsers repair</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Markup that browsers repair</h1>
+
+<p>When developers leave things out or nest elements in ways HTML does not allow, browsers quietly repair the markup. Since HTML5, the <a href="https://html.spec.whatwg.org/multipage/parsing.html">parsing rules</a> are written into the spec, so all browsers make the same repairs.</p>
+
+<p>The result is that the DOM you see in DevTools is not always the HTML the developer wrote. Each page below shows one repair.</p>
+
+<nav aria-labelledby="contents">
+  <h2 id="contents">Page contents</h2>
+  <ul>
+    <li><a href="#how-to-read">How to read these pages</a></li>
+    <li><a href="#why-errors">Why the validator still reports errors</a></li>
+    <li><a href="#document">Document structure</a></li>
+    <li><a href="#tables">Tables</a></li>
+    <li><a href="#end-tags">Missing end tags</a></li>
+    <li><a href="#nesting">Nesting problems</a></li>
+    <li><a href="#other">Other parser repairs</a></li>
+    <li><a href="#rendering">Rendering fallbacks</a></li>
+  </ul>
+</nav>
+
+
+<!-- section -->
+
+
+<h2 id="how-to-read">How to read these pages</h2>
+
+<p>Each page has:</p>
+
+<ul>
+  <li>A live example, which you can inspect in DevTools. On the document structure pages, the whole page is the example.</li>
+  <li>The HTML markup, as written.</li>
+  <li>What the browser built. This is read from the page when it loads, so it is your browser's real result, not a copy. The one exception is the <code>details</code> page, which is written by hand, because JavaScript cannot read the browser's own shadow root. That page says so.</li>
+  <li>Why should I care? An honest take on whether the issue matters in practice. Some do, some really do not.</li>
+</ul>
+
+<div class="note">
+  <p>Repairs only happen when HTML is parsed. Elements added with JavaScript (for example, a <code>tr</code> appended straight into a <code>table</code>) are not repaired.</p>
+</div>
+
+<p>Each page has one issue only, so you can run it through the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a> on its own.</p>
+
+<h3 id="key">Key</h3>
+
+<div class="status status-invalid">
+  <p><strong>Invalid:</strong> not allowed by the HTML specification.</p>
+</div>
+
+<div class="status status-poor">
+  <p><strong>Not recommended:</strong> allowed, but not advised.</p>
+</div>
+
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> valid HTML, though the DOM is not exactly what was written.</p>
+</div>
+
+<!-- section -->
+
+
+<h2 id="why-errors">Why the validator still reports errors</h2>
+
+<p>If the browser repairs the markup, why does the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a> still report errors?</p>
+
+<p>Because the checker and DevTools look at different things:</p>
+
+<ul>
+  <li>The checker reads the markup exactly as it was written, before any repair.</li>
+  <li>DevTools shows the DOM after the browser has repaired it.</li>
+</ul>
+
+<p>The HTML spec defines both what counts as an error and how browsers should recover from it. Recovering from an error does not make the original markup valid. It means every browser builds the same DOM from it. Often that DOM no longer has the problem, so tools that check the DOM may not see it. But some problems survive the repair, and some repairs create new ones.</p>
+
+<p>For example, on the <a href="testing-browser-repairs-nested-buttons.html">nested buttons page</a>, axe does not report nested interactive controls, because by the time it runs, the parser has already turned them into two separate buttons.</p>
+
+
+<!-- section -->
+
+
+<h2 id="document">Document structure</h2>
+
+<p>Each of these pages breaks the standard page template on purpose. The whole page is the example.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-no-head-body.html">Missing head and body tags</a> (Acceptable). The parser creates the head and body elements anyway.</li>
+  <li><a href="testing-browser-repairs-no-doctype.html">Missing doctype</a> (Invalid). The page is rendered in quirks mode.</li>
+  <li><a href="testing-browser-repairs-no-title.html">Missing title</a> (Invalid). Each browser makes up its own label for the tab.</li>
+  <li><a href="testing-browser-repairs-content-in-head.html">Body content inside the head</a> (Invalid). The head ends early and everything after it moves into the body.</li>
+  <li><a href="testing-browser-repairs-content-after-body.html">Content after the body end tag</a> (Invalid). The content is moved back into the body.</li>
+  <li><a href="testing-browser-repairs-content-after-html.html">Content after the html end tag</a> (Invalid). The content is moved back into the body.</li>
+  <li><a href="testing-browser-repairs-two-body-tags.html">Two body start tags</a> (Invalid). The second body tag's attributes are added to the first.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="tables">Tables</h2>
+
+<p>Table repairs happen in the parser, so the extra elements really are in the DOM.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-rows-in-table.html">Rows directly inside a table</a> (Acceptable). A tbody is added around the rows.</li>
+  <li><a href="testing-browser-repairs-cells-in-table.html">Cells directly inside a table</a> (Invalid). A tbody and a tr are added around the cells.</li>
+  <li><a href="testing-browser-repairs-col-in-table.html">Columns directly inside a table</a> (Acceptable). A colgroup is added around the columns.</li>
+  <li><a href="testing-browser-repairs-content-in-table.html">Content directly inside a table</a> (Invalid). Stray content is moved out and placed before the table.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="end-tags">Missing end tags</h2>
+
+<p>Many end tags are optional. The parser works out where each element ends.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-missing-li.html">Missing list item end tags</a> (Acceptable). Each new li closes the one before it.</li>
+  <li><a href="testing-browser-repairs-missing-p.html">Missing paragraph end tags</a> (Acceptable). Each new p closes the one before it.</li>
+  <li><a href="testing-browser-repairs-missing-option.html">Missing option end tags</a> (Acceptable). Each new option closes the one before it.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="nesting">Nesting problems</h2>
+
+<p>When elements are nested in ways HTML does not allow, the parser rearranges them.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-div-in-p.html">A div inside a paragraph</a> (Invalid). The paragraph is closed early, and an empty one appears after the div.</li>
+  <li><a href="testing-browser-repairs-nested-links.html">Nested links</a> (Invalid). The second link closes the first.</li>
+  <li><a href="testing-browser-repairs-nested-buttons.html">Nested buttons</a> (Invalid). The second button closes the first.</li>
+  <li><a href="testing-browser-repairs-nested-forms.html">Nested forms</a> (Invalid). The inner form tag is ignored.</li>
+  <li><a href="testing-browser-repairs-overlapping-tags.html">Overlapping formatting tags</a> (Invalid). The tags are untangled into a valid tree.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="other">Other parser repairs</h2>
+
+<p>An odd one left over from very old browsers.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-image-element.html">The image element</a> (Invalid). It is renamed to img.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="rendering">Rendering fallbacks</h2>
+
+<p>These are different. The DOM is not changed. Instead, the browser fills the gap when it displays the page.</p>
+
+<ul>
+  <li><a href="testing-browser-repairs-details-no-summary.html">A details element with no summary</a> (Invalid). The browser provides a "Details" label.</li>
+  <li><a href="testing-browser-repairs-buttons-no-value.html">Submit and reset buttons with no value</a> (Not recommended). The browser provides "Submit" and "Reset" labels.</li>
+  <li><a href="testing-browser-repairs-unknown-input-type.html">An input with an unknown type</a> (Invalid). It is treated as a text input.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+</main>
+</body>
+</html>
