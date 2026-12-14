@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule role-img-alt</title>
+  <meta name="description" content="Test cases for the axe-core rule role-img-alt, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>role-img-alt</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/role-img-alt"><code>role-img-alt</code></a> (axe-core 4.14). The rule checks that HTML elements with <code>role="img"</code> have an accessible name.</p>
+
+<p>The element passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>aria-label</code>: it has a non-empty <code>aria-label</code>.</li>
+  <li><code>aria-labelledby</code>: it points to an element that has text.</li>
+  <li><code>non-empty-title</code>: it has a non-empty <code>title</code>.</li>
+</ul>
+
+<p>Five things to know about how the rule works:</p>
+
+<ul>
+  <li>Text inside the element doesn't count. An image can't take its name from its content, so <code>&lt;div role="img"&gt;Bushland&lt;/div&gt;</code> fails, and browsers agree (A2).</li>
+  <li>It tests <code>role="img"</code> and the newer synonym <code>role="image"</code> (A4).</li>
+  <li>It only tests HTML elements other than <code>&lt;img&gt;</code>, <code>&lt;area&gt;</code>, <code>&lt;input&gt;</code> and <code>&lt;object&gt;</code>. Those have their own rules, and so does SVG (see Flagged by a different rule instead).</li>
+  <li>It only finds the role when it's written exactly <code>role="img"</code>. Capitals and lists of fallback roles slip through (D1 and D2).</li>
+  <li>Axe maps this rule to WCAG 1.1.1 Non-text content.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/39-axe-report-role-img-alt.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>12</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>5</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>3</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>1</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>4</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>5</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#names">Ways to pass</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader announces "image" or "graphic", with nothing else.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> CSS background image with role=&quot;img&quot;</h3>
+  <p>A common way to add an image with CSS. The role says it's an image, but nothing gives it a name.</p>
+  <div class="example" data-case="a1" data-expected="fail">
+<div role="img" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Text inside the element</h3>
+  <p>Looks like it should work, but an image doesn't take its name from what's inside it. Chrome gives it no name.</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<div role="img">Bushland at sunset</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot;&gt;Bushland at sunset&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Emoji with role=&quot;img&quot; and no label</h3>
+  <p>A common pattern for emoji. Without <code>aria-label</code>, the emoji isn't read, because the image hides its content.</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<span role="img">&#x1F428;</span>
+  </div>
+  <pre><code class="language-html">&lt;span role=&quot;img&quot;&gt;&amp;#x1F428;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> role=&quot;image&quot; with no name</h3>
+  <p><code>role="image"</code> is the newer spelling of <code>role="img"</code>. Still tested.</p>
+  <div class="example" data-case="a4" data-expected="fail">
+<div role="image" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;image&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Icon font with role=&quot;img&quot;</h3>
+  <div class="example" data-case="a5" data-expected="fail">
+<i role="img" class="icon-font"></i>
+  </div>
+  <pre><code class="language-html">&lt;i role=&quot;img&quot; class=&quot;icon-font&quot;&gt;&lt;/i&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Canvas with role=&quot;img&quot;</h3>
+  <div class="example" data-case="a6" data-expected="fail">
+<canvas role="img" width="80" height="56" id="a6-canvas"></canvas>
+  </div>
+  <pre><code class="language-html">&lt;canvas role=&quot;img&quot; width=&quot;80&quot; height=&quot;56&quot; id=&quot;a6-canvas&quot;&gt;&lt;/canvas&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Figure with role=&quot;img&quot;</h3>
+  <p>The image inside has alt text, and there's a caption. But <code>role="img"</code> hides everything inside, so none of it counts, and the figure has no name. Also flagged by <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<figure role="img">
+  <img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Bushland at sunset">
+  <figcaption>Bushland at sunset</figcaption>
+</figure>
+  </div>
+  <pre><code class="language-html">&lt;figure role=&quot;img&quot;&gt;
+  &lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Bushland at sunset&quot;&gt;
+  &lt;figcaption&gt;Bushland at sunset&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Whitespace aria-label</h3>
+  <div class="example" data-case="a8" data-expected="fail">
+<div role="img" aria-label=" " class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot; &quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> aria-labelledby points to a missing ID</h3>
+  <p>Also gets an <code>aria-valid-attr-value</code> needs review, because the ID doesn't exist.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<div role="img" aria-labelledby="a9-nope" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-labelledby=&quot;a9-nope&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> Only aria-describedby</h3>
+  <p>A description isn't a name.</p>
+  <div class="example" data-case="a10" data-expected="fail">
+<div role="img" aria-describedby="a10-text" class="pic"></div>
+<p id="a10-text">Bushland at sunset</p>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-describedby=&quot;a10-text&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;a10-text&quot;&gt;Bushland at sunset&lt;/p&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> Only aria-roledescription</h3>
+  <p>Changes what the role is called ("photo" instead of "image"), but doesn't give it a name.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<div role="img" aria-roledescription="photo" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-roledescription=&quot;photo&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> Focusable, with no name</h3>
+  <p>Keyboard users land on it and hear "image".</p>
+  <div class="example" data-case="a12" data-expected="fail">
+<div role="img" tabindex="0" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; tabindex=&quot;0&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to pass</h2>
+
+<p>These pass because the image has a name. That's all this rule checks. Whether the name is any good needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> aria-label</h3>
+  <div class="example" data-case="c1" data-expected="pass">
+<div role="img" aria-label="Bushland at sunset" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Bushland at sunset&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Emoji with aria-label</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<span role="img" aria-label="Koala">&#x1F428;</span>
+  </div>
+  <pre><code class="language-html">&lt;span role=&quot;img&quot; aria-label=&quot;Koala&quot;&gt;&amp;#x1F428;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-labelledby</h3>
+  <div class="example" data-case="c3" data-expected="pass">
+<div role="img" aria-labelledby="c3-caption" class="pic"></div>
+<p id="c3-caption">Bushland at sunset</p>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-labelledby=&quot;c3-caption&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;c3-caption&quot;&gt;Bushland at sunset&lt;/p&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> Several pictures with one name</h3>
+  <p>A good use of <code>role="img"</code>: five star icons read as one image, "Rated 4 out of 5", instead of five separate graphics.</p>
+  <div class="example" data-case="c4" data-expected="pass">
+<div role="img" aria-label="Rated 4 out of 5">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z" fill="#8a6100"/></svg>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z" fill="#8a6100"/></svg>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z" fill="#8a6100"/></svg>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z" fill="#8a6100"/></svg>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z" fill="none" stroke="#8a6100"/></svg>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Rated 4 out of 5&quot;&gt;
+  &lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z&quot; fill=&quot;#8a6100&quot;/&gt;&lt;/svg&gt;
+  &lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z&quot; fill=&quot;#8a6100&quot;/&gt;&lt;/svg&gt;
+  &lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z&quot; fill=&quot;#8a6100&quot;/&gt;&lt;/svg&gt;
+  &lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z&quot; fill=&quot;#8a6100&quot;/&gt;&lt;/svg&gt;
+  &lt;svg aria-hidden=&quot;true&quot; width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path d=&quot;M8 1l2.2 4.5 5 .7-3.6 3.5.9 5L8 12.3 3.5 14.7l.9-5L.8 6.2l5-.7z&quot; fill=&quot;none&quot; stroke=&quot;#8a6100&quot;/&gt;&lt;/svg&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> aria-labelledby pointing to hidden text</h3>
+  <p>The text is hidden, but <code>aria-labelledby</code> still uses it. Chrome names the image "Bushland at sunset", so this passes correctly.</p>
+  <div class="example" data-case="c5" data-expected="worth">
+<div role="img" aria-labelledby="c5-text" class="pic"></div>
+<span id="c5-text" hidden>Bushland at sunset</span>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-labelledby=&quot;c5-text&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;
+&lt;span id=&quot;c5-text&quot; hidden&gt;Bushland at sunset&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> Only a title</h3>
+  <p>Passes, because a <code>title</code> gives a name. But sighted users only see it if they hover with a mouse.</p>
+  <div class="example" data-case="c6" data-expected="worth">
+<div role="img" title="Bushland at sunset" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; title=&quot;Bushland at sunset&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> Hidden with aria-hidden</h3>
+  <p>Not tested. Fine for a decorative image.</p>
+  <div class="example" data-case="c7" data-expected="skip">
+<div role="img" aria-hidden="true" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-hidden=&quot;true&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes these, but Chrome gives the image no useful name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> role=&quot;IMG&quot; in capitals</h3>
+  <p>Browsers treat <code>role="IMG"</code> as an image, but the rule only looks for <code>role="img"</code>, so it never tests it (<a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a>, <a href="https://github.com/dequelabs/axe-core/issues/5450">axe-core issue 5450</a>).</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<div role="IMG" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;IMG&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> A list of fallback roles</h3>
+  <p>ARIA lets you list more than one role, and browsers use the first one they support. Chrome uses <code>img</code> here. The rule only matches <code>role</code> when it's exactly <code>"img"</code>, so it never tests it (<a href="https://github.com/dequelabs/axe-core/issues/3768">axe-core issue 3768</a>).</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<div role="img presentation" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img presentation&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> aria-label is a zero-width space</h3>
+  <p>An invisible character counts as a name. The same gap as in <code>image-alt</code>, <code>link-name</code> and <code>summary-name</code>.</p>
+  <div class="example" data-case="d3" data-expected="miss">
+<div role="img" aria-label="&#8203;" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;&amp;#8203;&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> img element with role=&quot;img&quot; and no alt</h3>
+  <p>Not covered by this rule. Flagged by <code>image-alt</code>.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="image-alt">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="img">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;img&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>image-alt</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> SVG with role=&quot;img&quot; and no name</h3>
+  <p>Not covered by this rule. Flagged by <code>svg-img-alt</code>.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="svg-img-alt">
+<svg role="img" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>svg-img-alt</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Object with role=&quot;img&quot; and no name</h3>
+  <p>Not covered by this rule. Flagged by <code>object-alt</code>.</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="object-alt">
+<object role="img" data="assets/img/axe/bushland.svg" width="80" height="56"></object>
+  </div>
+  <pre><code class="language-html">&lt;object role=&quot;img&quot; data=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot;&gt;&lt;/object&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>object-alt</code> instead</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> Link inside role=&quot;img&quot;</h3>
+  <p>This rule passes it, because it has a name. But <code>role="img"</code> hides the link from screen readers, while you can still tab to it. Flagged by <code>nested-interactive</code>.</p>
+  <div class="example" data-case="e4" data-expected="other" data-other="nested-interactive">
+<div role="img" aria-label="Map of the walking track">
+  <a href="#track">Track details</a>
+</div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Map of the walking track&quot;&gt;
+  &lt;a href=&quot;#track&quot;&gt;Track details&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>nested-interactive</code> instead</span></p>
+</article><article class="case" id="e5" aria-labelledby="e5-title">
+  <h3 id="e5-title"><span class="case-id">E5</span> Focusable, hidden with aria-hidden</h3>
+  <p>Skipped by this rule. But you can still tab to it. Flagged by <code>aria-hidden-focus</code>.</p>
+  <div class="example" data-case="e5" data-expected="other" data-other="aria-hidden-focus">
+<div role="img" aria-hidden="true" tabindex="0" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-hidden=&quot;true&quot; tabindex=&quot;0&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Chart drawn by script with no name</h3>
+  <p>Pressing the button draws a chart and gives the container <code>role="img"</code>, but no name.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<div id="f1-chart"></div>
+<button type="button" id="f1-button">Show chart</button>
+  </div>
+  <pre><code class="language-html">&lt;div id=&quot;f1-chart&quot;&gt;&lt;/div&gt;
+&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Show chart&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Weather icon that loses its name</h3>
+  <p>Pressing the button updates the weather. The script sets the <code>aria-label</code> from data that comes back empty.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<span role="img" aria-label="Sunny" id="f2-icon">&#x2600;&#xFE0F;</span>
+<button type="button" id="f2-button">Update weather</button>
+  </div>
+  <pre><code class="language-html">&lt;span role=&quot;img&quot; aria-label=&quot;Sunny&quot; id=&quot;f2-icon&quot;&gt;&amp;#x2600;&amp;#xFE0F;&lt;/span&gt;
+&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Update weather&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. Each image has a name, or isn't tested. Whether the name is right is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Name that says nothing</h3>
+  <p>"Image" passes. A screen reader then says something like "image, image".</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<div role="img" aria-label="Image" class="pic"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Image&quot; class=&quot;pic&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Emoji with the wrong name</h3>
+  <p>"Bear" passes, but the emoji is a koala.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<span role="img" aria-label="Bear">&#x1F428;</span>
+  </div>
+  <pre><code class="language-html">&lt;span role=&quot;img&quot; aria-label=&quot;Bear&quot;&gt;&amp;#x1F428;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Chart with a short name</h3>
+  <p>"Sales chart" passes, but doesn't give the information in the chart. Complex images need a longer description nearby.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<div role="img" aria-label="Sales chart" class="chart"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Sales chart&quot; class=&quot;chart&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Decorative image with a name</h3>
+  <p>"Decorative swirl" passes, but it's just noise. Decorative images should be hidden with <code>aria-hidden="true"</code> instead.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<div role="img" aria-label="Decorative swirl" class="swirl"></div>
+  </div>
+  <pre><code class="language-html">&lt;div role=&quot;img&quot; aria-label=&quot;Decorative swirl&quot; class=&quot;swirl&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g5" aria-labelledby="g5-title">
+  <h3 id="g5-title"><span class="case-id">G5</span> Canvas with no role</h3>
+  <p>Not tested by anything. The text inside <code>&lt;canvas&gt;</code> is only shown when canvas isn't supported. Screen readers may not read it at all, so check what they actually announce.</p>
+  <div class="example" data-case="g5" data-expected="manual">
+<canvas width="80" height="56" id="g5-canvas">Sales grew each quarter.</canvas>
+  </div>
+  <pre><code class="language-html">&lt;canvas width=&quot;80&quot; height=&quot;56&quot; id=&quot;g5-canvas&quot;&gt;Sales grew each quarter.&lt;/canvas&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example .pic { width: 80px; height: 56px; background: url("assets/img/axe/bushland.svg") no-repeat; }
+  .example .chart { width: 80px; height: 56px; background: url("assets/img/axe/sales-chart.svg") no-repeat; }
+  .example .swirl { width: 80px; height: 8px; background: repeating-linear-gradient(90deg, #999 0 6px, transparent 6px 10px); }
+  .example canvas { border: 1px solid #999; }
+  .example .icon-font { display: inline-block; width: 16px; height: 16px; background: #1a4f9c; border-radius: 50%; }
+  .example [role="img"] svg { vertical-align: middle; }
+</style>
+
+<script>
+  // Draw something in the canvases so they're visible
+  ['a6-canvas', 'g5-canvas'].forEach(function (id) {
+    var c = document.getElementById(id).getContext('2d');
+    c.fillStyle = '#1a4f9c';
+    [[8, 30, 22], [26, 18, 34], [44, 10, 42], [62, 4, 48]].forEach(function (b) { c.fillRect(b[0], b[1], 12, b[2]); });
+  });
+
+  // F1: draw a chart (bug: role="img" with no name)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    var chart = document.getElementById('f1-chart');
+    chart.setAttribute('role', 'img');
+    chart.className = 'chart';
+  });
+
+  // F2: update the weather (bug: the label comes back empty)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    var data = { condition: '' };
+    var icon = document.getElementById('f2-icon');
+    icon.textContent = '\u2601\uFE0F';
+    icon.setAttribute('aria-label', data.condition);
+  });
+</script>
+</body>
+</html>

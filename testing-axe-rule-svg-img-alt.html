@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule svg-img-alt</title>
+  <meta name="description" content="Test cases for the axe-core rule svg-img-alt, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>svg-img-alt</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/svg-img-alt"><code>svg-img-alt</code></a> (axe-core 4.14). The rule checks that SVG images have an accessible name.</p>
+
+<p>It tests elements in an SVG with <code>role="img"</code>, <code>role="image"</code> or <code>role="graphics-symbol"</code>, and <code>&lt;svg&gt;</code> elements with <code>role="graphics-document"</code>. The element passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>svg-non-empty-title</code>: it has a <code>&lt;title&gt;</code> child with text.</li>
+  <li><code>aria-label</code>, <code>aria-labelledby</code> or <code>non-empty-title</code> (a <code>title</code> attribute).</li>
+</ul>
+
+<p>Five things to know about how the rule works:</p>
+
+<ul>
+  <li>It only tests an SVG with one of those roles. An inline <code>&lt;svg&gt;</code> with no role isn't tested at all, even though Chrome treats it as an image (D1).</li>
+  <li>The <code>&lt;title&gt;</code> has to be a direct child. A title inside a <code>&lt;g&gt;</code>, or inside a <code>&lt;symbol&gt;</code> used with <code>&lt;use&gt;</code>, doesn't count, and browsers agree (A5 and A6).</li>
+  <li>Text drawn with <code>&lt;text&gt;</code> doesn't count. An image doesn't take its name from what's inside it (A7).</li>
+  <li>Like <code>role-img-alt</code>, it only finds the role when it's written exactly, so capitals and fallback role lists slip through (D2 and D3).</li>
+  <li>Axe maps this rule to WCAG 1.1.1 Non-text content.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/40-axe-report-svg-img-alt.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>14</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>4</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>4</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>2</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>3</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>5</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-name">No accessible name</a></li>
+  <li><a href="#false-positives">Fails, but users won&#x27;t notice</a></li>
+  <li><a href="#names">Ways to pass</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-name">No accessible name</h2>
+
+<p>These all fail. A screen reader announces "image" or "graphic", with nothing else.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> No title</h3>
+  <div class="example" data-case="a1" data-expected="fail">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Empty title</h3>
+  <p>In the report this gets a different message: "Element child &lt;title&gt; is empty".</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title></title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Title with only spaces</h3>
+  <div class="example" data-case="a3" data-expected="fail">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>  </title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;  &lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Only a desc</h3>
+  <p>A <code>&lt;desc&gt;</code> gives a description, not a name.</p>
+  <div class="example" data-case="a4" data-expected="fail">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><desc>Home</desc><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;desc&gt;Home&lt;/desc&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> Title inside a group</h3>
+  <p>The title names the <code>&lt;g&gt;</code>, not the SVG. Chrome gives the SVG no name.</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><g><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></g></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;g&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Icon from a sprite</h3>
+  <p>A very common way to use icons. The <code>&lt;title&gt;</code> is inside the <code>&lt;symbol&gt;</code> in the sprite, so it doesn't name this SVG, and Chrome gives it no name. Put the <code>&lt;title&gt;</code> or <code>aria-label</code> on the SVG that uses the icon.</p>
+  <div class="example" data-case="a6" data-expected="fail">
+<svg style="display: none;">
+  <symbol id="a6-home" viewBox="0 0 24 24"><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></symbol>
+</svg>
+<svg role="img" width="24" height="24"><use href="#a6-home"></use></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg style=&quot;display: none;&quot;&gt;
+  &lt;symbol id=&quot;a6-home&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/symbol&gt;
+&lt;/svg&gt;
+&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot;&gt;&lt;use href=&quot;#a6-home&quot;&gt;&lt;/use&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> Text drawn inside the SVG</h3>
+  <p>An image doesn't take its name from what's inside it, so the word "Home" doesn't count. Also gets a <code>color-contrast</code> needs review, because axe can't check SVG text.</p>
+  <div class="example" data-case="a7" data-expected="fail">
+<svg role="img" width="60" height="24" viewBox="0 0 60 24"><text x="0" y="18" font-size="16">Home</text></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;60&quot; height=&quot;24&quot; viewBox=&quot;0 0 60 24&quot;&gt;&lt;text x=&quot;0&quot; y=&quot;18&quot; font-size=&quot;16&quot;&gt;Home&lt;/text&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Empty aria-label</h3>
+  <div class="example" data-case="a8" data-expected="fail">
+<svg role="img" aria-label="" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-label=&quot;&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> aria-labelledby points to a missing ID</h3>
+  <p>Also gets an <code>aria-valid-attr-value</code> needs review, because the ID doesn't exist.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<svg role="img" aria-labelledby="a9-nope" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-labelledby=&quot;a9-nope&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> role=&quot;img&quot; on a group inside an SVG</h3>
+  <p>Any element inside an SVG can be tested, not just <code>&lt;svg&gt;</code>.</p>
+  <div class="example" data-case="a10" data-expected="fail">
+<svg width="24" height="24" viewBox="0 0 24 24">
+  <g role="img"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></g>
+</svg>
+  </div>
+  <pre><code class="language-html">&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+  &lt;g role=&quot;img&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> role=&quot;graphics-document&quot; with no name</h3>
+  <div class="example" data-case="a11" data-expected="fail">
+<svg role="graphics-document" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;graphics-document&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> role=&quot;graphics-symbol&quot; with no name</h3>
+  <div class="example" data-case="a12" data-expected="fail">
+<svg width="24" height="24" viewBox="0 0 24 24">
+  <g role="graphics-symbol"><circle cx="12" cy="12" r="10"/></g>
+</svg>
+  </div>
+  <pre><code class="language-html">&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+  &lt;g role=&quot;graphics-symbol&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;/g&gt;
+&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a13" aria-labelledby="a13-title">
+  <h3 id="a13-title"><span class="case-id">A13</span> Focusable, with no name</h3>
+  <p>Keyboard users land on it and hear "image".</p>
+  <div class="example" data-case="a13" data-expected="fail">
+<svg role="img" tabindex="0" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; tabindex=&quot;0&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="false-positives">Fails, but users won&#x27;t notice</h2>
+
+<p>Axe flags this, and it's worth fixing, but people using the page don't hear a problem.</p>
+<article class="case" id="b1" aria-labelledby="b1-title">
+  <h3 id="b1-title"><span class="case-id">B1</span> Unnamed icon inside a named button</h3>
+  <p>The button's name is "Close", and screen readers don't read the parts inside a button separately. So users just hear "Close, button". Hide the icon with <code>aria-hidden="true"</code> to clear it up.</p>
+  <div class="example" data-case="b1" data-expected="fail">
+<button type="button" aria-label="Close">
+  <svg role="img" width="24" height="24" viewBox="0 0 24 24"><path d="M4 4 L20 20 M20 4 L4 20" stroke="currentColor" stroke-width="3"/></svg>
+</button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;
+  &lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 4 L20 20 M20 4 L4 20&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to pass</h2>
+
+<p>These pass because the SVG has a name. That's all this rule checks. Whether the name is any good needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Title as the first child</h3>
+  <p>The usual way.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> aria-label</h3>
+  <div class="example" data-case="c2" data-expected="pass">
+<svg role="img" aria-label="Home" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-label=&quot;Home&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-labelledby pointing to its own title</h3>
+  <p>A belt-and-braces pattern some people use for better support in older browsers.</p>
+  <div class="example" data-case="c3" data-expected="pass">
+<svg role="img" aria-labelledby="c3-name" width="24" height="24" viewBox="0 0 24 24"><title id="c3-name">Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-labelledby=&quot;c3-name&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title id=&quot;c3-name&quot;&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> Title that isn&#x27;t the first child</h3>
+  <p>SVG says the title should come first, but it still works. Chrome names it "Home", and axe agrees.</p>
+  <div class="example" data-case="c4" data-expected="worth">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/><title>Home</title></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;title&gt;Home&lt;/title&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> title attribute</h3>
+  <p>Passes, but a <code>title</code> attribute on an SVG isn't well supported. Use a <code>&lt;title&gt;</code> element or <code>aria-label</code>.</p>
+  <div class="example" data-case="c5" data-expected="worth">
+<svg role="img" title="Home" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; title=&quot;Home&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> Decorative SVG hidden with aria-hidden</h3>
+  <p>Not tested. The best option for decorative icons.</p>
+  <div class="example" data-case="c6" data-expected="skip">
+<svg role="img" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-hidden=&quot;true&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> No role, with a title</h3>
+  <p>Not tested, because there's no role. Chrome still names it "Home". Adding <code>role="img"</code> makes it more reliable across browsers and screen readers.</p>
+  <div class="example" data-case="c7" data-expected="skip">
+<svg width="24" height="24" viewBox="0 0 24 24"><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe doesn't flag these, but Chrome gives the image no useful name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> No role and no title</h3>
+  <p>Probably the most common SVG on the web: an icon pasted in as is. Chrome treats it as an image with no name, but no rule tests it, because there's no role. Some screen readers skip it, others announce something like "image". Either give it a name, or hide it with <code>aria-hidden="true"</code>.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d2" aria-labelledby="d2-title">
+  <h3 id="d2-title"><span class="case-id">D2</span> role=&quot;IMG&quot; in capitals</h3>
+  <p>Browsers treat <code>role="IMG"</code> as an image, but the rule only looks for <code>role="img"</code> (<a href="https://github.com/dequelabs/axe-core/issues/5612">axe-core issue 5612</a>, <a href="https://github.com/dequelabs/axe-core/issues/5450">axe-core issue 5450</a>).</p>
+  <div class="example" data-case="d2" data-expected="miss">
+<svg role="IMG" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;IMG&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d3" aria-labelledby="d3-title">
+  <h3 id="d3-title"><span class="case-id">D3</span> A list of fallback roles</h3>
+  <p>Chrome uses the first role it supports, <code>img</code>. The rule only matches <code>role</code> when it's exactly <code>"img"</code> (<a href="https://github.com/dequelabs/axe-core/issues/3768">axe-core issue 3768</a>).</p>
+  <div class="example" data-case="d3" data-expected="miss">
+<svg role="img presentation" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img presentation&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article><article class="case" id="d4" aria-labelledby="d4-title">
+  <h3 id="d4-title"><span class="case-id">D4</span> Title is a zero-width space</h3>
+  <p>An invisible character counts as a name. The same gap as in <code>image-alt</code>, <code>role-img-alt</code>, <code>link-name</code> and <code>summary-name</code>.</p>
+  <div class="example" data-case="d4" data-expected="miss">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>&#8203;</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;&amp;#8203;&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> SVG file in an img element, no alt</h3>
+  <p>Not covered by this rule. Flagged by <code>image-alt</code>.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="image-alt">
+<img src="assets/img/axe/bushland.svg" width="80" height="56">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>image-alt</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Icon-only link with a hidden SVG</h3>
+  <p>The SVG is hidden, so this rule skips it, and the link has no name. Flagged by <code>link-name</code>.</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="link-name">
+<a href="#home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>link-name</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Icon-only button with a hidden SVG</h3>
+  <p>Flagged by <code>button-name</code>.</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="button-name">
+<button type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg></button>
+  </div>
+  <pre><code class="language-html">&lt;button type=&quot;button&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>button-name</code> instead</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> Focusable SVG hidden with aria-hidden</h3>
+  <p>Skipped by this rule. But you can still tab to it. Flagged by <code>aria-hidden-focus</code>.</p>
+  <div class="example" data-case="e4" data-expected="other" data-other="aria-hidden-focus">
+<svg role="img" aria-hidden="true" tabindex="0" width="24" height="24" viewBox="0 0 24 24"><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; aria-hidden=&quot;true&quot; tabindex=&quot;0&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Icon swapped by script</h3>
+  <p>Pressing the button switches the theme icon from a sun to a moon. The new SVG has <code>role="img"</code>, but the script leaves out the title.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<span id="f1-icon"><svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>Light theme</title><circle cx="12" cy="12" r="10"/></svg></span>
+<button type="button" id="f1-button">Switch theme</button>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;f1-icon&quot;&gt;&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Light theme&lt;/title&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Switch theme&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Chart drawn by script</h3>
+  <p>Pressing the button draws a chart, like many charting libraries do. It adds <code>role="img"</code>, but no title or label.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<span id="f2-chart"></span>
+<button type="button" id="f2-button">Show chart</button>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;f2-chart&quot;&gt;&lt;/span&gt;
+&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Show chart&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. Each SVG has a name. Whether the name is right is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> Title that says nothing</h3>
+  <p>"Icon" passes. So do file names like "icon-home-24", which some design tools add automatically.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>icon-home-24</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;icon-home-24&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Title that says the wrong thing</h3>
+  <p>"Settings" passes, but the icon is a house. Common when icons are copied and changed.</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>Settings</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Settings&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Chart with a short title</h3>
+  <p>"Sales chart" passes, but doesn't give the information in the chart.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>Sales chart</title><rect x="2" y="14" width="4" height="8"/><rect x="8" y="10" width="4" height="12"/><rect x="14" y="6" width="4" height="16"/><rect x="20" y="2" width="4" height="20"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Sales chart&lt;/title&gt;&lt;rect x=&quot;2&quot; y=&quot;14&quot; width=&quot;4&quot; height=&quot;8&quot;/&gt;&lt;rect x=&quot;8&quot; y=&quot;10&quot; width=&quot;4&quot; height=&quot;12&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;6&quot; width=&quot;4&quot; height=&quot;16&quot;/&gt;&lt;rect x=&quot;20&quot; y=&quot;2&quot; width=&quot;4&quot; height=&quot;20&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> Decorative SVG with a name</h3>
+  <p>"Divider" passes, but it's just noise. Hide decorative SVGs with <code>aria-hidden="true"</code> instead.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<svg role="img" width="80" height="4" viewBox="0 0 80 4"><title>Divider</title><rect width="80" height="4"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;80&quot; height=&quot;4&quot; viewBox=&quot;0 0 80 4&quot;&gt;&lt;title&gt;Divider&lt;/title&gt;&lt;rect width=&quot;80&quot; height=&quot;4&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g5" aria-labelledby="g5-title">
+  <h3 id="g5-title"><span class="case-id">G5</span> Icon that repeats the text next to it</h3>
+  <p>Passes, but screen reader users hear "Home Home". If the text is there, the icon should be hidden.</p>
+  <div class="example" data-case="g5" data-expected="manual">
+<a href="#home"><svg role="img" width="24" height="24" viewBox="0 0 24 24"><title>Home</title><path d="M3 11 L12 3 L21 11 V21 H3 Z"/></svg> Home</a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;title&gt;Home&lt;/title&gt;&lt;path d=&quot;M3 11 L12 3 L21 11 V21 H3 Z&quot;/&gt;&lt;/svg&gt; Home&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example svg { vertical-align: middle; fill: currentColor; }
+  .example button svg { fill: none; }
+</style>
+
+<script>
+  // F1: swap the icon (bug: new SVG has no title)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    document.getElementById('f1-icon').innerHTML =
+      '<svg role="img" width="24" height="24" viewBox="0 0 24 24"><path d="M15 3 A9 9 0 1 0 21 15 A7 7 0 0 1 15 3 Z"/></svg>';
+  });
+
+  // F2: draw a chart (bug: role="img" with no name)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    document.getElementById('f2-chart').innerHTML =
+      '<svg role="img" width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="14" width="4" height="8"/><rect x="8" y="10" width="4" height="12"/><rect x="14" y="6" width="4" height="16"/><rect x="20" y="2" width="4" height="20"/></svg>';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing the axe rule image-alt</title>
+  <meta name="description" content="Test cases for the axe-core rule image-alt, showing what axe catches and what it misses.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <style>
+  .case { border: 1px solid #c8c8cc; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .case h3 { margin-top: 0; }
+  .case-id { display: inline-block; font-size: .8rem; font-weight: 700; background: #1d1d1f; color: #fff; padding: .1rem .45rem; border-radius: 3px; margin-right: .4rem; vertical-align: middle; }
+  .example { border: 1px dashed #a0a0a8; padding: .75rem 1rem; margin: .75rem 0; }
+  .example p { margin: .25rem 0; }
+  .badge { display: inline-block; font-weight: 600; font-size: .875rem; padding: .2rem .6rem; border-radius: 3px; border: 2px solid; }
+  .badge.fail { background: #fde8e8; border-color: #b3261e; color: #8a1c16; }
+  .badge.review { background: #fff4d6; border-color: #8a6100; color: #5e4200; }
+  .badge.other { background: #e0f4f4; border-color: #0b6b6b; color: #084f4f; }
+  .badge.miss { background: #ece6fb; border-color: #5b3cc4; color: #432a99; }
+  .badge.manual { background: #f0f0f2; border-color: #55555c; color: #3a3a40; }
+  .badge.pass { background: #e3f4e8; border-color: #1e7b3a; color: #155c2b; }
+  .badge.dynamic { background: #e8eef9; border-color: #1a4f9c; color: #133b75; }
+  .note { font-size: .9375rem; }
+  .route { font-size: .875rem; border-left: 3px solid #a0a0a8; padding-left: .6rem; }
+</style>
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing the axe rule <code>image-alt</code></h1>
+
+<p>Test cases for the axe-core rule <a href="https://dequeuniversity.com/rules/axe/4.14/image-alt"><code>image-alt</code></a> (axe-core 4.14). The rule checks that <code>&lt;img&gt;</code> elements have alternative text, or are marked as decorative.</p>
+
+<p>The image passes if <strong>any one</strong> of these checks passes:</p>
+
+<ul>
+  <li><code>has-alt</code>: it has an <code>alt</code> attribute. Any value counts, including <code>alt=""</code>.</li>
+  <li><code>aria-label</code>, <code>aria-labelledby</code> or <code>non-empty-title</code>.</li>
+  <li><code>presentational-role</code>: it has <code>role="none"</code> or <code>role="presentation"</code>, and that role actually applies.</li>
+</ul>
+
+<p>There's also a <code>none</code> check, <code>alt-space-value</code>, which fails an <code>alt</code> made only of spaces or other whitespace.</p>
+
+<p>Five things to know about how the rule works:</p>
+
+<ul>
+  <li><code>has-alt</code> only checks that the attribute exists. It never reads the value, so <code>alt="IMG_0042.jpg"</code> passes (G1).</li>
+  <li><code>alt=""</code> passes, because it's how you mark an image as decorative. Axe can't tell whether the image really is decorative (G3).</li>
+  <li>If an image has a <code>role</code> that doesn't need a name, such as <code>heading</code> or <code>figure</code>, the rule skips it, unless it can take focus (E4 and E5).</li>
+  <li>Only <code>&lt;img&gt;</code> is tested. Other images have their own rules: <code>input-image-alt</code>, <code>svg-img-alt</code>, <code>role-img-alt</code>, <code>object-alt</code> and <code>area-alt</code>. CSS background images aren't tested at all (G6).</li>
+  <li>Axe maps this rule to WCAG 1.1.1 Non-text content.</li>
+</ul>
+
+<p class="report-link"><strong>axe-core results:</strong> <a href="x-axe-core-rules/38-axe-report-image-alt.html">See the HTML report from running axe-core 4.14.0 over this page</a>.</p>
+
+<p>Every example is live in the page, so you can run the axe extension straight over it. The expected results were checked by running axe-core 4.14.1 over this page. Look in both the axe <strong>issues</strong> list and the <strong>needs review</strong> list.</p>
+
+<table>
+  <caption>Number of test cases by expected result</caption>
+  <thead><tr><th scope="col">Expected result</th><th scope="col">Cases</th></tr></thead>
+  <tbody>
+      <tr><td>Fail</td><td>12</td></tr>
+      <tr><td>Flagged by a different rule instead</td><td>9</td></tr>
+      <tr><td>Passes, but broken (axe misses it)</td><td>1</td></tr>
+      <tr><td>Pass, but worth knowing</td><td>2</td></tr>
+      <tr><td>Pass (skipped on purpose)</td><td>2</td></tr>
+      <tr><td>Pass (valid control cases)</td><td>5</td></tr>
+      <tr><td>Axe passes, needs a manual check</td><td>8</td></tr>
+      <tr><td>Changes after interaction</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sections">Sections</h2>
+
+<ul>
+  <li><a href="#no-alt">No alternative text</a></li>
+  <li><a href="#names">Ways to pass</a></li>
+  <li><a href="#not-tested">Passes, but it&#x27;s broken</a></li>
+  <li><a href="#other-rules">Flagged by a different rule instead</a></li>
+  <li><a href="#dynamic">Changes after interaction</a></li>
+  <li><a href="#beyond-axe">Beyond automated testing</a></li>
+</ul>
+
+<!-- section -->
+
+<h2 id="no-alt">No alternative text</h2>
+
+<p>These all fail. Depending on the screen reader, you hear "image", "unlabelled graphic", or the file name.</p>
+<article class="case" id="a1" aria-labelledby="a1-title">
+  <h3 id="a1-title"><span class="case-id">A1</span> No alt</h3>
+  <div class="example" data-case="a1" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a2" aria-labelledby="a2-title">
+  <h3 id="a2-title"><span class="case-id">A2</span> Alt is a space</h3>
+  <p>Sometimes used to mean decorative. Use <code>alt=""</code> instead: some screen readers don't ignore a space. In the report, this one gets a single message from <code>alt-space-value</code>.</p>
+  <div class="example" data-case="a2" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt=" ">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot; &quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a3" aria-labelledby="a3-title">
+  <h3 id="a3-title"><span class="case-id">A3</span> Alt is a non-breaking space</h3>
+  <p>Also counted as whitespace.</p>
+  <div class="example" data-case="a3" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="&nbsp;">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&amp;nbsp;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a4" aria-labelledby="a4-title">
+  <h3 id="a4-title"><span class="case-id">A4</span> Empty aria-label, no alt</h3>
+  <div class="example" data-case="a4" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-label="">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-label=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a5" aria-labelledby="a5-title">
+  <h3 id="a5-title"><span class="case-id">A5</span> aria-labelledby points to a missing ID</h3>
+  <p>Also gets an <code>aria-valid-attr-value</code> needs review, because the ID doesn't exist.</p>
+  <div class="example" data-case="a5" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-labelledby="a5-nope">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-labelledby=&quot;a5-nope&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a6" aria-labelledby="a6-title">
+  <h3 id="a6-title"><span class="case-id">A6</span> Only aria-describedby</h3>
+  <p>A description isn't a name.</p>
+  <div class="example" data-case="a6" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-describedby="a6-text">
+<span id="a6-text">Bushland at sunset</span>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-describedby=&quot;a6-text&quot;&gt;
+&lt;span id=&quot;a6-text&quot;&gt;Bushland at sunset&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a7" aria-labelledby="a7-title">
+  <h3 id="a7-title"><span class="case-id">A7</span> role=&quot;img&quot; with no alt</h3>
+  <div class="example" data-case="a7" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="img">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;img&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a8" aria-labelledby="a8-title">
+  <h3 id="a8-title"><span class="case-id">A8</span> Picture element with no alt</h3>
+  <p>The <code>alt</code> goes on the <code>&lt;img&gt;</code> inside <code>&lt;picture&gt;</code>, not on <code>&lt;source&gt;</code> or <code>&lt;picture&gt;</code>.</p>
+  <div class="example" data-case="a8" data-expected="fail">
+<picture>
+  <source srcset="assets/img/axe/bushland.svg">
+  <img src="assets/img/axe/bushland.svg" width="80" height="56">
+</picture>
+  </div>
+  <pre><code class="language-html">&lt;picture&gt;
+  &lt;source srcset=&quot;assets/img/axe/bushland.svg&quot;&gt;
+  &lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot;&gt;
+&lt;/picture&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a9" aria-labelledby="a9-title">
+  <h3 id="a9-title"><span class="case-id">A9</span> Image map image with no alt</h3>
+  <p>The <code>&lt;area&gt;</code> has alt text, but the image itself needs it too.</p>
+  <div class="example" data-case="a9" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" usemap="#a9-map">
+<map name="a9-map">
+  <area shape="rect" coords="0,0,40,56" href="#west" alt="Western region">
+</map>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; usemap=&quot;#a9-map&quot;&gt;
+&lt;map name=&quot;a9-map&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;0,0,40,56&quot; href=&quot;#west&quot; alt=&quot;Western region&quot;&gt;
+&lt;/map&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a10" aria-labelledby="a10-title">
+  <h3 id="a10-title"><span class="case-id">A10</span> Clickable image with no alt</h3>
+  <p>Has an <code>onclick</code> but no <code>alt</code>. Still fails here, but it has bigger problems: you can't reach it with a keyboard.</p>
+  <div class="example" data-case="a10" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" onclick="void 0">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; onclick=&quot;void 0&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a11" aria-labelledby="a11-title">
+  <h3 id="a11-title"><span class="case-id">A11</span> role=&quot;button&quot; with no alt</h3>
+  <p>A button needs a name, so it's tested. Also flagged by <code>aria-allowed-role</code>.</p>
+  <div class="example" data-case="a11" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="button">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;button&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article><article class="case" id="a12" aria-labelledby="a12-title">
+  <h3 id="a12-title"><span class="case-id">A12</span> role=&quot;none&quot; on a focusable image</h3>
+  <p>The image can take focus, so <code>role="none"</code> is ignored and it doesn't count as decorative. Also flagged by <code>presentation-role-conflict</code>.</p>
+  <div class="example" data-case="a12" data-expected="fail">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="none" tabindex="0">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;none&quot; tabindex=&quot;0&quot;&gt;</code></pre>
+  <p class="result"><span class="badge fail">Expected result: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="names">Ways to pass</h2>
+
+<p>These pass because the image has alt text, a name, or is marked as decorative. That's all this rule checks. Whether the alt text is any good needs a human (see Beyond automated testing).</p>
+<article class="case" id="c1" aria-labelledby="c1-title">
+  <h3 id="c1-title"><span class="case-id">C1</span> Alt text</h3>
+  <p>The best option for an image that has meaning.</p>
+  <div class="example" data-case="c1" data-expected="pass">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Bushland at sunset">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Bushland at sunset&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c2" aria-labelledby="c2-title">
+  <h3 id="c2-title"><span class="case-id">C2</span> Empty alt on a decorative image</h3>
+  <p>The best option for a decorative image. Screen readers skip it.</p>
+  <div class="example" data-case="c2" data-expected="pass">
+<img src="assets/img/axe/divider.svg" width="80" height="4" alt="">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/divider.svg&quot; width=&quot;80&quot; height=&quot;4&quot; alt=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c3" aria-labelledby="c3-title">
+  <h3 id="c3-title"><span class="case-id">C3</span> aria-label</h3>
+  <div class="example" data-case="c3" data-expected="pass">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-label="Bushland at sunset">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-label=&quot;Bushland at sunset&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c4" aria-labelledby="c4-title">
+  <h3 id="c4-title"><span class="case-id">C4</span> aria-labelledby</h3>
+  <div class="example" data-case="c4" data-expected="pass">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-labelledby="c4-caption">
+<p id="c4-caption">Bushland at sunset</p>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-labelledby=&quot;c4-caption&quot;&gt;
+&lt;p id=&quot;c4-caption&quot;&gt;Bushland at sunset&lt;/p&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c5" aria-labelledby="c5-title">
+  <h3 id="c5-title"><span class="case-id">C5</span> role=&quot;presentation&quot;</h3>
+  <p>Also marks the image as decorative. <code>alt=""</code> is simpler.</p>
+  <div class="example" data-case="c5" data-expected="pass">
+<img src="assets/img/axe/divider.svg" width="80" height="4" role="presentation">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/divider.svg&quot; width=&quot;80&quot; height=&quot;4&quot; role=&quot;presentation&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (valid)</span></p>
+</article><article class="case" id="c6" aria-labelledby="c6-title">
+  <h3 id="c6-title"><span class="case-id">C6</span> alt with no value</h3>
+  <p><code>&lt;img alt&gt;</code> is the same as <code>alt=""</code>, so the image is decorative. Easy to mistake for a missing value.</p>
+  <div class="example" data-case="c6" data-expected="worth">
+<img src="assets/img/axe/divider.svg" width="80" height="4" alt>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/divider.svg&quot; width=&quot;80&quot; height=&quot;4&quot; alt&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c7" aria-labelledby="c7-title">
+  <h3 id="c7-title"><span class="case-id">C7</span> Only a title</h3>
+  <p>Passes, because a <code>title</code> gives a name. But sighted users only see it if they hover with a mouse, and it isn't read consistently by screen readers. Use <code>alt</code>.</p>
+  <div class="example" data-case="c7" data-expected="worth">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" title="Bushland at sunset">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; title=&quot;Bushland at sunset&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (worth knowing)</span></p>
+</article><article class="case" id="c8" aria-labelledby="c8-title">
+  <h3 id="c8-title"><span class="case-id">C8</span> Image hidden with display: none</h3>
+  <p>Not tested, which is right. Nobody can see it.</p>
+  <div class="example" data-case="c8" data-expected="skip">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" style="display: none;">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; style=&quot;display: none;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article><article class="case" id="c9" aria-labelledby="c9-title">
+  <h3 id="c9-title"><span class="case-id">C9</span> Image hidden with aria-hidden</h3>
+  <p>Not tested. Hidden from screen readers on purpose, so it doesn't need alt text. Only do this for decorative images.</p>
+  <div class="example" data-case="c9" data-expected="skip">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" aria-hidden="true">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; aria-hidden=&quot;true&quot;&gt;</code></pre>
+  <p class="result"><span class="badge pass">Expected result: pass (skipped on purpose)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="not-tested">Passes, but it&#x27;s broken</h2>
+
+<p>Axe passes this, but Chrome gives the image no useful name.</p>
+<article class="case" id="d1" aria-labelledby="d1-title">
+  <h3 id="d1-title"><span class="case-id">D1</span> Alt is a zero-width space</h3>
+  <p>A zero-width space is an invisible character, but it isn't counted as whitespace, so <code>alt-space-value</code> misses it. Chrome uses it as the name, so a screen reader has nothing to read. The same gap shows up in <code>link-name</code> and <code>summary-name</code>.</p>
+  <div class="example" data-case="d1" data-expected="miss">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="&#8203;">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&amp;#8203;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge miss">Expected result: passes, but it's broken (check manually)</span></p>
+</article>
+<!-- section -->
+
+<h2 id="other-rules">Flagged by a different rule instead</h2>
+
+<p>This rule passes or skips these, but another rule flags them.</p>
+<article class="case" id="e1" aria-labelledby="e1-title">
+  <h3 id="e1-title"><span class="case-id">E1</span> Empty alt on a focusable image</h3>
+  <p><code>alt=""</code> passes this rule. But the image can take focus, so it can't be decorative, and keyboard users land on an image with no name. Flagged by <code>presentation-role-conflict</code>.</p>
+  <div class="example" data-case="e1" data-expected="other" data-other="presentation-role-conflict">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="" tabindex="0">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&quot; tabindex=&quot;0&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>presentation-role-conflict</code> instead</span></p>
+</article><article class="case" id="e2" aria-labelledby="e2-title">
+  <h3 id="e2-title"><span class="case-id">E2</span> Empty alt with role=&quot;img&quot;</h3>
+  <p><code>alt=""</code> passes this rule. But <code>role="img"</code> undoes the decorative meaning, so Chrome exposes an image with no name. Flagged by <code>aria-allowed-role</code> (best practice).</p>
+  <div class="example" data-case="e2" data-expected="other" data-other="aria-allowed-role">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="" role="img">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&quot; role=&quot;img&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-allowed-role</code> instead</span></p>
+</article><article class="case" id="e3" aria-labelledby="e3-title">
+  <h3 id="e3-title"><span class="case-id">E3</span> Alt text with role=&quot;presentation&quot;</h3>
+  <p>Passes this rule, but the role wins and the alt text is thrown away. Screen readers skip the image. Flagged by <code>aria-allowed-role</code> (best practice).</p>
+  <div class="example" data-case="e3" data-expected="other" data-other="aria-allowed-role">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="presentation" alt="Bushland at sunset">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;presentation&quot; alt=&quot;Bushland at sunset&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-allowed-role</code> instead</span></p>
+</article><article class="case" id="e4" aria-labelledby="e4-title">
+  <h3 id="e4-title"><span class="case-id">E4</span> role=&quot;heading&quot; with no alt</h3>
+  <p>A heading doesn't need a name, so this rule skips the image. Flagged by <code>empty-heading</code> and <code>aria-allowed-role</code> instead.</p>
+  <div class="example" data-case="e4" data-expected="other" data-other="empty-heading">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="heading" aria-level="2">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;heading&quot; aria-level=&quot;2&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>empty-heading</code> instead</span></p>
+</article><article class="case" id="e5" aria-labelledby="e5-title">
+  <h3 id="e5-title"><span class="case-id">E5</span> role=&quot;figure&quot; with no alt</h3>
+  <p>A figure doesn't need a name, so this rule skips the image. Only <code>aria-allowed-role</code> (best practice) flags it. Chrome exposes a figure with no name and no image.</p>
+  <div class="example" data-case="e5" data-expected="other" data-other="aria-allowed-role">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" role="figure">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; role=&quot;figure&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-allowed-role</code> instead</span></p>
+</article><article class="case" id="e6" aria-labelledby="e6-title">
+  <h3 id="e6-title"><span class="case-id">E6</span> Image button with no alt</h3>
+  <p>Not covered by this rule. Flagged by <code>input-image-alt</code>.</p>
+  <div class="example" data-case="e6" data-expected="other" data-other="input-image-alt">
+<input type="image" src="assets/img/axe/bushland.svg" width="80" height="56">
+  </div>
+  <pre><code class="language-html">&lt;input type=&quot;image&quot; src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>input-image-alt</code> instead</span></p>
+</article><article class="case" id="e7" aria-labelledby="e7-title">
+  <h3 id="e7-title"><span class="case-id">E7</span> SVG with role=&quot;img&quot; and no name</h3>
+  <p>Not covered by this rule. Flagged by <code>svg-img-alt</code>.</p>
+  <div class="example" data-case="e7" data-expected="other" data-other="svg-img-alt">
+<svg role="img" width="24" height="24"><circle cx="12" cy="12" r="10"/></svg>
+  </div>
+  <pre><code class="language-html">&lt;svg role=&quot;img&quot; width=&quot;24&quot; height=&quot;24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;/svg&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>svg-img-alt</code> instead</span></p>
+</article><article class="case" id="e8" aria-labelledby="e8-title">
+  <h3 id="e8-title"><span class="case-id">E8</span> Linked image with empty alt</h3>
+  <p><code>alt=""</code> passes this rule, but the link is left with no name. Flagged by <code>link-name</code>.</p>
+  <div class="example" data-case="e8" data-expected="other" data-other="link-name">
+<a href="#home"><img src="assets/img/axe/bushland.svg" width="80" height="56" alt=""></a>
+  </div>
+  <pre><code class="language-html">&lt;a href=&quot;#home&quot;&gt;&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&quot;&gt;&lt;/a&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>link-name</code> instead</span></p>
+</article><article class="case" id="e9" aria-labelledby="e9-title">
+  <h3 id="e9-title"><span class="case-id">E9</span> Focusable image hidden with aria-hidden</h3>
+  <p>Skipped by this rule. But you can still tab to it. Flagged by <code>aria-hidden-focus</code>.</p>
+  <div class="example" data-case="e9" data-expected="other" data-other="aria-hidden-focus">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Bushland at sunset" aria-hidden="true" tabindex="0">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Bushland at sunset&quot; aria-hidden=&quot;true&quot; tabindex=&quot;0&quot;&gt;</code></pre>
+  <p class="result"><span class="badge other">Expected result: flagged by <code>aria-hidden-focus</code> instead</span></p>
+</article>
+<!-- section -->
+
+<h2 id="dynamic">Changes after interaction</h2>
+
+<p>Axe only sees the page as it is when you run it. These pass on page load. Activate each button, then run axe again.</p>
+<article class="case" id="f1" aria-labelledby="f1-title">
+  <h3 id="f1-title"><span class="case-id">F1</span> Photos added by script with no alt</h3>
+  <p>Pressing the button loads more photos, but the script doesn't add alt text.</p>
+  <div class="example" data-case="f1" data-expected="dynamic">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Bushland at sunset">
+<button type="button" id="f1-button">Load more photos</button>
+<span id="f1-output"></span>
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Bushland at sunset&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;f1-button&quot;&gt;Load more photos&lt;/button&gt;
+&lt;span id=&quot;f1-output&quot;&gt;&lt;/span&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article><article class="case" id="f2" aria-labelledby="f2-title">
+  <h3 id="f2-title"><span class="case-id">F2</span> Carousel that drops the alt</h3>
+  <p>Pressing "Next" swaps in a new image. The script rebuilds the image, but forgets the <code>alt</code>.</p>
+  <div class="example" data-case="f2" data-expected="dynamic">
+<span id="f2-slide"><img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Bushland at sunset"></span>
+<button type="button" id="f2-button">Next</button>
+  </div>
+  <pre><code class="language-html">&lt;span id=&quot;f2-slide&quot;&gt;&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Bushland at sunset&quot;&gt;&lt;/span&gt;
+&lt;button type=&quot;button&quot; id=&quot;f2-button&quot;&gt;Next&lt;/button&gt;</code></pre>
+  <p class="result"><span class="badge dynamic">On load: pass. After pressing: fail</span></p>
+</article>
+<!-- section -->
+
+<h2 id="beyond-axe">Beyond automated testing</h2>
+
+<p>Axe has done its job here. Each image has an <code>alt</code>, or is skipped. Whether the alt text is right for the image and its context is beyond automated testing. These need a human to check.</p>
+<article class="case" id="g1" aria-labelledby="g1-title">
+  <h3 id="g1-title"><span class="case-id">G1</span> File name as alt</h3>
+  <p>Passes. Common when a CMS fills in the alt from the file name.</p>
+  <div class="example" data-case="g1" data-expected="manual">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="IMG_0042.jpg">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;IMG_0042.jpg&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g2" aria-labelledby="g2-title">
+  <h3 id="g2-title"><span class="case-id">G2</span> Alt that says nothing</h3>
+  <p>"Image" passes. So do "photo", "picture" and "graphic".</p>
+  <div class="example" data-case="g2" data-expected="manual">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Image">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Image&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g3" aria-labelledby="g3-title">
+  <h3 id="g3-title"><span class="case-id">G3</span> Empty alt on an image that has meaning</h3>
+  <p>Passes, because axe can't tell decorative from meaningful. This chart shows sales growing each quarter, but screen reader users get nothing.</p>
+  <div class="example" data-case="g3" data-expected="manual">
+<img src="assets/img/axe/sales-chart.svg" width="80" height="56" alt="">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/sales-chart.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g4" aria-labelledby="g4-title">
+  <h3 id="g4-title"><span class="case-id">G4</span> alt=&quot;undefined&quot;</h3>
+  <p>Passes. A script tried to fill in the alt from data that wasn't there. Look for "undefined", "null" and "[object Object]" too.</p>
+  <div class="example" data-case="g4" data-expected="manual">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="undefined">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;undefined&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g5" aria-labelledby="g5-title">
+  <h3 id="g5-title"><span class="case-id">G5</span> Alt that describes the wrong image</h3>
+  <p>"Sydney Harbour Bridge" passes, but the picture is bushland. Common when images are swapped but the alt isn't.</p>
+  <div class="example" data-case="g5" data-expected="manual">
+<img src="assets/img/axe/bushland.svg" width="80" height="56" alt="Sydney Harbour Bridge">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/bushland.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Sydney Harbour Bridge&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g6" aria-labelledby="g6-title">
+  <h3 id="g6-title"><span class="case-id">G6</span> Text in a CSS background image</h3>
+  <p>Not tested by anything. The offer is only in the image, which is added with CSS, so there's no <code>alt</code> to check.</p>
+  <div class="example" data-case="g6" data-expected="manual">
+<div class="bg-text"></div>
+  </div>
+  <pre><code class="language-html">&lt;div class=&quot;bg-text&quot;&gt;&lt;/div&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g7" aria-labelledby="g7-title">
+  <h3 id="g7-title"><span class="case-id">G7</span> Image of text with alt that doesn&#x27;t match</h3>
+  <p>The image says "50% off today", but the alt says "Sale". The alt should include the text in the image.</p>
+  <div class="example" data-case="g7" data-expected="manual">
+<img src="assets/img/axe/sale-banner.svg" width="160" height="40" alt="Sale">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/sale-banner.svg&quot; width=&quot;160&quot; height=&quot;40&quot; alt=&quot;Sale&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article><article class="case" id="g8" aria-labelledby="g8-title">
+  <h3 id="g8-title"><span class="case-id">G8</span> Chart with a short alt</h3>
+  <p>"Sales chart" passes, but doesn't give the information in the chart. Complex images need a longer description nearby, such as a table or a summary.</p>
+  <div class="example" data-case="g8" data-expected="manual">
+<img src="assets/img/axe/sales-chart.svg" width="80" height="56" alt="Sales chart">
+  </div>
+  <pre><code class="language-html">&lt;img src=&quot;assets/img/axe/sales-chart.svg&quot; width=&quot;80&quot; height=&quot;56&quot; alt=&quot;Sales chart&quot;&gt;</code></pre>
+  <p class="result"><span class="badge manual">Expected result: axe passes, check manually</span></p>
+</article>
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+</main>
+<style>
+  .example img, .example input[type="image"] { vertical-align: middle; margin-right: 0.5em; }
+  .example .bg-text { width: 160px; height: 40px; background: url("assets/img/axe/sale-banner.svg") no-repeat; }
+</style>
+
+<script>
+  // F1: load more photos (bug: no alt)
+  document.getElementById('f1-button').addEventListener('click', function () {
+    document.getElementById('f1-output').innerHTML =
+      '<img src="assets/img/axe/bushland.svg" width="80" height="56"> <img src="assets/img/axe/bushland.svg" width="80" height="56">';
+  });
+
+  // F2: carousel rebuilds the image (bug: forgets the alt)
+  document.getElementById('f2-button').addEventListener('click', function () {
+    document.getElementById('f2-slide').innerHTML = '<img src="assets/img/axe/bushland.svg" width="80" height="56">';
+  });
+</script>
+</body>
+</html>
