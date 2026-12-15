@@ -24,7 +24,7 @@
 
 <h1>Submit and reset buttons with no value</h1>
 
-<p>Neither input has a <code>value</code> attribute. The browser <a href="https://html.spec.whatwg.org/multipage/input.html#submit-button-state-(type=submit)">provides its own label</a>, usually "Submit" and "Reset" in the browser's language. No <code>value</code> attribute is added to the DOM.</p>
+<p>Neither input has a <code>value</code> attribute. The browser <a href="https://html.spec.whatwg.org/multipage/input.html#submit-button-state-(type=submit)">provides a default label</a>, usually "Submit" and "Reset" in the browser's language. No <code>value</code> attribute is added to the DOM.</p>
 
 <form action="#" class="example" id="example">
 <input type="submit">
@@ -43,7 +43,7 @@
 </details>
 
 <div class="status status-poor">
-  <p><strong>Not recommended:</strong> Valid HTML, but the label is a generic one chosen by the browser, and it can change with the browser's language.</p>
+  <p><strong>Not recommended:</strong> Valid HTML, but the default labels may vary depending on the browser's language settings.</p>
 </div>
 
 
@@ -52,7 +52,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>A little. The labels are generic, and they come from the browser's language settings, so they may not match the language of your page.</p>
+<p>The default button labels may not match the language of your page or clearly describe the action the button performs.</p>
+
+<p>Providing a <code>value</code> attribute allows you to use a more meaningful label, such as "Submit application" or "Reset filters".</p>
 
 
 <!-- section -->

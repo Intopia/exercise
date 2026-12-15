@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Markup that browsers repair</title>
+  <title>How browsers handle missing and invalid HTML - Intopia</title>
+  <meta name="description" content="Explore how browsers handle missing HTML tags, invalid markup and fallback behaviour, with live examples showing the differences between HTML source and the DOM.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -22,78 +23,76 @@
 
 <p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
 
-<h1>Markup that browsers repair</h1>
+<h1>How browsers handle missing and invalid HTML</h1>
 
-<p>When developers leave things out or nest elements in ways HTML does not allow, browsers quietly repair the markup. Since HTML5, the <a href="https://html.spec.whatwg.org/multipage/parsing.html">parsing rules</a> are written into the spec, so all browsers make the same repairs.</p>
+<p>Did you know that browsers can automatically add elements, close elements and even change the way elements are nested when they parse HTML?</p>
 
-<p>The result is that the DOM you see in DevTools is not always the HTML the developer wrote. Each page below shows one repair.</p>
+<p>In some cases, this is part of normal HTML parsing. In others, it is how browsers handle invalid markup. Since HTML5, the <a href="https://html.spec.whatwg.org/multipage/parsing.html">parsing rules</a> have been defined in the HTML specification to help ensure consistent behaviour across browsers.</p>
 
-<nav aria-labelledby="contents">
-  <h2 id="contents">Page contents</h2>
-  <ul>
-    <li><a href="#how-to-read">How to read these pages</a></li>
-    <li><a href="#why-errors">Why the validator still reports errors</a></li>
-    <li><a href="#document">Document structure</a></li>
-    <li><a href="#tables">Tables</a></li>
-    <li><a href="#end-tags">Missing end tags</a></li>
-    <li><a href="#nesting">Nesting problems</a></li>
-    <li><a href="#other">Other parser repairs</a></li>
-    <li><a href="#rendering">Rendering fallbacks</a></li>
-  </ul>
-</nav>
+
+<p>As a result, the DOM you see in your browser's developer tools may differ from the original HTML source. The following examples explore some of these differences.</p>
+
+<p>Let's look at some examples of how this works.</p>
 
 
 <!-- section -->
 
 
-<h2 id="how-to-read">How to read these pages</h2>
+<h2 id="how-to-read">About the examples</h2>
 
-<p>Each page has:</p>
+<p>Each example has its own page, which includes:</p>
 
 <ul>
-  <li>A live example, which you can inspect in DevTools. On the document structure pages, the whole page is the example.</li>
-  <li>The HTML markup, as written.</li>
-  <li>What the browser built. This is read from the page when it loads, so it is your browser's real result, not a copy. The one exception is the <code>details</code> page, which is written by hand, because JavaScript cannot read the browser's own shadow root. That page says so.</li>
-  <li>Why should I care? An honest take on whether the issue matters in practice. Some do, some really do not.</li>
+  <li>A live example that you can inspect using your browser's developer tools. For the document structure examples, you can inspect the entire page.</li>
+  <li>The original HTML markup.</li>
+  <li>The resulting DOM, captured from your browser when the page loads. The exception is the <code>details</code> example, where the result is manually documented because JavaScript cannot access the browser's internal shadow root.</li>
+  <li>An explanation of why the browser behaves this way and whether it matters in practice.</li>
 </ul>
 
 <div class="note">
-  <p>Repairs only happen when HTML is parsed. Elements added with JavaScript (for example, a <code>tr</code> appended straight into a <code>table</code>) are not repaired.</p>
+  <p>These automatic changes occur during HTML parsing. They do not necessarily occur when elements are added using JavaScript. For example, adding a <code>tr</code> element directly to a <code>table</code> using <code>appendChild()</code> does not automatically create a <code>tbody</code> element.</p>
 </div>
 
-<p>Each page has one issue only, so you can run it through the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a> on its own.</p>
+<p>Each page focuses on a single example, so you can check its markup independently using the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a>.</p>
 
 <h3 id="key">Key</h3>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> not allowed by the HTML specification.</p>
+  <p><strong>Invalid:</strong> HTML that does not conform to the HTML specification.</p>
 </div>
 
 <div class="status status-poor">
-  <p><strong>Not recommended:</strong> allowed, but not advised.</p>
+  <p><strong>Not recommended:</strong> valid HTML, but considered poor practice.</p>
 </div>
 
 <div class="status status-good">
-  <p><strong>Acceptable:</strong> valid HTML, though the DOM is not exactly what was written.</p>
+  <p><strong>Acceptable:</strong> valid HTML that results in a DOM that differs from the original markup.</p>
 </div>
+
 
 <!-- section -->
 
 
 <h2 id="why-errors">Why the validator still reports errors</h2>
 
-<p>If the browser repairs the markup, why does the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a> still report errors?</p>
-
-<p>Because the checker and DevTools look at different things:</p>
+<p>If browsers can resolve HTML errors when constructing the DOM, why does the <a href="https://validator.w3.org/nu/">Nu HTML Checker</a> still report these errors?</p>
 
 <ul>
-  <li>The checker reads the markup exactly as it was written, before any repair.</li>
-  <li>DevTools shows the DOM after the browser has repaired it.</li>
+  <li>The HTML validator checks whether the original HTML conforms to the HTML specification.</li>
+  <li>The browser's developer tools show the resulting DOM, including any changes made by the browser during HTML parsing.</li>
 </ul>
 
-<p>The HTML spec defines both what counts as an error and how browsers should recover from it. Recovering from an error does not make the original markup valid. It means every browser builds the same DOM from it. Often that DOM no longer has the problem, so tools that check the DOM may not see it. But some problems survive the repair, and some repairs create new ones.</p>
+<p>The HTML specification defines both what constitutes valid HTML and how browsers should handle invalid HTML. Although a browser may recover from an error when constructing the DOM, <b>the original HTML is still invalid</b>.</p>
 
-<p>For example, on the <a href="testing-browser-repairs-nested-buttons.html">nested buttons page</a>, axe does not report nested interactive controls, because by the time it runs, the parser has already turned them into two separate buttons.</p>
+<p>This distinction is also important for automated accessibility testing. Tools such as axe-core test the resulting DOM rather than the original HTML source.</p>
+
+<p>If the browser has resolved an issue during parsing, these tools may not detect the original error.</p>
+
+<p>However, the resulting DOM may still contain accessibility issues. Changes made during parsing may also lead to unexpected behaviour.</p>
+
+<p>For example, on the <a href="testing-browser-repairs-nested-buttons.html">nested buttons page</a>, axe-core does not report nested interactive controls because the browser has already created two separate buttons in the DOM.</p>
+
+<p>This is why HTML validation and automated accessibility testing are both useful. They check different things and can identify different types of issues.</p>
 
 
 <!-- section -->
@@ -101,16 +100,16 @@
 
 <h2 id="document">Document structure</h2>
 
-<p>Each of these pages breaks the standard page template on purpose. The whole page is the example.</p>
+<p>These examples explore how browsers handle missing or incorrectly placed elements within the document structure. You can inspect the entire page in each example.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-no-head-body.html">Missing head and body tags</a> (Acceptable). The parser creates the head and body elements anyway.</li>
+  <li><a href="testing-browser-repairs-no-head-body.html">Missing head and body tags</a> (Acceptable). The parser automatically creates the <code>head</code> and <code>body</code> elements.</li>
   <li><a href="testing-browser-repairs-no-doctype.html">Missing doctype</a> (Invalid). The page is rendered in quirks mode.</li>
-  <li><a href="testing-browser-repairs-no-title.html">Missing title</a> (Invalid). Each browser makes up its own label for the tab.</li>
-  <li><a href="testing-browser-repairs-content-in-head.html">Body content inside the head</a> (Invalid). The head ends early and everything after it moves into the body.</li>
-  <li><a href="testing-browser-repairs-content-after-body.html">Content after the body end tag</a> (Invalid). The content is moved back into the body.</li>
-  <li><a href="testing-browser-repairs-content-after-html.html">Content after the html end tag</a> (Invalid). The content is moved back into the body.</li>
-  <li><a href="testing-browser-repairs-two-body-tags.html">Two body start tags</a> (Invalid). The second body tag's attributes are added to the first.</li>
+  <li><a href="testing-browser-repairs-no-title.html">Missing title</a> (Invalid). The browser provides a fallback label for the tab.</li>
+  <li><a href="testing-browser-repairs-content-in-head.html">Body content inside the head</a> (Invalid). The parser closes the <code>head</code> element and places the body content inside the <code>body</code> element.</li>
+  <li><a href="testing-browser-repairs-content-after-body.html">Content after the body end tag</a> (Invalid). The content is placed inside the <code>body</code> element.</li>
+  <li><a href="testing-browser-repairs-content-after-html.html">Content after the html end tag</a> (Invalid). The content is placed inside the <code>body</code> element.</li>
+  <li><a href="testing-browser-repairs-two-body-tags.html">Two body start tags</a> (Invalid). Attributes from the second start tag are added to the existing <code>body</code> element if those attributes are not already present.</li>
 </ul>
 
 
@@ -119,13 +118,13 @@
 
 <h2 id="tables">Tables</h2>
 
-<p>Table repairs happen in the parser, so the extra elements really are in the DOM.</p>
+<p>When parsing tables, browsers may automatically add elements or change where content is placed in the DOM.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-rows-in-table.html">Rows directly inside a table</a> (Acceptable). A tbody is added around the rows.</li>
-  <li><a href="testing-browser-repairs-cells-in-table.html">Cells directly inside a table</a> (Invalid). A tbody and a tr are added around the cells.</li>
-  <li><a href="testing-browser-repairs-col-in-table.html">Columns directly inside a table</a> (Acceptable). A colgroup is added around the columns.</li>
-  <li><a href="testing-browser-repairs-content-in-table.html">Content directly inside a table</a> (Invalid). Stray content is moved out and placed before the table.</li>
+  <li><a href="testing-browser-repairs-rows-in-table.html">Rows directly inside a table</a> (Acceptable). A <code>tbody</code> element is added around the rows.</li>
+  <li><a href="testing-browser-repairs-cells-in-table.html">Cells directly inside a table</a> (Invalid). A <code>tbody</code> and a <code>tr</code> element are added around the cells.</li>
+  <li><a href="testing-browser-repairs-col-in-table.html">Columns directly inside a table</a> (Acceptable). A <code>colgroup</code> element is added around the <code>col</code> elements.</li>
+  <li><a href="testing-browser-repairs-content-in-table.html">Content directly inside a table</a> (Invalid). Content that is not allowed inside the table is placed before it.</li>
 </ul>
 
 
@@ -134,12 +133,12 @@
 
 <h2 id="end-tags">Missing end tags</h2>
 
-<p>Many end tags are optional. The parser works out where each element ends.</p>
+<p>Some HTML elements have end tags that can be omitted under certain conditions. The parsing rules determine where each element ends.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-missing-li.html">Missing list item end tags</a> (Acceptable). Each new li closes the one before it.</li>
-  <li><a href="testing-browser-repairs-missing-p.html">Missing paragraph end tags</a> (Acceptable). Each new p closes the one before it.</li>
-  <li><a href="testing-browser-repairs-missing-option.html">Missing option end tags</a> (Acceptable). Each new option closes the one before it.</li>
+  <li><a href="testing-browser-repairs-missing-li.html">Missing list item end tags</a> (Acceptable). Each new <code>li</code> start tag closes the previous list item.</li>
+  <li><a href="testing-browser-repairs-missing-p.html">Missing paragraph end tags</a> (Acceptable). Each new <code>p</code> start tag closes the previous paragraph.</li>
+  <li><a href="testing-browser-repairs-missing-option.html">Missing option end tags</a> (Acceptable). Each new <code>option</code> start tag closes the previous option.</li>
 </ul>
 
 
@@ -148,26 +147,26 @@
 
 <h2 id="nesting">Nesting problems</h2>
 
-<p>When elements are nested in ways HTML does not allow, the parser rearranges them.</p>
+<p>When elements are incorrectly nested, the resulting DOM may have a different structure from the original HTML.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-div-in-p.html">A div inside a paragraph</a> (Invalid). The paragraph is closed early, and an empty one appears after the div.</li>
+  <li><a href="testing-browser-repairs-div-in-p.html">A div inside a paragraph</a> (Invalid). The paragraph is closed early, and an empty paragraph is created after the <code>div</code> element.</li>
   <li><a href="testing-browser-repairs-nested-links.html">Nested links</a> (Invalid). The second link closes the first.</li>
   <li><a href="testing-browser-repairs-nested-buttons.html">Nested buttons</a> (Invalid). The second button closes the first.</li>
-  <li><a href="testing-browser-repairs-nested-forms.html">Nested forms</a> (Invalid). The inner form tag is ignored.</li>
-  <li><a href="testing-browser-repairs-overlapping-tags.html">Overlapping formatting tags</a> (Invalid). The tags are untangled into a valid tree.</li>
+  <li><a href="testing-browser-repairs-nested-forms.html">Nested forms</a> (Invalid). The inner form start tag is ignored.</li>
+  <li><a href="testing-browser-repairs-overlapping-tags.html">Overlapping formatting tags</a> (Invalid). The parser adjusts the nesting of the formatting elements in the DOM.</li>
 </ul>
 
 
 <!-- section -->
 
 
-<h2 id="other">Other parser repairs</h2>
+<h2 id="other">Other parsing behaviour</h2>
 
-<p>An odd one left over from very old browsers.</p>
+<p>Some parsing rules exist to maintain compatibility with older web content.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-image-element.html">The image element</a> (Invalid). It is renamed to img.</li>
+  <li><a href="testing-browser-repairs-image-element.html">The image element</a> (Invalid). The parser creates an <code>img</code> element instead.</li>
 </ul>
 
 
@@ -176,11 +175,11 @@
 
 <h2 id="rendering">Rendering fallbacks</h2>
 
-<p>These are different. The DOM is not changed. Instead, the browser fills the gap when it displays the page.</p>
+<p>Browsers can also provide fallback behaviour without changing the document DOM.</p>
 
 <ul>
-  <li><a href="testing-browser-repairs-details-no-summary.html">A details element with no summary</a> (Invalid). The browser provides a "Details" label.</li>
-  <li><a href="testing-browser-repairs-buttons-no-value.html">Submit and reset buttons with no value</a> (Not recommended). The browser provides "Submit" and "Reset" labels.</li>
+  <li><a href="testing-browser-repairs-details-no-summary.html">A details element with no summary</a> (Invalid). The browser provides a default summary, typically labelled "Details".</li>
+  <li><a href="testing-browser-repairs-buttons-no-value.html">Submit and reset buttons with no value</a> (Not recommended). The browser provides default button labels, such as "Submit" and "Reset".</li>
   <li><a href="testing-browser-repairs-unknown-input-type.html">An input with an unknown type</a> (Invalid). It is treated as a text input.</li>
 </ul>
 

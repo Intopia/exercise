@@ -24,10 +24,10 @@
 
 <h1>Cells directly inside a table</h1>
 
-<p>The <code>td</code> elements sit directly inside the <code>table</code>, with no row. The parser inserts both a <code>tbody</code> and a <code>tr</code>.</p>
+<p>The <code>td</code> elements are placed directly inside the <code>table</code> without a row. The parser automatically adds <code>tbody</code> and <code>tr</code> elements to the DOM.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser automatically adds the missing elements to the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -60,7 +60,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Not much for users, as the browser builds the row for you and the table looks normal. The risk is the same as rows directly inside a table: CSS and JavaScript that expect the structure as written will not match.</p>
+<p>As the browser automatically adds the missing table elements, users are unlikely to experience problems as a direct result of this error.</p>
+
+<p>However, CSS selectors and JavaScript that rely on the original HTML structure may not work as expected. For example, the selector <code>table > td</code> will not match the cells because they are no longer direct children of the table in the DOM.</p>
+
+<p>Including the <code>tr</code> start tag ensures that the table structure is valid HTML.</p>
 
 
 <!-- section -->
