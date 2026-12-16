@@ -20,11 +20,11 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Missing paragraph end tags</h1>
 
-<p>Neither paragraph is closed. The second <code>p</code> closes the first, and the end of the parent closes the second.</p>
+<p>Neither paragraph has an end tag. During parsing, the browser closes the first paragraph when it encounters the second <code>p</code> start tag. It closes the second paragraph when it encounters the end tag of the parent element.</p>
 
 <div class="example" id="example">
 <p>Mammals have fur.
@@ -38,7 +38,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -52,7 +52,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Not at all. This is valid HTML, and the result is exactly what you would expect.</p>
+<p>Omitting the paragraph end tags in this example does not affect accessibility. The browser creates the same paragraph structure in the DOM as it would if the end tags were included.</p>
+
+<p>Including the end tags can make the HTML easier to read and maintain.</p>
 
 
 <!-- section -->
@@ -65,7 +67,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

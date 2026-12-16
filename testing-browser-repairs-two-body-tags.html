@@ -20,24 +20,25 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Two body start tags</h1>
 
-<p>This page has a second <code>&lt;body&gt;</code> start tag inside the <code>main</code>. The parser does not create a second <code>body</code>. Instead, it copies any new attributes onto the existing one.</p>
+<p>This page includes a second <code>body</code> start tag inside the <code>main</code> element. During parsing, the browser adds any attributes from the second start tag that are not already present on the existing <code>body</code> element. No second <code>body</code> element is created.</p>
 
-<p>In the result below, the <code>body</code> has picked up <code>data-example="second body"</code>.</p>
+<p>In the resulting DOM, the <code>body</code> element includes <code>data-example="second body"</code>.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser creates a single <code>body</code> element, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
 <div class="note note-warning">
-  <p>The Nu HTML Checker reports a fatal error on this page. A fatal error means the checker cannot safely carry on after this kind of problem, so it stops checking at that point and ignores the rest of the page. Any other errors further down would not be reported. Browsers do not stop. They follow the repair rules in the spec, as shown on this page.</p>
+  <p>The Nu HTML Checker reports a fatal error on this page. When the validator encounters a fatal error, it may stop checking the document. This means additional errors may not be reported.</p>
+  <p>However, browsers continue to parse the HTML according to the parsing rules defined in the HTML specification.</p>
 </div>
 
 <details open>
@@ -60,7 +61,7 @@
 <body data-example="second body">
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-document>Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -74,7 +75,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This usually comes from templates being stitched together. Attributes on the second <code>body</code> are only added if the first one does not already have them. So if both have a <code>class</code>, the second one is silently lost.</p>
+<p>This error can occur when HTML from multiple templates is combined.</p>
+<p>If both start tags have a <code>class</code> attribute, the browser retains the value from the first start tag. This may affect CSS or JavaScript that relies on the classes defined in the second start tag.</p>
+<p>Make sure the document contains only one <code>body</code> start tag with all the required attributes.</p>
 
 
 <!-- section -->
@@ -87,7 +90,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

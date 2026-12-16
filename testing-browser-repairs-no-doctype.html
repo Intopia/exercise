@@ -19,23 +19,23 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Missing doctype</h1>
 
-<p>This page has no doctype. The browser cannot repair this one. Instead, it renders the page in quirks mode, which copies the behaviour of very old browsers.</p>
+<p>This page has no doctype. The browser does not automatically add one. Instead, it renders the page in quirks mode, which emulates some behaviour of older browsers.</p>
 
 <p>There is no doctype at the top of the result below.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser displays the page, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
-<p><code>document.compatMode</code> returns: <output data-compat>Needs JavaScript to show the result.</output> ("CSS1Compat" means standards mode, "BackCompat" means quirks mode.)</p>
+<p><code>document.compatMode</code> returns: <output data-compat>Needs JavaScript to show the result.</output> ("CSS1Compat" means standards or limited-quirks mode, "BackCompat" means quirks mode.)</p>
 
 <details open>
 <summary>HTML markup (simplified)</summary>
@@ -53,7 +53,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-document>Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -67,7 +67,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Quirks mode changes how some CSS is applied, to copy the behaviour of very old browsers. Layouts can end up different from what you expected, and the cause is hard to track down.</p>
+<p>Quirks mode changes how browsers apply some CSS rules. This can result in unexpected differences in page layout and sizing.</p>
+
+<p>Include <code>&lt;!doctype html&gt;</code> at the start of your HTML document to ensure the browser uses standards mode.</p>
 
 
 <!-- section -->
@@ -80,7 +82,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

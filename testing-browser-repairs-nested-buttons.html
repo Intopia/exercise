@@ -20,14 +20,14 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Nested buttons</h1>
 
-<p>A button is placed inside another button. The second <code>button</code> closes the first one, so you end up with two buttons side by side.</p>
+<p>A <code>button</code> element is placed inside another <code>button</code> element. During parsing, the browser automatically closes the first button when it encounters the second button start tag. The result is two separate buttons in the DOM.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser automatically creates two separate buttons in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -44,7 +44,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -58,7 +58,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one matters. Users get two buttons instead of one. Keyboard users tab to both, the first button's name is cut short, and a click handler on the outer button does not cover the inner one.</p>
+<p>Keyboard users can tab to both buttons separately. The accessible name of the first button no longer includes the text of the second button.</p>
+
+<p>JavaScript may also behave differently from what you expect. For example, a click event on the second button will not bubble through the first button because they are separate elements in the DOM.</p>
+
+<p>Place buttons alongside each other in the HTML rather than nesting them.</p>
 
 
 <!-- section -->
@@ -71,7 +75,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

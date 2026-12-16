@@ -20,14 +20,16 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>An input with an unknown type</h1>
 
-<p>The input has <code>type="banana"</code>. The browser treats an <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-type">invalid type</a> as a text input. The attribute stays as it was in the DOM, but the <code>type</code> property returns "text".</p>
+<p>The input has <code>type="banana"</code>. When an input has an <a href="https://html.spec.whatwg.org/multipage/input.html#attr-input-type">invalid type</a>, the browser treats it as a text input.</p>
+
+<p>The <code>type</code> attribute remains unchanged in the DOM, but the <code>type</code> property returns "text".</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser treats the input as a text input, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <form action="#" class="example" id="example">
@@ -44,7 +46,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -58,7 +60,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one can matter, especially with typos. An input with <code>type="emial"</code> quietly becomes a text input. Users lose the email keyboard on mobile and the browser's built-in email checking, and nothing reports the mistake.</p>
+<p>A typing error in the <code>type</code> attribute can affect how an input behaves. For example, an input with <code>type="emial"</code> instead of <code>type="email"</code> behaves as a text input.</p>
+
+<p>Mobile users may not be presented with a keyboard suited to entering email addresses. The browser also no longer provides its built-in email address validation.</p>
+
+<p>Use an HTML validator to identify invalid input types.</p>
 
 
 <!-- section -->
@@ -70,7 +76,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

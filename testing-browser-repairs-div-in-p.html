@@ -20,14 +20,14 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>A div inside a paragraph</h1>
 
-<p>A <code>div</code> is placed inside a <code>p</code>. The <code>div</code> closes the paragraph before it starts. The <code>&lt;/p&gt;</code> that comes later has no open paragraph to close, so the parser creates a new, empty <code>p</code>.</p>
+<p>A <code>div</code> element is placed inside a <code>p</code> element. During parsing, the browser closes the paragraph before creating the <code>div</code> element. When the parser encounters the <code>&lt;/p&gt;</code> end tag, there is no open paragraph to close, so it creates an empty <code>p</code> element.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser automatically closes the paragraph and creates an empty paragraph in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -44,7 +44,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -58,7 +58,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>It can. The paragraph is split in two, so styles meant for the paragraph do not reach the <code>div</code> content, and the empty paragraph can add unexpected spacing.</p>
+<p>The <code>div</code> is not a child of the paragraph in the DOM. As a result, CSS styles that rely on this relationship may not apply as expected.</p>
+
+<p>The empty paragraph may also create unexpected spacing.</p>
+
+<p>Place the <code>div</code> outside the paragraph, or use a <code>span</code> if you need a container for text within the paragraph.</p>
 
 
 <!-- section -->
@@ -71,7 +75,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

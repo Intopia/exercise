@@ -20,14 +20,14 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Nested links</h1>
 
-<p>A link is placed inside another link. The second <code>a</code> closes the first one, so you end up with two links side by side.</p>
+<p>A link is placed inside another link. During parsing, the second <code>a</code> start tag causes the browser to close the first link. The two links become siblings in the DOM.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser separates the two links in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -44,12 +44,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> An <code>a</code> cannot contain interactive content, including another <code>a</code>.</p>
+  <p><strong>Invalid:</strong> An <code>a</code> element cannot contain another <code>a</code> element or other interactive content.</p>
 </div>
 
 
@@ -58,7 +58,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one matters. Users get two links instead of one, the first link's name only includes the text before the second link, and any text after the second link does not belong to either.</p>
+<p>In this example, the browser creates two separate links. Keyboard users can tab to each link, and the accessible name of the first link includes only the text before the second link.</p>
+<p>Text placed after the second link may also appear outside both links. This can affect the meaning of the link text and which parts of the content are clickable.</p>
+<p>Use separate links rather than nesting one link inside another.</p>
 
 
 <!-- section -->
@@ -71,7 +73,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

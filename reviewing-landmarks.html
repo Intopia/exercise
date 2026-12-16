@@ -79,6 +79,10 @@ search form {
   <footer>Footer inside a section element</footer>
 </section>
 
+<div class="note">
+  <p>Only native elements change how <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code> and <code>&lt;aside&gt;</code> are mapped. A <code>&lt;footer&gt;</code> inside <code>&lt;main&gt;</code> is a <code>sectionfooter</code>, but a <code>&lt;footer&gt;</code> inside <code>&lt;div role="main"&gt;</code> is still a <code>contentinfo</code> landmark. The same applies to <code>role="article"</code>, <code>role="complementary"</code>, <code>role="navigation"</code> and <code>role="region"</code>. This is under discussion in <a href="https://github.com/w3c/html-aam/issues/629" target="_blank">HTML-AAM issue #629</a>, so it may change.</p>
+</div>
+
 
 <!-- section -->
 
@@ -192,7 +196,7 @@ search form {
   </div>
 </form>
 
-<p>The <code>&lt;form&gt;</code> element without an accessible name still has a <code>form</code> role in browsers, but is not treated as a landmark, so it should not appear in screen reader landmark lists:</p>
+<p>The <code>&lt;form&gt;</code> element without an accessible name still has a <code>form</code> role in browsers:</p>
 
 <form action="#" class="example">
   <div class="form-group">
@@ -200,6 +204,10 @@ search form {
     <input class="input" type="email" id="newsletter-email2">
   </div>
 </form>
+
+<div class="note">
+  <p>ARIA says that an unnamed form should not be treated as a landmark, but some screen readers, including NVDA, still list it in their landmark lists.</p>
+</div>
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>

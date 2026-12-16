@@ -25,16 +25,16 @@
 
 <h1>Body content inside the head</h1>
 
-<p>This page has a <code>div</code> inside the <code>head</code>. The parser closes the <code>head</code> at that point and starts the <code>body</code>.</p>
+<p>This page includes a <code>div</code> element inside the <code>head</code>. During parsing, the browser closes the <code>head</code> element and automatically creates the <code>body</code> element.</p>
 
-<p>Everything after the <code>div</code>, including the <code>meta</code> and <code>link</code> elements, ends up in the <code>body</code>. The <code>div</code> text appears at the very top of this page.</p>
+<p>The <code>div</code> and the subsequent <code>meta</code> and <code>link</code> elements are placed inside the <code>body</code> element in the DOM. You can see the text from the <code>div</code> at the top of this page.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser automatically places these elements inside the <code>body</code> element in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
 <details open>
@@ -69,7 +69,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Everything after the stray content, such as <code>meta</code> and <code>link</code> elements, ends up in the <code>body</code>. The stray content itself shows at the top of the page, outside any landmark. Whether each moved element still does its job depends on the element, which makes this a hard bug to spot.</p>
+<p>Elements intended for the <code>head</code>, such as metadata and stylesheet links, may not behave as expected when placed inside the <code>body</code>. Some may continue to work, making the underlying HTML error difficult to identify through visual testing alone.</p>
+
+<p>In this example, the text from the <code>div</code> also appears outside the main content landmark. Screen reader users who navigate using landmarks may overlook this content.</p>
+
+<p>Make sure the <code>head</code> contains only permitted elements and that all visible page content is placed inside the <code>body</code>.</p>
 
 
 <!-- section -->

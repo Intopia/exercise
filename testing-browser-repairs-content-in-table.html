@@ -20,20 +20,22 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Content directly inside a table</h1>
 
-<p>Text and a paragraph sit inside the <code>table</code> but outside any cell. The parser moves them out and places them before the table. The spec calls this <a href="https://html.spec.whatwg.org/multipage/parsing.html#foster-parent">foster parenting</a>.</p>
+<p>This example includes text and a paragraph directly inside the <code>table</code>, outside any cell. During parsing, the browser places this content before the table in the DOM. The HTML specification calls this <a href="https://html.spec.whatwg.org/multipage/parsing.html#foster-parent">foster parenting</a>.</p>
 
-<p>In the live example, the stray content appears above the table, even though it comes after the row in the markup.</p>
+<p>In the live example, the text and paragraph appear above the table, even though they follow the row in the original HTML.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser places the content outside the table in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>The Nu HTML Checker reports a fatal error on this page. A fatal error means the checker cannot safely carry on after this kind of problem, so it stops checking at that point and ignores the rest of the page. Any other errors further down would not be reported. Browsers do not stop. They follow the repair rules in the spec, as shown on this page.</p>
+  <p>The Nu HTML Checker reports a fatal error on this page. When the validator encounters a fatal error, it may stop checking the document. This means additional errors may not be reported.</p>
+
+  <p>However, browsers continue to parse the HTML according to the parsing rules defined in the HTML specification.</p>
 </div>
 
 <div class="example" id="example">
@@ -60,12 +62,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> Text and paragraphs are not allowed directly inside a <code>table</code>.</p>
+  <p><strong>Invalid:</strong> Non-whitespace text and <code>p</code> elements are not allowed directly inside a <code>table</code>.</p>
 </div>
 
 
@@ -74,7 +76,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one can matter. The content is moved above the table, so both the visual order and the reading order differ from the source. If the content was meant to belong to the table, such as a note about the data, it is now disconnected from it.</p>
+<p>In this example, the browser places the text and paragraph before the table in the DOM. This changes both the visual order and the reading order compared with the original HTML.</p>
+
+<p>If the content was intended to explain specific data in the table, this change in order may make the relationship less clear to users.</p>
+
+<p>Place content that belongs in a table cell inside a <code>td</code> or <code>th</code> element. Place general notes about the table outside the table, in an appropriate location.</p>
 
 
 <!-- section -->
@@ -87,7 +93,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

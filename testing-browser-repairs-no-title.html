@@ -19,20 +19,20 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Missing title</h1>
 
-<p>This page has no <code>title</code>. Nothing is added to the DOM. Instead, each browser makes up its own label for the tab.</p>
+<p>This page has no <code>title</code> element. The browser does not add one to the DOM. Instead, it provides a default label for the browser tab.</p>
 
 <p>When we opened a local copy of a page with no title, Chrome showed the file name, Firefox showed the full file path, and Safari showed "(no title)".</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser provides a default label for the tab, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
 <p><code>document.title</code> returns: <output data-title>Needs JavaScript to show the result.</output></p>
@@ -53,12 +53,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-document>Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> A <code>title</code> is required in almost every case.</p>
+  <p><strong>Invalid:</strong> A <code>title</code> element is required in most HTML documents.</p>
 </div>
 
 
@@ -67,7 +67,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one matters. The title is the first thing a screen reader announces when a page loads, and it is how people tell tabs, bookmarks and history entries apart. Without one, users get a file name, a full path or "(no title)", depending on the browser.</p>
+<p>Screen readers typically announce the page title when a page loads. Page titles also help users distinguish between browser tabs, bookmarks and history entries.</p>
+
+<p>Without a meaningful title, users may find it difficult to identify the page.</p>
+
+<p>Provide a descriptive <code>title</code> element that identifies the topic or purpose of the page.</p>
 
 
 <!-- section -->
@@ -80,7 +84,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

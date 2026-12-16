@@ -17,16 +17,16 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Missing head and body tags</h1>
 
-<p>This page has no <code>head</code> or <code>body</code> tags. The parser creates both elements anyway, and works out which content belongs in each.</p>
+<p>This page has no <code>head</code> or <code>body</code> tags. During parsing, the browser automatically creates both elements and places the content inside the appropriate element.</p>
 
-<p>The <code>html</code> start tag is optional too, but this page keeps it. Without it, there would be nowhere to put <code>lang="en"</code>.</p>
+<p>The <code>html</code> start tag can also be omitted under certain conditions. This page includes it to specify the language of the document using <code>lang="en"</code>.</p>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
 <details open>
@@ -46,12 +46,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-document>Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-good">
-  <p><strong>Acceptable:</strong> Valid HTML. The <code>head</code> and <code>body</code> tags are <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">optional</a>, but the elements are always there.</p>
+  <p><strong>Acceptable:</strong> Valid HTML. The <code>head</code> and <code>body</code> tags are <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">optional</a> in this example. Both elements are present in the resulting DOM.</p>
 </div>
 
 
@@ -60,7 +60,9 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Not much. The <code>head</code> and <code>body</code> elements are always created. Just keep the <code>html</code> start tag if you want to set <code>lang</code>, and you should.</p>
+<p>Omitting the <code>head</code> and <code>body</code> tags in this example does not affect accessibility. The browser creates both elements in the DOM.</p>
+<p>Including these tags can make the document structure clearer for developers.</p>
+<p>Include the <code>html</code> start tag with a <code>lang</code> attribute so assistive technologies can identify the language of the page.</p>
 
 
 <!-- section -->
@@ -72,7 +74,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

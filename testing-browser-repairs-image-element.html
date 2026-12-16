@@ -20,14 +20,14 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>The image element</h1>
 
-<p>There is no <code>image</code> element in HTML. The parser <a href="https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody">renames it</a> to <code>img</code>. This is a leftover from very old browsers.</p>
+<p>HTML does not define an <code>image</code> element. During parsing, the browser <a href="https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody">treats the <code>image</code> start tag as an <code>img</code> start tag</a> for compatibility with older web content.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser creates an <code>img</code> element in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -40,12 +40,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> Use <code>img</code>.</p>
+  <p><strong>Invalid:</strong> The <code>image</code> start tag is not valid HTML. Use <code>img</code> instead.</p>
 </div>
 
 
@@ -54,7 +54,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>In browsers, not much, as it works like an <code>img</code>. But tools that read the source rather than the DOM may not recognise it as an image, so checks such as missing alt text may skip it.</p>
+<p>As the browser creates an <code>img</code> element in the DOM, users are unlikely to experience problems as a direct result of this error.</p>
+
+<p>However, tools that check the original HTML rather than the resulting DOM may not recognise the <code>image</code> tag. For example, they may not detect missing alternative text.</p>
+
+<p>Use the <code>img</code> element to ensure your HTML is valid.</p>
 
 
 <!-- section -->
@@ -67,7 +71,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

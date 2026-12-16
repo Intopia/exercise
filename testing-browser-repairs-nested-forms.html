@@ -20,14 +20,14 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Nested forms</h1>
 
-<p>A form is placed inside another form. The parser ignores the inner <code>form</code> start tag completely, so the input belongs to the outer form.</p>
+<p>A <code>form</code> element is placed inside another <code>form</code> element. During parsing, the browser ignores the inner form start tag, so the input belongs to the outer form. The first form end tag closes the outer form.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser ignores the inner form start tag, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="example" id="example">
@@ -48,7 +48,7 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
@@ -62,7 +62,8 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>This one matters. The inner form's attributes, such as <code>action</code> and <code>method</code>, are thrown away. The data is sent wherever the outer form sends it.</p>
+<p>The attributes of the inner form, such as <code>action</code> and <code>method</code>, are ignored. As a result, form data may be submitted to an unintended destination or using an unintended method.</p>
+<p>Use separate <code>form</code> elements rather than nesting one form inside another.</p>
 
 
 <!-- section -->
@@ -75,7 +76,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

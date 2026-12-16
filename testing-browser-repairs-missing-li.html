@@ -20,11 +20,11 @@
   </picture>
 </a>
 
-<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 <h1>Missing list item end tags</h1>
 
-<p>None of the <code>li</code> elements are closed. Each new <code>li</code> closes the one before it.</p>
+<p>The <code>li</code> end tags are omitted. During parsing, the browser automatically closes each list item when it encounters the next <code>li</code> start tag or the end of the list.</p>
 
 <div class="example" id="example">
 <ul>
@@ -44,12 +44,12 @@
 </details>
 
 <details open>
-<summary>What the browser built</summary>
+<summary>Resulting DOM</summary>
 <pre><code data-dom-live="example">Needs JavaScript to show the result.</code></pre>
 </details>
 
 <div class="status status-good">
-  <p><strong>Acceptable:</strong> Valid HTML. The <code>li</code> end tag is <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">optional</a>.</p>
+  <p><strong>Acceptable:</strong> Valid HTML. The <code>li</code> end tag is <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags">optional</a> when the list item is immediately followed by another <code>li</code> element or there is no more content in its parent element.</p>
 </div>
 
 
@@ -58,7 +58,7 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Not at all. This is valid HTML, and the result is exactly what you would expect.</p>
+<p>Omitting the <code>li</code> end tags in this example does not affect the resulting list structure or its accessibility. Including the end tags is also valid and can make the HTML easier to read.</p>
 
 
 <!-- section -->
@@ -71,7 +71,7 @@
 </ul>
 </nav>
 
-<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to markup that browsers repair</a></p>
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing-browser-repairs.html">Back to how browsers handle missing and invalid HTML</a></p>
 
 </main>
 

@@ -24,18 +24,20 @@
 
 <h1>Content after the html end tag</h1>
 
-<p>This page has a paragraph after the <code>&lt;/html&gt;</code> end tag. The parser moves it back inside the <code>body</code>, at the end. It appears at the very bottom of this page.</p>
+<p>This page includes a paragraph after the <code>&lt;/html&gt;</code> end tag. During parsing, the paragraph is added to the end of the <code>body</code> element in the DOM. You can see this paragraph at the bottom of the page.</p>
 
 <div class="note">
-  <p>Your browser copes with this markup, but it is still invalid. The validator checks the markup as written, not the repaired DOM. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
+  <p>Although the browser automatically places the paragraph inside the <code>body</code> element in the DOM, the original HTML is still invalid. See <a href="testing-browser-repairs.html#why-errors">why the validator still reports errors</a>.</p>
 </div>
 
 <div class="note note-warning">
-  <p>This page breaks the standard page template on purpose. The whole page is the example, so open DevTools to inspect it.</p>
+  <p>This example uses the entire page rather than an isolated section. You can inspect the document structure using your browser's developer tools.</p>
 </div>
 
 <div class="note note-warning">
-  <p>The Nu HTML Checker reports a fatal error on this page. A fatal error means the checker cannot safely carry on after this kind of problem, so it stops checking at that point and ignores the rest of the page. Any other errors further down would not be reported. Browsers do not stop. They follow the repair rules in the spec, as shown on this page.</p>
+  <p>The Nu HTML Checker reports a fatal error on this page. When the validator encounters a fatal error, it may stop checking the document. This means additional errors may not be reported.</p>
+
+  <p>However, browsers continue to parse the HTML according to the parsing rules defined in the HTML specification.</p>
 </div>
 
 <details open>
@@ -58,7 +60,7 @@
 </details>
 
 <div class="status status-invalid">
-  <p><strong>Invalid:</strong> Nothing except comments and white space is allowed after the <code>html</code> element.</p>
+  <p><strong>Invalid:</strong> Only comments and whitespace are permitted after the <code>&lt;/html&gt;</code> end tag.</p>
 </div>
 
 
@@ -67,7 +69,11 @@
 
 <h2 id="why-care">Why should I care?</h2>
 
-<p>Usually not much. The content still shows up, but at the very end of the page and outside any landmark, which may not be where you meant it to go.</p>
+<p>Although the browser displays the paragraph, it is placed at the end of the <code>body</code> element, outside the main content landmark in this example.</p>
+
+<p>Screen reader users who navigate using landmarks may overlook this content.</p>
+
+<p>Make sure all page content is placed inside the <code>body</code> element and within an appropriate landmark where possible.</p>
 
 
 <!-- section -->
