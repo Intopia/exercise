@@ -63,8 +63,8 @@ h3 {
 <ul>
   <li><a href="#example-1-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
   <li><a href="#example-1-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-2">Example 2.2: <code>aria-invalid</code> on each checkbox</a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each checkbox</a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-2-2">Example 2.2: <code>aria-invalid</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
 </ul>
 
 
@@ -121,7 +121,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 <!-- sub-section -->
@@ -170,7 +170,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> The <code>group</code> role does not support <code>aria-invalid</code>.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 
@@ -183,9 +183,9 @@ h3 {
 
 <!-- sub-section -->
 
-<h3 id="example-2-1">Example 2.1: <code>aria-invalid</code> on one checkbox only</h3>
+<h3 id="example-2-1">Example 2.1: <code>aria-invalid</code> on each checkbox</h3>
 
-<p>Only the first checkbox has <code>aria-invalid="true"</code>.</p>
+<p>Every checkbox has <code>aria-invalid="true"</code>.</p>
 
 <form action="#" class="example">
   <fieldset>
@@ -196,11 +196,11 @@ h3 {
       <label for="c3-dog">Dog</label>
     </div>
     <div>
-      <input type="checkbox" id="c3-cat" name="c3" value="cat">
+      <input type="checkbox" id="c3-cat" name="c3" value="cat" aria-invalid="true">
       <label for="c3-cat">Cat</label>
     </div>
     <div>
-      <input type="checkbox" id="c3-rabbit" name="c3" value="rabbit">
+      <input type="checkbox" id="c3-rabbit" name="c3" value="rabbit" aria-invalid="true">
       <label for="c3-rabbit">Rabbit</label>
     </div>
   </fieldset>
@@ -216,25 +216,25 @@ h3 {
     &lt;label for="c3-dog"&gt;Dog&lt;/label&gt;
   &lt;/div&gt;
   &lt;div&gt;
-    &lt;input type="checkbox" id="c3-cat" name="c3" value="cat"&gt;
+    &lt;input type="checkbox" id="c3-cat" name="c3" value="cat" <span class="highlight">aria-invalid="true"</span>&gt;
     &lt;label for="c3-cat"&gt;Cat&lt;/label&gt;
   &lt;/div&gt;
   &lt;div&gt;
-    &lt;input type="checkbox" id="c3-rabbit" name="c3" value="rabbit"&gt;
+    &lt;input type="checkbox" id="c3-rabbit" name="c3" value="rabbit" <span class="highlight">aria-invalid="true"</span>&gt;
     &lt;label for="c3-rabbit"&gt;Rabbit&lt;/label&gt;
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Only that checkbox is marked invalid, so users may think only that checkbox is in error, when the error is about the group.</p>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>checkbox</code>, so each checkbox exposes an invalid state.</p>
 </div>
 
 <!-- sub-section -->
 
-<h3 id="example-2-2">Example 2.2: <code>aria-invalid</code> on each checkbox</h3>
+<h3 id="example-2-2">Example 2.2: <code>aria-invalid</code> on one checkbox only</h3>
 
-<p>Every checkbox has <code>aria-invalid="true"</code>.</p>
+<p>Only the first checkbox has <code>aria-invalid="true"</code>.</p>
 
 <form action="#" class="example">
   <fieldset>
@@ -245,11 +245,11 @@ h3 {
       <label for="c4-dog">Dog</label>
     </div>
     <div>
-      <input type="checkbox" id="c4-cat" name="c4" value="cat" aria-invalid="true">
+      <input type="checkbox" id="c4-cat" name="c4" value="cat">
       <label for="c4-cat">Cat</label>
     </div>
     <div>
-      <input type="checkbox" id="c4-rabbit" name="c4" value="rabbit" aria-invalid="true">
+      <input type="checkbox" id="c4-rabbit" name="c4" value="rabbit">
       <label for="c4-rabbit">Rabbit</label>
     </div>
   </fieldset>
@@ -265,18 +265,18 @@ h3 {
     &lt;label for="c4-dog"&gt;Dog&lt;/label&gt;
   &lt;/div&gt;
   &lt;div&gt;
-    &lt;input type="checkbox" id="c4-cat" name="c4" value="cat" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;input type="checkbox" id="c4-cat" name="c4" value="cat"&gt;
     &lt;label for="c4-cat"&gt;Cat&lt;/label&gt;
   &lt;/div&gt;
   &lt;div&gt;
-    &lt;input type="checkbox" id="c4-rabbit" name="c4" value="rabbit" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;input type="checkbox" id="c4-rabbit" name="c4" value="rabbit"&gt;
     &lt;label for="c4-rabbit"&gt;Rabbit&lt;/label&gt;
   &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
 </details>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>checkbox</code>, so each checkbox exposes an invalid state.</p>
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Only that checkbox is marked invalid, so users may think only that checkbox is in error, when the error is about the group.</p>
 </div>
 
 
