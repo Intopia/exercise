@@ -86,6 +86,10 @@
 
 <p>When a group contains an error, you may need to use both techniques.</p>
 
+<h3>Checkboxes and radio buttons differ for <code>aria-invalid</code></h3>
+
+<p>On most topics, the recommended technique is the same for checkboxes and radio buttons. <code>aria-invalid</code> is the exception, because the <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">ARIA 1.2 definition</a> lists it for <code>checkbox</code> and <code>radiogroup</code>, but not for <code>radio</code>. There is no checkbox group role, so it goes on each checkbox. For radio buttons it goes on the <code>radiogroup</code>.</p>
+
 <h3>Elements and roles</h3>
 
 <p>Every page tests the same two group structures: a <code>fieldset</code> with a <code>legend</code>, and a <code>div</code> with <code>role="group"</code>. The radio button pages also test a <code>div</code> with <code>role="radiogroup"</code>.</p>
