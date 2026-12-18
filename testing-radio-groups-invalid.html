@@ -61,130 +61,24 @@ h3 {
 <h2>Examples</h2>
 
 <ul>
-  <li><a href="#example-1-1">Example 1.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-1-2">Example 1.2: <code>aria-invalid</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-2">Example 2.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-3">Example 2.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-2-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-1-1">Example 2.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-1-2">Example 2.2: <code>aria-invalid</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
 </ul>
 
 
 <!-- section -->
 
 
-<h2>1. <code>aria-invalid</code> on the radios</h2>
-
-<p><code>aria-invalid</code> on the radios themselves.</p>
-
-<!-- sub-section -->
-
-<h3 id="example-1-1">Example 1.1: <code>aria-invalid</code> on each radio</h3>
-
-<p>Every radio has <code>aria-invalid="true"</code>.</p>
-
-<form action="#" class="example">
-  <fieldset>
-    <legend>Which is your favourite pet?</legend>
-    <p class="error">Error: Choose one pet.</p>
-    <div>
-      <input type="radio" id="r1-dog" name="r1" value="dog" aria-invalid="true">
-      <label for="r1-dog">Dog</label>
-    </div>
-    <div>
-      <input type="radio" id="r1-cat" name="r1" value="cat" aria-invalid="true">
-      <label for="r1-cat">Cat</label>
-    </div>
-    <div>
-      <input type="radio" id="r1-rabbit" name="r1" value="rabbit" aria-invalid="true">
-      <label for="r1-rabbit">Rabbit</label>
-    </div>
-  </fieldset>
-</form>
-
-<details>
-  <summary>HTML markup</summary>
-<pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;
-  &lt;p class="error"&gt;Error: Choose one pet.&lt;/p&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r1-dog" name="r1" value="dog" <span class="highlight">aria-invalid="true"</span>&gt;
-    &lt;label for="r1-dog"&gt;Dog&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r1-cat" name="r1" value="cat" <span class="highlight">aria-invalid="true"</span>&gt;
-    &lt;label for="r1-cat"&gt;Cat&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r1-rabbit" name="r1" value="rabbit" <span class="highlight">aria-invalid="true"</span>&gt;
-    &lt;label for="r1-rabbit"&gt;Rabbit&lt;/label&gt;
-  &lt;/div&gt;
-&lt;/fieldset&gt;</code></pre>
-</details>
-
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is deprecated as a global attribute in ARIA 1.2 and is not supported on the <code>radio</code> role. Every radio is marked invalid.</p>
-</div>
-
-<!-- sub-section -->
-
-<h3 id="example-1-2">Example 1.2: <code>aria-invalid</code> on one radio only</h3>
-
-<p>Only the first radio has <code>aria-invalid="true"</code>.</p>
-
-<form action="#" class="example">
-  <fieldset>
-    <legend>Which is your favourite pet?</legend>
-    <p class="error">Error: Choose one pet.</p>
-    <div>
-      <input type="radio" id="r2-dog" name="r2" value="dog" aria-invalid="true">
-      <label for="r2-dog">Dog</label>
-    </div>
-    <div>
-      <input type="radio" id="r2-cat" name="r2" value="cat">
-      <label for="r2-cat">Cat</label>
-    </div>
-    <div>
-      <input type="radio" id="r2-rabbit" name="r2" value="rabbit">
-      <label for="r2-rabbit">Rabbit</label>
-    </div>
-  </fieldset>
-</form>
-
-<details>
-  <summary>HTML markup</summary>
-<pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;
-  &lt;p class="error"&gt;Error: Choose one pet.&lt;/p&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r2-dog" name="r2" value="dog" <span class="highlight">aria-invalid="true"</span>&gt;
-    &lt;label for="r2-dog"&gt;Dog&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r2-cat" name="r2" value="cat"&gt;
-    &lt;label for="r2-cat"&gt;Cat&lt;/label&gt;
-  &lt;/div&gt;
-  &lt;div&gt;
-    &lt;input type="radio" id="r2-rabbit" name="r2" value="rabbit"&gt;
-    &lt;label for="r2-rabbit"&gt;Rabbit&lt;/label&gt;
-  &lt;/div&gt;
-&lt;/fieldset&gt;</code></pre>
-</details>
-
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is not supported on the <code>radio</code> role. Only that radio is marked invalid, so users may think only that radio is in error.</p>
-</div>
-
-
-<!-- section -->
-
-
-<h2 id="recommended">2. <code>aria-invalid</code> on the group</h2>
+<h2 id="recommended">1. <code>aria-invalid</code> on the group</h2>
 
 <p><code>aria-invalid</code> marks the group as being in error. It is supported on <code>radiogroup</code>, not on the <code>group</code> role.</p>
 
 <!-- sub-section -->
 
-<h3 id="example-2-1">Example 2.1: <code>fieldset</code></h3>
+<h3 id="example-2-1">Example 1.1: <code>fieldset</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -233,7 +127,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3 id="example-2-2">Example 2.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-2-2">Example 1.2: <code>div</code> with <code>role="group"</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -282,7 +176,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3 id="example-2-3">Example 2.3: <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-2-3">Example 1.3: <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -328,6 +222,123 @@ h3 {
 <div class="status status-good">
   <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>radiogroup</code>, so the group exposes an invalid state.</p>
 </div>
+
+
+<!-- section -->
+
+
+<h2>2. <code>aria-invalid</code> on the radios</h2>
+
+<p><code>aria-invalid</code> on the radios themselves.</p>
+
+<!-- sub-section -->
+
+<h3 id="example-1-1">Example 2.1: <code>aria-invalid</code> on each radio</h3>
+
+<p>Every radio has <code>aria-invalid="true"</code>.</p>
+
+<form action="#" class="example">
+  <fieldset>
+    <legend>Which is your favourite pet?</legend>
+    <p class="error">Error: Choose one pet.</p>
+    <div>
+      <input type="radio" id="r1-dog" name="r1" value="dog" aria-invalid="true">
+      <label for="r1-dog">Dog</label>
+    </div>
+    <div>
+      <input type="radio" id="r1-cat" name="r1" value="cat" aria-invalid="true">
+      <label for="r1-cat">Cat</label>
+    </div>
+    <div>
+      <input type="radio" id="r1-rabbit" name="r1" value="rabbit" aria-invalid="true">
+      <label for="r1-rabbit">Rabbit</label>
+    </div>
+  </fieldset>
+</form>
+
+<details>
+  <summary>HTML markup</summary>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;
+  &lt;p class="error"&gt;Error: Choose one pet.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r1-dog" name="r1" value="dog" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;label for="r1-dog"&gt;Dog&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r1-cat" name="r1" value="cat" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;label for="r1-cat"&gt;Cat&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r1-rabbit" name="r1" value="rabbit" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;label for="r1-rabbit"&gt;Rabbit&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is deprecated as a global attribute in ARIA 1.2 and is not supported on the <code>radio</code> role. Every radio is marked invalid.</p>
+</div>
+
+<!-- sub-section -->
+
+<h3 id="example-1-2">Example 2.2: <code>aria-invalid</code> on one radio only</h3>
+
+<p>Only the first radio has <code>aria-invalid="true"</code>.</p>
+
+<form action="#" class="example">
+  <fieldset>
+    <legend>Which is your favourite pet?</legend>
+    <p class="error">Error: Choose one pet.</p>
+    <div>
+      <input type="radio" id="r2-dog" name="r2" value="dog" aria-invalid="true">
+      <label for="r2-dog">Dog</label>
+    </div>
+    <div>
+      <input type="radio" id="r2-cat" name="r2" value="cat">
+      <label for="r2-cat">Cat</label>
+    </div>
+    <div>
+      <input type="radio" id="r2-rabbit" name="r2" value="rabbit">
+      <label for="r2-rabbit">Rabbit</label>
+    </div>
+  </fieldset>
+</form>
+
+<details>
+  <summary>HTML markup</summary>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;
+  &lt;p class="error"&gt;Error: Choose one pet.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r2-dog" name="r2" value="dog" <span class="highlight">aria-invalid="true"</span>&gt;
+    &lt;label for="r2-dog"&gt;Dog&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r2-cat" name="r2" value="cat"&gt;
+    &lt;label for="r2-cat"&gt;Cat&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r2-rabbit" name="r2" value="rabbit"&gt;
+    &lt;label for="r2-rabbit"&gt;Rabbit&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</details>
+
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is not supported on the <code>radio</code> role. Only that radio is marked invalid, so users may think only that radio is in error.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
