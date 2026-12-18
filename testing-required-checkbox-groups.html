@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing required on checkbox groups</title>
+  <title>Testing required on checkbox groups - Intopia</title>
+  <meta name="description" content="Explore 13 examples of how to indicate required checkbox groups, including HTML and ARIA limitations, poor practices and recommended accessible techniques.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -19,10 +20,6 @@ h3 {
   margin: 3rem 0 1rem;
 }
 
-.example {
-  margin: 1em 0;
-}
-
 .example h4 {
   margin: 0 0 1rem;
   color: inherit;
@@ -35,6 +32,7 @@ h3 {
 .error {
   color: var(--colour-error);
 }
+
   </style>
 </head>
 <body>
@@ -53,21 +51,27 @@ h3 {
 
 <p>There is no valid native HTML or ARIA way to mark a checkbox group as <q>at least one required</q>. The examples below show what each technique does and does not do.</p>
 
-<div class="status status-good">
-  <p><strong>Simplest approach:</strong> for any group of checkboxes or radios, add the requirement to the <a href="#recommended-name">group's name</a>, or add it as a <a href="#recommended-hint">hint</a>.</p>
-</div>
 
-<p>Every example has a coloured box below it showing how to read it:</p>
+<!-- section -->
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> not allowed by the HTML or ARIA specifications.</p>
-</div>
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
-</div>
-<div class="status status-good">
-  <p><strong>Recommended:</strong> the approach to use.</p>
-</div>
+
+<h2>Examples</h2>
+
+<ul>
+  <li><a href="#example-1-1">Example 1.1: Text outside the group</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-1">Example 2.1: <code>aria-required</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-2-2">Example 2.2: <code>aria-required</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-3-1">Example 3.1: <code>required</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-3-2">Example 3.2: <code>required</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-4-1">Example 4.1: <code>aria-required</code> on each checkbox</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-4-2">Example 4.2: <code>aria-required</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-4-3">Example 4.3: <code>required</code> on each checkbox</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-4-4">Example 4.4: <code>required</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-5-1">Example 5.1: As text in the <code>legend</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-5-2">Example 5.2: As text associated with the <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-6-1">Example 6.1: As a hint associated with the <code>fieldset</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-6-2">Example 6.2: As a hint associated with the <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+</ul>
 
 
 <!-- section -->
@@ -79,7 +83,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 1.1: Text outside the group</h3>
+<h3 id="example-1-1">Example 1.1: Text outside the group</h3>
 
 <p>A paragraph before the <code>fieldset</code> gives the requirement.</p>
 
@@ -136,7 +140,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.1: On the <code>fieldset</code></h3>
+<h3 id="example-2-1">Example 2.1: <code>aria-required</code> on the <code>fieldset</code></h3>
 
 <p><code>aria-required="true"</code> is added to the <code>fieldset</code>.</p>
 
@@ -183,13 +187,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.2: On the <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-2-2">Example 2.2: <code>aria-required</code> on the <code>div</code> with <code>role="group"</code></h3>
 
 <p><code>aria-required="true"</code> is added to the <code>div</code> with <code>role="group"</code>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c9-label" aria-required="true">
-    <p id="c9-label">Which pets do you have?</p>
+    <h4 id="c9-label">Which pets do you have?</h4>
     <div>
       <input type="checkbox" id="c9-dog" name="c9" value="dog">
       <label for="c9-dog">Dog</label>
@@ -208,7 +212,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c9-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;p id="c9-label"&gt;Which pets do you have?&lt;/p&gt;
+  &lt;h4 id="c9-label"&gt;Which pets do you have?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c9-dog" name="c9" value="dog"&gt;
     &lt;label for="c9-dog"&gt;Dog&lt;/label&gt;
@@ -238,7 +242,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.1: On the <code>fieldset</code></h3>
+<h3 id="example-3-1">Example 3.1: <code>required</code> on the <code>fieldset</code></h3>
 
 <p>The <code>required</code> attribute is added to the <code>fieldset</code>.</p>
 
@@ -285,13 +289,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.2: On the <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-3-2">Example 3.2: <code>required</code> on the <code>div</code> with <code>role="group"</code></h3>
 
 <p>The <code>required</code> attribute is added to the <code>div</code> with <code>role="group"</code>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c11-label" required>
-    <p id="c11-label">Which pets do you have?</p>
+    <h4 id="c11-label">Which pets do you have?</h4>
     <div>
       <input type="checkbox" id="c11-dog" name="c11" value="dog">
       <label for="c11-dog">Dog</label>
@@ -310,7 +314,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c11-label" <span class="highlight">required</span>&gt;
-  &lt;p id="c11-label"&gt;Which pets do you have?&lt;/p&gt;
+  &lt;h4 id="c11-label"&gt;Which pets do you have?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c11-dog" name="c11" value="dog"&gt;
     &lt;label for="c11-dog"&gt;Dog&lt;/label&gt;
@@ -330,10 +334,6 @@ h3 {
   <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
 </div>
 
-<div class="status status-invalid">
-  <p><strong>None of these options is valid.</strong></p>
-</div>
-
 
 <!-- section -->
 
@@ -344,7 +344,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.1: <code>aria-required</code> on each checkbox</h3>
+<h3 id="example-4-1">Example 4.1: <code>aria-required</code> on each checkbox</h3>
 
 <p>Every checkbox has <code>aria-required="true"</code>.</p>
 
@@ -391,7 +391,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.2: <code>aria-required</code> on one checkbox only</h3>
+<h3 id="example-4-2">Example 4.2: <code>aria-required</code> on one checkbox only</h3>
 
 <p>Only the first checkbox has <code>aria-required="true"</code>.</p>
 
@@ -438,7 +438,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.3: <code>required</code> on each checkbox</h3>
+<h3 id="example-4-3">Example 4.3: <code>required</code> on each checkbox</h3>
 
 <p>Every checkbox has <code>required</code>.</p>
 
@@ -485,7 +485,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.4: <code>required</code> on one checkbox only</h3>
+<h3 id="example-4-4">Example 4.4: <code>required</code> on one checkbox only</h3>
 
 <p>Only the first checkbox has <code>required</code>.</p>
 
@@ -530,10 +530,6 @@ h3 {
   <p><strong>Poor practice:</strong> Native validation only forces that one checkbox to be ticked. It does not make the group require at least one.</p>
 </div>
 
-<div class="status status-poor">
-  <p><strong>None of these options is good practice.</strong></p>
-</div>
-
 
 <!-- section -->
 
@@ -544,7 +540,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 5.1: <code>fieldset</code></h3>
+<h3 id="example-5-1">Example 5.1: As text in the <code>legend</code></h3>
 
 <p>The legend includes <q>(required)</q>.</p>
 
@@ -591,13 +587,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 5.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-5-2">Example 5.2: As text associated with the <code>role="group"</code></h3>
 
 <p>The labelling element includes <q>(required)</q>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c4-label">
-    <p id="c4-label">Which pets do you have? (required)</p>
+    <h4 id="c4-label">Which pets do you have? (required)</h4>
     <div>
       <input type="checkbox" id="c4-dog" name="c4" value="dog">
       <label for="c4-dog">Dog</label>
@@ -616,7 +612,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c4-label"&gt;
-  &lt;p id="c4-label"&gt;Which pets do you have? <span class="highlight">(required)</span>&lt;/p&gt;
+  &lt;h4 id="c4-label"&gt;Which pets do you have? <span class="highlight">(required)</span>&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c4-dog" name="c4" value="dog"&gt;
     &lt;label for="c4-dog"&gt;Dog&lt;/label&gt;
@@ -646,7 +642,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 6.1: <code>fieldset</code></h3>
+<h3 id="example-6-1">Example 6.1: As a hint associated with the <code>fieldset</code></h3>
 
 <p>A hint paragraph inside the group is linked to it with <code>aria-describedby</code>.</p>
 
@@ -695,7 +691,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 6.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-6-2">Example 6.2: As a hint associated with the <code>role="group"</code></h3>
 
 <p>A hint paragraph inside the group is linked to it with <code>aria-describedby</code>.</p>
 

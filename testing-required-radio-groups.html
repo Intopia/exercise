@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Testing required on radio groups</title>
+  <title>Testing required on radio groups - Intopia</title>
+  <meta name="description" content="Explore 17 examples of how to indicate required radio groups, including HTML and ARIA support, poor practices and recommended accessible techniques.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -53,24 +54,31 @@ h3 {
 
 <p>A group of radio buttons can be a <code>fieldset</code>, a <code>div</code> with <code>role="group"</code>, or a <code>div</code> with <code>role="radiogroup"</code>. Only <code>radiogroup</code> supports <code>aria-required</code>. The examples below show what each technique does and does not do.</p>
 
-<div class="status status-good">
-  <p><strong>Simplest approach:</strong> for any group of checkboxes or radios, add the requirement to the <a href="#recommended-name">group's name</a>, or add it as a <a href="#recommended-hint">hint</a>.</p>
-</div>
 
-<p>Every example has a coloured box below it showing how to read it:</p>
+<!-- section -->
 
-<div class="status status-invalid">
-  <p><strong>Invalid:</strong> not allowed by the HTML or ARIA specifications.</p>
-</div>
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> allowed, but not recommended.</p>
-</div>
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> allowed, and does part of the job. The box says what it does and does not give you.</p>
-</div>
-<div class="status status-good">
-  <p><strong>Recommended:</strong> the approach to use.</p>
-</div>
+
+<h2>Examples</h2>
+
+<ul>
+  <li><a href="#example-1-1">Example 1.1: Text outside the group</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-1">Example 2.1: <code>aria-required</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-2-2">Example 2.2: <code>aria-required</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-2-3">Example 2.3: <code>aria-required</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Acceptable</span></li>
+  <li><a href="#example-3-1">Example 3.1: <code>required</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-3-2">Example 3.2: <code>required</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-3-3">Example 3.3: <code>required</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-4-1">Example 4.1: <code>aria-required</code> on each radio</a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-4-2">Example 4.2: <code>aria-required</code> on one radio only</a> <span class="inline-status inline-status-invalid">Invalid</span></li>
+  <li><a href="#example-4-3">Example 4.3: <code>required</code> on every radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-4-4">Example 4.4: <code>required</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-5-1">Example 5.1: As text in the <code>legend</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-5-2">Example 5.2: As text associated with the <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-5-3">Example 5.3: As text associated with the <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-6-1">Example 6.1: As a hint associated with the <code>fieldset</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-6-2">Example 6.2: As a hint associated with the <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-6-3">Example 6.3: As a hint associated with the <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+</ul>
 
 
 <!-- section -->
@@ -82,7 +90,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 1.1: Text outside the group</h3>
+<h3 id="example-1-1">Example 1.1: Text outside the group</h3>
 
 <p>A paragraph before the <code>fieldset</code> gives the requirement.</p>
 
@@ -139,7 +147,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.1: On the <code>fieldset</code></h3>
+<h3 id="example-2-1">Example 2.1: On the <code>fieldset</code></h3>
 
 <p><code>aria-required="true"</code> is added to the <code>fieldset</code>.</p>
 
@@ -186,13 +194,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.2: On the <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-2-2">Example 2.2: On the <code>div</code> with <code>role="group"</code></h3>
 
 <p><code>aria-required="true"</code> is added to the <code>div</code> with <code>role="group"</code>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r12-label" aria-required="true">
-    <p id="r12-label">Which is your favourite pet?</p>
+    <h4 id="r12-label">Which is your favourite pet?</h4>
     <div>
       <input type="radio" id="r12-dog" name="r12" value="dog">
       <label for="r12-dog">Dog</label>
@@ -211,7 +219,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r12-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;p id="r12-label"&gt;Which is your favourite pet?&lt;/p&gt;
+  &lt;h4 id="r12-label"&gt;Which is your favourite pet?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r12-dog" name="r12" value="dog"&gt;
     &lt;label for="r12-dog"&gt;Dog&lt;/label&gt;
@@ -233,13 +241,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-2-3">Example 2.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p><code>aria-required="true"</code> is added to the <code>div</code> with <code>role="radiogroup"</code>.</p>
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r13-label" aria-required="true">
-    <p id="r13-label">Which is your favourite pet?</p>
+    <h4 id="r13-label">Which is your favourite pet?</h4>
     <div>
       <input type="radio" id="r13-dog" name="r13" value="dog">
       <label for="r13-dog">Dog</label>
@@ -258,7 +266,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r13-label" <span class="highlight">aria-required="true"</span>&gt;
-  &lt;p id="r13-label"&gt;Which is your favourite pet?&lt;/p&gt;
+  &lt;h4 id="r13-label"&gt;Which is your favourite pet?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r13-dog" name="r13" value="dog"&gt;
     &lt;label for="r13-dog"&gt;Dog&lt;/label&gt;
@@ -288,7 +296,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.1: On the <code>fieldset</code></h3>
+<h3 id="example-3-1">Example 3.1: On the <code>fieldset</code></h3>
 
 <p>The <code>required</code> attribute is added to the <code>fieldset</code>.</p>
 
@@ -335,13 +343,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.2: On the <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-3-2">Example 3.2: On the <code>div</code> with <code>role="group"</code></h3>
 
 <p>The <code>required</code> attribute is added to the <code>div</code> with <code>role="group"</code>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r15-label" required>
-    <p id="r15-label">Which is your favourite pet?</p>
+    <h4 id="r15-label">Which is your favourite pet?</h4>
     <div>
       <input type="radio" id="r15-dog" name="r15" value="dog">
       <label for="r15-dog">Dog</label>
@@ -360,7 +368,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r15-label" <span class="highlight">required</span>&gt;
-  &lt;p id="r15-label"&gt;Which is your favourite pet?&lt;/p&gt;
+  &lt;h4 id="r15-label"&gt;Which is your favourite pet?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r15-dog" name="r15" value="dog"&gt;
     &lt;label for="r15-dog"&gt;Dog&lt;/label&gt;
@@ -382,13 +390,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-3-3">Example 3.3: On the <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p>The <code>required</code> attribute is added to the <code>div</code> with <code>role="radiogroup"</code>.</p>
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r16-label" required>
-    <p id="r16-label">Which is your favourite pet?</p>
+    <h4 id="r16-label">Which is your favourite pet?</h4>
     <div>
       <input type="radio" id="r16-dog" name="r16" value="dog">
       <label for="r16-dog">Dog</label>
@@ -407,7 +415,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r16-label" <span class="highlight">required</span>&gt;
-  &lt;p id="r16-label"&gt;Which is your favourite pet?&lt;/p&gt;
+  &lt;h4 id="r16-label"&gt;Which is your favourite pet?&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r16-dog" name="r16" value="dog"&gt;
     &lt;label for="r16-dog"&gt;Dog&lt;/label&gt;
@@ -427,10 +435,6 @@ h3 {
   <p><strong>Invalid:</strong> <code>required</code> is only valid on <code>input</code>, <code>select</code> and <code>textarea</code>. A role does not add HTML attributes.</p>
 </div>
 
-<div class="status status-invalid">
-  <p><strong>None of these options is valid.</strong></p>
-</div>
-
 
 <!-- section -->
 
@@ -441,7 +445,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.1: <code>aria-required</code> on each radio</h3>
+<h3 id="example-4-1">Example 4.1: <code>aria-required</code> on each radio</h3>
 
 <p>Every radio has <code>aria-required="true"</code>.</p>
 
@@ -488,7 +492,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.2: <code>aria-required</code> on one radio only</h3>
+<h3 id="example-4-2">Example 4.2: <code>aria-required</code> on one radio only</h3>
 
 <p>Only the first radio has <code>aria-required="true"</code>.</p>
 
@@ -535,7 +539,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.3: <code>required</code> on every radio</h3>
+<h3 id="example-4-3">Example 4.3: <code>required</code> on every radio</h3>
 
 <p>Every radio has <code>required</code>.</p>
 
@@ -582,7 +586,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.4: <code>required</code> on one radio only</h3>
+<h3 id="example-4-4">Example 4.4: <code>required</code> on one radio only</h3>
 
 <p>Only the first radio has <code>required</code>.</p>
 
@@ -627,10 +631,6 @@ h3 {
   <p><strong>Poor practice:</strong> Native validation treats the whole named set as required, but the attribute is on one radio only, so users of assistive technology may take it to mean that one radio is required, not the group. It relies on the browser's built-in message, which you can't word or style, and which only appears on submit.</p>
 </div>
 
-<div class="status status-poor">
-  <p><strong>None of these options is good practice.</strong></p>
-</div>
-
 
 <!-- section -->
 
@@ -641,7 +641,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 5.1: <code>fieldset</code></h3>
+<h3 id="example-5-1">Example 5.1: <code>fieldset</code></h3>
 
 <p>The legend includes <q>(required)</q>.</p>
 
@@ -688,13 +688,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 5.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-5-2">Example 5.2: <code>div</code> with <code>role="group"</code></h3>
 
 <p>The labelling element includes <q>(required)</q>.</p>
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="r5-label">
-    <p id="r5-label">Which is your favourite pet? (required)</p>
+    <h4 id="r5-label">Which is your favourite pet? (required)</h4>
     <div>
       <input type="radio" id="r5-dog" name="r5" value="dog">
       <label for="r5-dog">Dog</label>
@@ -713,7 +713,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="r5-label"&gt;
-  &lt;p id="r5-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/p&gt;
+  &lt;h4 id="r5-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r5-dog" name="r5" value="dog"&gt;
     &lt;label for="r5-dog"&gt;Dog&lt;/label&gt;
@@ -735,13 +735,13 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 5.3: <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-5-3">Example 5.3: <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p>The labelling element includes <q>(required)</q>.</p>
 
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="r6-label">
-    <p id="r6-label">Which is your favourite pet? (required)</p>
+    <h4 id="r6-label">Which is your favourite pet? (required)</h4>
     <div>
       <input type="radio" id="r6-dog" name="r6" value="dog">
       <label for="r6-dog">Dog</label>
@@ -760,7 +760,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="radiogroup" aria-labelledby="r6-label"&gt;
-  &lt;p id="r6-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/p&gt;
+  &lt;h4 id="r6-label"&gt;Which is your favourite pet? <span class="highlight">(required)</span>&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="radio" id="r6-dog" name="r6" value="dog"&gt;
     &lt;label for="r6-dog"&gt;Dog&lt;/label&gt;
@@ -790,7 +790,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 6.1: <code>fieldset</code></h3>
+<h3 id="example-6-1">Example 6.1: <code>fieldset</code></h3>
 
 <p>A hint paragraph inside the group is linked to it with <code>aria-describedby</code>.</p>
 
@@ -839,7 +839,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 6.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-6-2">Example 6.2: <code>div</code> with <code>role="group"</code></h3>
 
 <p>A hint paragraph inside the group is linked to it with <code>aria-describedby</code>.</p>
 
@@ -888,7 +888,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 6.3: <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-6-3">Example 6.3: <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p>A hint paragraph inside the group is linked to it with <code>aria-describedby</code>.</p>
 

@@ -262,6 +262,12 @@
   <p><strong>Note:</strong> The blue tracker is a model of the browser’s Tab starting point, not a direct measurement. Compare its prediction with the actual focus location after pressing Tab.</p>
 </div>
 
+<div class="note">
+  <h3>Heads up when using DevTools</h3>
+
+  <p>Clicking anywhere in the page sets a new starting point for Tab. If you use the console to check document.activeElement, return to the page by closing DevTools (with its close button or a keyboard shortcut), not by clicking in the page. Otherwise your next Tab result will reflect your click, not the button you're testing.</p>
+</div>
+
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
 </main>

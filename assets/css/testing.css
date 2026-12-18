@@ -1068,10 +1068,26 @@ Note
 /* colours only */
 .note              { --box-bg: #e8f1fb; --box-border: #1565a8; }
 .note-warning      { --box-bg: #fff8d6; --box-border: #a67c00; }
-.status-invalid    { --box-bg: #fde7e9; --box-border: #b00020; }
-.status-poor       { --box-bg: #fff8d6; --box-border: #a67c00; }
-.status-good       { --box-bg: #e3f4e6; --box-border: #1b5e20; }
+.status-invalid,
+.inline-status-invalid { --box-bg: #fde7e9; --box-border: #b00020; }
+.status-poor,
+.inline-status-poor    { --box-bg: #fff8d6; --box-border: #a67c00; }
+.status-good,
+.inline-status-good    { --box-bg: #e3f4e6; --box-border: #1b5e20; }
 .status-control    { --box-bg: #eceff1; --box-border: #546e7a; }
+
+/* inline status badge, uses the same colours as the status boxes
+   so it follows them in dark mode */
+.inline-status {
+  display: inline-block;
+  margin: 0 0 0 .5em;
+  padding: .3em .5em;
+  border-radius: .3em;
+  background: var(--box-bg);
+  color: #000;
+  font-size: .8em;
+  font-weight: bold;
+}
 
 /* trim the first and last child so the box padding is the only space at the edges */
 :where(.note, .status) > :first-child {

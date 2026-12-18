@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Testing checkbox and radio groups - Intopia</title>
+  <meta name="description" content="Explore eight test pages covering accessible checkbox and radio groups, including required states, hints, error messages and invalid states using HTML and ARIA.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="assets/css/testing.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<main>
+
+<a class="intopia-home-link" href="https://intopia.digital/" aria-label="Intopia home">
+  <picture>
+    <source srcset="assets/img/intopia-logo-white.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/img/intopia.png" alt="Intopia logo. The word 'intopia' in black, with the 'o' made from four curved brush strokes in pink, orange, yellow and turquoise." class="intopia-logo">
+  </picture>
+</a>
+
+<p class="header-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+<h1>Testing checkbox and radio groups</h1>
+
+<p>Explore different ways to mark up groups of checkboxes and radio buttons. Each page focuses on a specific topic and includes a list of examples with their status.</p>
+
+
+<!-- section -->
+
+
+<h2 id="checkboxes">Checkboxes</h2>
+
+<ul>
+  <li><a href="testing-required-checkbox-groups.html">Required on checkbox groups</a>: how to tell users that at least one checkbox must be selected.</li>
+  <li><a href="testing-hints-checkbox-groups.html">Hints on checkbox groups</a>: how to link a hint, such as <q>Choose all that apply</q>, to the group.</li>
+  <li><a href="testing-errors-checkbox-groups.html">Errors on checkbox groups</a>: how to link an error message to the group.</li>
+  <li><a href="testing-invalid-checkbox-groups.html"><code>aria-invalid</code> on checkbox groups</a>: how to indicate to assistive technology that the group is invalid.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="radio-buttons">Radio buttons</h2>
+
+<ul>
+  <li><a href="testing-required-radio-groups.html">Required on radio groups</a>: how to tell users that a radio button must be selected.</li>
+  <li><a href="testing-hints-radio-groups.html">Hints on radio groups</a>: how to link a hint, such as <q>Choose one pet</q>, to the group.</li>
+  <li><a href="testing-errors-radio-groups.html">Errors on radio groups</a>: how to link an error message to the group.</li>
+  <li><a href="testing-invalid-radio-groups.html"><code>aria-invalid</code> on radio groups</a>: how to indicate to assistive technology that the group is invalid.</li>
+</ul>
+
+
+<!-- section -->
+
+
+<h2 id="how-these-fit-together">How these fit together</h2>
+
+<p>Each page focuses on a specific topic. However, a group of checkboxes or radio buttons may need a combination of these techniques.</p>
+
+<h3>Required and hints</h3>
+
+<p>One way to indicate that a group is required is to include this information in the group's accessible name, for example <q>(required)</q> in the legend. Another option is to provide a hint linked to the group.</p>
+
+<p>Both techniques are covered in the required and hints pages.</p>
+
+<h3>Hints and errors</h3>
+
+<p>Both hints and error messages can be linked to a group using <code>aria-describedby</code>. If a group has both, include both IDs in the <code>aria-describedby</code> attribute, separated by a space.</p>
+
+<pre><code>&lt;fieldset <span class="highlight">aria-describedby="pets-hint pets-error"</span>&gt;
+  &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
+  &lt;p id="pets-hint"&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p id="pets-error"&gt;Error: Choose at least one pet.&lt;/p&gt;
+  &lt;!-- checkbox inputs and labels --&gt;
+&lt;/fieldset&gt;</code></pre>
+
+<h3>Errors and <code>aria-invalid</code></h3>
+
+<p>The errors pages test how to link an error message to a group.</p>
+
+<p>The <code>aria-invalid</code> pages test the invalid state separately. Each example includes the same visible error message, but the message is not linked to the group.</p>
+
+<p>When a group contains an error, you may need to use both techniques.</p>
+
+<h3>Elements and roles</h3>
+
+<p>Every page tests the same two group structures: a <code>fieldset</code> with a <code>legend</code>, and a <code>div</code> with <code>role="group"</code>. The radio button pages also test a <code>div</code> with <code>role="radiogroup"</code>.</p>
+
+<p>Different roles support different ARIA attributes. For example, <code>aria-required</code> is supported on <code>radiogroup</code> but not on <code>group</code>.</p>
+
+
+<p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
+
+</main>
+</body>
+</html>

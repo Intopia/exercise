@@ -50,9 +50,21 @@ h3 {
 
 <p>Hints for a group of checkboxes need to be programmatically associated with the group, not just placed near it. Every example is pre-set in the markup, so no JavaScript is needed.</p>
 
-<div class="status status-good">
-  <p><strong>Simplest approach:</strong> link the hint to the group with <code>aria-describedby</code>. See the <a href="#recommended">recommended examples</a>.</p>
-</div>
+
+<!-- section -->
+
+
+<h2>Examples</h2>
+
+<ul>
+  <li><a href="#example-1-1">Example 1.1: Hint in a paragraph, not linked</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-1">Example 2.1: Hint in the <code>legend</code></a> <span class="inline-status inline-status-good">Acceptable</span></li>
+  <li><a href="#example-2-2">Example 2.2: Hint in the label of the <code>role="group"</code></a> <span class="inline-status inline-status-good">Acceptable</span></li>
+  <li><a href="#example-3-1">Example 3.1: <code>aria-describedby</code> on each checkbox</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-3-2">Example 3.2: <code>aria-describedby</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-4-1">Example 4.1: <code>aria-describedby</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-4-2">Example 4.2: <code>aria-describedby</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+</ul>
 
 
 <!-- section -->
@@ -62,7 +74,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 1.1: Hint, not linked</h3>
+<h3 id="example-1-1">Example 1.1: Hint, not linked</h3>
 
 <p>A <code>fieldset</code> with the hint in a paragraph inside it.</p>
 
@@ -85,10 +97,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Nothing associates the hint with the group, so assistive technology users may not hear it.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -109,6 +117,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Nothing associates the hint with the group, so assistive technology users may not hear it.</p>
+</div>
+
 
 <!-- section -->
 
@@ -117,7 +129,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 2.1: <code>fieldset</code></h3>
+<h3 id="example-2-1">Example 2.1: <code>fieldset</code></h3>
 
 <p>The hint is added to the group's name.</p>
 
@@ -139,10 +151,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -162,9 +170,13 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
+</div>
+
 <!-- sub-section -->
 
-<h3>Example 2.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-2-2">Example 2.2: <code>div</code> with <code>role="group"</code></h3>
 
 <p>The hint is added to the group's name.</p>
 
@@ -186,10 +198,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c3-label"&gt;
@@ -209,6 +217,10 @@ h3 {
 &lt;/div&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> The hint is part of the group's accessible name, so it is announced when users enter the group. It makes the name longer, and linking the hint with <code>aria-describedby</code> keeps the name short.</p>
+</div>
+
 
 <!-- section -->
 
@@ -217,7 +229,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 3.1: <code>aria-describedby</code> on each checkbox</h3>
+<h3 id="example-3-1">Example 3.1: <code>aria-describedby</code> on each checkbox</h3>
 
 <p>Every checkbox has <code>aria-describedby</code> pointing to the hint.</p>
 
@@ -240,10 +252,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> The hint is repeated on every checkbox, and it is not associated with the group itself.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -264,9 +272,13 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> The hint is repeated on every checkbox, and it is not associated with the group itself.</p>
+</div>
+
 <!-- sub-section -->
 
-<h3>Example 3.2: <code>aria-describedby</code> on one checkbox only</h3>
+<h3 id="example-3-2">Example 3.2: <code>aria-describedby</code> on one checkbox only</h3>
 
 <p>Only the first checkbox has <code>aria-describedby</code> pointing to the hint.</p>
 
@@ -289,10 +301,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> Only that checkbox has the hint description, so users may think it applies to that checkbox only, not the group.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
@@ -313,6 +321,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-poor">
+  <p><strong>Poor practice:</strong> Only that checkbox has the hint description, so users may think it applies to that checkbox only, not the group.</p>
+</div>
+
 
 <!-- section -->
 
@@ -321,7 +333,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3>Example 4.1: <code>fieldset</code></h3>
+<h3 id="example-4-1">Example 4.1: <code>fieldset</code></h3>
 
 <p>The group has <code>aria-describedby</code> pointing to the hint.</p>
 
@@ -344,10 +356,6 @@ h3 {
   </fieldset>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="c6-hint"</span>&gt;
@@ -368,9 +376,13 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
+</div>
+
 <!-- sub-section -->
 
-<h3>Example 4.2: <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-4-2">Example 4.2: <code>div</code> with <code>role="group"</code></h3>
 
 <p>The group has <code>aria-describedby</code> pointing to the hint.</p>
 
@@ -393,10 +405,6 @@ h3 {
   </div>
 </form>
 
-<div class="status status-good">
-  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
-</div>
-
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c7-label" <span class="highlight">aria-describedby="c7-hint"</span>&gt;
@@ -416,6 +424,10 @@ h3 {
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 </details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so assistive technology can announce it as the group's description.</p>
+</div>
 
 
 <!-- section -->
