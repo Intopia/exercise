@@ -11,11 +11,6 @@
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
   <style>
-h2 {
-  font-size: 1.75rem;
-  margin: 7rem 0 1rem;
-}
-
 h3 {
   margin: 3rem 0 1rem;
 }
@@ -54,6 +49,10 @@ h3 {
 
 <p>When a group of checkboxes is in error, assistive technology needs to be told that the group is invalid. The examples below test how to expose that invalid state. Every state is pre-set in the markup, so no JavaScript is needed. The same visible error text is in every example, and nothing links it to the group, so the examples test the invalid state only.</p>
 
+<div class="note">
+  <p>These examples are assessed against the HTML and ARIA specifications, as well as accessibility and usability best practices. Some techniques may work with certain screen readers even if they do not conform to the specifications. This does not mean they are recommended or will work reliably for all users.</p>
+</div>
+
 
 <!-- section -->
 
@@ -73,7 +72,7 @@ h3 {
 
 <h2>1. <code>aria-invalid</code> on the group</h2>
 
-<p><code>aria-invalid</code> marks the group as being in error. It is deprecated as a global attribute in ARIA 1.2 and is not supported on the <code>group</code> role, which both <code>fieldset</code> and <code>div</code> with <code>role="group"</code> have.</p>
+<p><code>aria-invalid</code> marks the group as being in error. It is deprecated as a global attribute in ARIA 1.2. The <code>group</code> role, which both <code>fieldset</code> and <code>div</code> with <code>role="group"</code> have, only inherits it.</p>
 
 <!-- sub-section -->
 
@@ -121,7 +120,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 <!-- sub-section -->
@@ -170,7 +169,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 
@@ -227,7 +226,7 @@ h3 {
 </details>
 
 <div class="status status-good">
-  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>checkbox</code>, so each checkbox exposes an invalid state.</p>
+  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on the <a href="https://www.w3.org/TR/wai-aria-1.2/#checkbox" target="_blank" class="external"><code>checkbox</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a>, so each checkbox exposes an invalid state.</p>
 </div>
 
 <!-- sub-section -->

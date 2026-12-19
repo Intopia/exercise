@@ -10,7 +10,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
-  <script src="assets/js/table-wrap.js" defer></script>
   <style>
 h3 {
   margin: 3rem 0 1rem;
@@ -50,6 +49,10 @@ h3 {
 
 <p>Hints for a group of checkboxes need to be programmatically associated with the group, not just placed near it. Every example is pre-set in the markup, so no JavaScript is needed.</p>
 
+<div class="note">
+  <p>These examples are assessed against the HTML and ARIA specifications, as well as accessibility and usability best practices. Some techniques may work with certain screen readers even if they do not conform to the specifications. This does not mean they are recommended or will work reliably for all users.</p>
+</div>
+
 
 <!-- section -->
 
@@ -71,6 +74,8 @@ h3 {
 
 
 <h2>1. Text with no association</h2>
+
+<p>The hint is visible, but nothing links it to the group.</p>
 
 <!-- sub-section -->
 
@@ -126,6 +131,8 @@ h3 {
 
 
 <h2>2. Hint as text in the group's name</h2>
+
+<p>The hint is written into the group's name: the legend, or the labelling element.</p>
 
 <!-- sub-section -->
 
@@ -226,6 +233,8 @@ h3 {
 
 
 <h2>3. <code>aria-describedby</code> on the checkboxes</h2>
+
+<p>The hint is linked to the checkboxes themselves.</p>
 
 <!-- sub-section -->
 
@@ -331,6 +340,8 @@ h3 {
 
 <h2 id="recommended">4. Hint linked to the group</h2>
 
+<p>The hint is linked to the group with <code>aria-describedby</code>.</p>
+
 <!-- sub-section -->
 
 <h3 id="example-4-1">Example 4.1: Hint linked with <code>aria-describedby</code> on the <code>fieldset</code></h3>
@@ -434,8 +445,8 @@ h3 {
 
 
 <div class="note note-extra">
-  <h3>Using hints and errors together</h3>
-  <p>A group can have both a hint and an error. Hints and errors use the same method, so list both IDs in one <code>aria-describedby</code>, separated by a space. See <a href="testing-checkbox-groups-errors.html">Testing errors on checkbox groups</a>.</p>
+  <h2 class="h3">Using hints and errors together</h2>
+  <p>A group can have both a hint and an error. Hints and errors use the same method, so list both IDs in one <code>aria-describedby</code>, separated by a space. See <a href="testing-checkbox-groups-errors.html">Testing error messages on checkbox groups</a>.</p>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="pets-hint pets-error"</span>&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
   &lt;p id="pets-hint"&gt;Choose all that apply.&lt;/p&gt;

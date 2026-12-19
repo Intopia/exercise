@@ -11,11 +11,6 @@
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
   <style>
-h2 {
-  font-size: 1.75rem;
-  margin: 7rem 0 1rem;
-}
-
 h3 {
   margin: 3rem 0 1rem;
 }
@@ -54,6 +49,10 @@ h3 {
 
 <p>When a group of radios is in error, assistive technology needs to be told that the group is invalid. The examples below test how to expose that invalid state. Every state is pre-set in the markup, so no JavaScript is needed. The same visible error text is in every example, and nothing links it to the group, so the examples test the invalid state only.</p>
 
+<div class="note">
+  <p>These examples are assessed against the HTML and ARIA specifications, as well as accessibility and usability best practices. Some techniques may work with certain screen readers even if they do not conform to the specifications. This does not mean they are recommended or will work reliably for all users.</p>
+</div>
+
 
 <!-- section -->
 
@@ -61,11 +60,11 @@ h3 {
 <h2>Examples</h2>
 
 <ul>
-  <li><a href="#example-2-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-2-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
-  <li><a href="#example-1-1">Example 2.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-1-2">Example 2.2: <code>aria-invalid</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-1-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-1-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-2-2">Example 2.2: <code>aria-invalid</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
 </ul>
 
 
@@ -74,11 +73,11 @@ h3 {
 
 <h2 id="recommended">1. <code>aria-invalid</code> on the group</h2>
 
-<p><code>aria-invalid</code> marks the group as being in error. It is supported on <code>radiogroup</code>, not on the <code>group</code> role.</p>
+<p><code>aria-invalid</code> marks the group as being in error. It is deprecated as a global attribute in ARIA 1.2. The <code>group</code> role only inherits it, but <code>radiogroup</code> supports it.</p>
 
 <!-- sub-section -->
 
-<h3 id="example-2-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></h3>
+<h3 id="example-1-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -122,12 +121,12 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 <!-- sub-section -->
 
-<h3 id="example-2-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></h3>
+<h3 id="example-1-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -171,12 +170,12 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group"><code>group</code> role</a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
 </div>
 
 <!-- sub-section -->
 
-<h3 id="example-2-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -220,7 +219,7 @@ h3 {
 </details>
 
 <div class="status status-good">
-  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on <code>radiogroup</code>, so the group exposes an invalid state.</p>
+  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on the <a href="https://www.w3.org/TR/wai-aria-1.2/#radiogroup" target="_blank" class="external"><code>radiogroup</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a>, so the group exposes an invalid state.</p>
 </div>
 
 
@@ -233,7 +232,7 @@ h3 {
 
 <!-- sub-section -->
 
-<h3 id="example-1-1">Example 2.1: <code>aria-invalid</code> on each radio</h3>
+<h3 id="example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</h3>
 
 <p>Every radio has <code>aria-invalid="true"</code>.</p>
 
@@ -277,12 +276,12 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio"><code>radio</code> role</a> only inherits it, and does not list it among its own supported properties. Every radio is marked invalid.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio" target="_blank" class="external"><code>radio</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. Every radio is marked invalid.</p>
 </div>
 
 <!-- sub-section -->
 
-<h3 id="example-1-2">Example 2.2: <code>aria-invalid</code> on one radio only</h3>
+<h3 id="example-2-2">Example 2.2: <code>aria-invalid</code> on one radio only</h3>
 
 <p>Only the first radio has <code>aria-invalid="true"</code>.</p>
 
@@ -326,19 +325,8 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">deprecated as a global attribute in ARIA 1.2</a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio"><code>radio</code> role</a> only inherits it, and does not list it among its own supported properties. Only that radio is marked invalid, so users may think only that radio is in error.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio" target="_blank" class="external"><code>radio</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. Only that radio is marked invalid, so users may think only that radio is in error.</p>
 </div>
-
-
-
-
-
-
-
-
-
-
-
 
 
 <p class="footer-link"><span aria-hidden="true" class="arrow">&laquo;</span> <a href="testing.html">Back to home</a></p>
