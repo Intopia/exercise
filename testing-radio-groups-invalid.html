@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Testing aria-invalid on radio groups - Intopia</title>
-  <meta name="description" content="Explore five examples of using aria-invalid on radio buttons and radio groups, including ARIA support, poor practices and the recommended accessible technique.">
+  <meta name="description" content="Explore six examples of using aria-invalid on radio buttons and radio groups, including ARIA support, poor practices and the recommended accessible techniques.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -62,8 +62,9 @@ h3 {
 <ul>
   <li><a href="#example-1-1">Example 1.1: <code>aria-invalid</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
   <li><a href="#example-1-2">Example 1.2: <code>aria-invalid</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-poor">Poor practice</span></li>
-  <li><a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
-  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
+  <li><a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>fieldset</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-1-4">Example 1.4: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</a> <span class="inline-status inline-status-good">Recommended</span></li>
   <li><a href="#example-2-2">Example 2.2: <code>aria-invalid</code> on one radio only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
 </ul>
 
@@ -121,7 +122,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. For a <code>fieldset</code>, use <a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>fieldset</code> with <code>role="radiogroup"</code></a> or <a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</a>.</p>
 </div>
 
 <!-- sub-section -->
@@ -170,12 +171,62 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties.</p>
+  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. Use <a href="#example-1-4">Example 1.4: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> instead.</p>
 </div>
 
 <!-- sub-section -->
 
-<h3 id="example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></h3>
+<h3 id="example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>fieldset</code> with <code>role="radiogroup"</code></h3>
+
+<p><code>aria-invalid="true"</code> is added to the group.</p>
+
+<form action="#" class="example">
+  <fieldset role="radiogroup" aria-invalid="true">
+    <legend>Which is your favourite pet?</legend>
+    <p class="error">Error: Choose one pet.</p>
+    <div>
+      <input type="radio" id="r6-dog" name="r6" value="dog">
+      <label for="r6-dog">Dog</label>
+    </div>
+    <div>
+      <input type="radio" id="r6-cat" name="r6" value="cat">
+      <label for="r6-cat">Cat</label>
+    </div>
+    <div>
+      <input type="radio" id="r6-rabbit" name="r6" value="rabbit">
+      <label for="r6-rabbit">Rabbit</label>
+    </div>
+  </fieldset>
+</form>
+
+<details>
+  <summary>HTML markup</summary>
+<pre><code>&lt;fieldset <span class="highlight">role="radiogroup" aria-invalid="true"</span>&gt;
+  &lt;legend&gt;Which is your favourite pet?&lt;/legend&gt;
+  &lt;p class="error"&gt;Error: Choose one pet.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r6-dog" name="r6" value="dog"&gt;
+    &lt;label for="r6-dog"&gt;Dog&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r6-cat" name="r6" value="cat"&gt;
+    &lt;label for="r6-cat"&gt;Cat&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="radio" id="r6-rabbit" name="r6" value="rabbit"&gt;
+    &lt;label for="r6-rabbit"&gt;Rabbit&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</details>
+
+<div class="status status-good">
+  <p><strong>Recommended:</strong> Use this when the group is a <code>fieldset</code> and you want to keep the native <code>fieldset</code> and <code>legend</code>. <code>aria-invalid</code> is supported on the <a href="https://www.w3.org/TR/wai-aria-1.2/#radiogroup" target="_blank" class="external"><code>radiogroup</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a>, so the group exposes an invalid state.</p>
+  <p>Adding <code>role="radiogroup"</code> overrides the native <code>group</code> role of the <code>fieldset</code>, so only use it when you need the radiogroup role.</p>
+</div>
+
+<!-- sub-section -->
+
+<h3 id="example-1-4">Example 1.4: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></h3>
 
 <p><code>aria-invalid="true"</code> is added to the group.</p>
 
@@ -219,7 +270,7 @@ h3 {
 </details>
 
 <div class="status status-good">
-  <p><strong>Recommended:</strong> <code>aria-invalid</code> is supported on the <a href="https://www.w3.org/TR/wai-aria-1.2/#radiogroup" target="_blank" class="external"><code>radiogroup</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a>, so the group exposes an invalid state.</p>
+  <p><strong>Recommended:</strong> Use this when the group is a <code>div</code> with <code>role="radiogroup"</code>. <code>aria-invalid</code> is supported on the <a href="https://www.w3.org/TR/wai-aria-1.2/#radiogroup" target="_blank" class="external"><code>radiogroup</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a>, so the group exposes an invalid state.</p>
 </div>
 
 
@@ -275,8 +326,10 @@ h3 {
 &lt;/fieldset&gt;</code></pre>
 </details>
 
-<div class="status status-poor">
-  <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio" target="_blank" class="external"><code>radio</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. Every radio is marked invalid.</p>
+<div class="status status-good">
+  <p><strong>Recommended:</strong> Use this when the group is a <code>fieldset</code> and you are not using <code>radiogroup</code>.</p>
+  <p><code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>, and neither the <a href="https://www.w3.org/TR/wai-aria-1.2/#group" target="_blank" class="external"><code>group</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> nor the <a href="https://www.w3.org/TR/wai-aria-1.2/#radio" target="_blank" class="external"><code>radio</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> lists it as supported, so marking each radio is still the best option without a <code>radiogroup</code>.</p>
+  <p>If the group is a <code>radiogroup</code>, use <a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>fieldset</code> with <code>role="radiogroup"</code></a> or <a href="#example-1-4">Example 1.4: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a> instead.</p>
 </div>
 
 <!-- sub-section -->
@@ -326,6 +379,20 @@ h3 {
 
 <div class="status status-poor">
   <p><strong>Poor practice:</strong> <code>aria-invalid</code> is <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">deprecated as a global attribute in ARIA 1.2<span class="sr-only"> (external site, opens in a new tab)</span></a>. The <a href="https://www.w3.org/TR/wai-aria-1.2/#radio" target="_blank" class="external"><code>radio</code> role<span class="sr-only"> (external site, opens in a new tab)</span></a> only inherits it, and does not list it among its own supported properties. Only that radio is marked invalid, so users may think only that radio is in error.</p>
+</div>
+
+
+<!-- section -->
+
+
+<div class="note">
+  <h2 class="h3">Which recommended example should I use?</h2>
+  <p>This page has three Recommended examples, because the right one depends on how your group is built:</p>
+  <ul>
+    <li>Your group is a <code>div</code> with <code>role="radiogroup"</code>: use <a href="#example-1-4">Example 1.4: <code>aria-invalid</code> on the <code>div</code> with <code>role="radiogroup"</code></a>.</li>
+    <li>Your group is a <code>fieldset</code> and you are happy to override its native role with <code>role="radiogroup"</code>: use <a href="#example-1-3">Example 1.3: <code>aria-invalid</code> on the <code>fieldset</code> with <code>role="radiogroup"</code></a>.</li>
+    <li>Your group is a <code>fieldset</code> and you are not using <code>radiogroup</code>: use <a href="#example-2-1">Example 2.1: <code>aria-invalid</code> on each radio</a>.</li>
+  </ul>
 </div>
 
 

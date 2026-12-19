@@ -38,7 +38,7 @@
 <ul>
   <li><a href="testing-checkbox-groups-required.html">Required on checkbox groups</a>: how to tell users that at least one checkbox must be selected.</li>
   <li><a href="testing-checkbox-groups-hints.html">Hints on checkbox groups</a>: how to link a hint, such as <q>Choose all that apply</q>, to the group.</li>
-  <li><a href="testing-checkbox-groups-errors.html">Errors on checkbox groups</a>: how to link an error message to the group.</li>
+  <li><a href="testing-checkbox-groups-errors.html">Error messages on checkbox groups</a>: how to link an error message to the group.</li>
   <li><a href="testing-checkbox-groups-invalid.html"><code>aria-invalid</code> on checkbox groups</a>: how to indicate to assistive technology that the group is invalid.</li>
 </ul>
 
@@ -51,7 +51,7 @@
 <ul>
   <li><a href="testing-radio-groups-required.html">Required on radio groups</a>: how to tell users that a radio button must be selected.</li>
   <li><a href="testing-radio-groups-hints.html">Hints on radio groups</a>: how to link a hint, such as <q>Choose one pet</q>, to the group.</li>
-  <li><a href="testing-radio-groups-errors.html">Errors on radio groups</a>: how to link an error message to the group.</li>
+  <li><a href="testing-radio-groups-errors.html">Error messages on radio groups</a>: how to link an error message to the group.</li>
   <li><a href="testing-radio-groups-invalid.html"><code>aria-invalid</code> on radio groups</a>: how to indicate to assistive technology that the group is invalid.</li>
 </ul>
 
@@ -90,11 +90,13 @@
 
 <h3>Checkboxes and radio buttons differ for <code>aria-invalid</code></h3>
 
-<p>On most topics, the recommended technique is the same for checkboxes and radio buttons. <code>aria-invalid</code> is the exception, because the <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid">ARIA 1.2 definition</a> lists it for <code>checkbox</code> and <code>radiogroup</code>, but not for <code>radio</code>. There is no checkbox group role, so it goes on each checkbox. For radio buttons it goes on the <code>radiogroup</code>.</p>
+<p>On most topics, the recommended technique is the same for checkboxes and radio buttons. <code>aria-invalid</code> is the exception, because the <a href="https://www.w3.org/TR/wai-aria-1.2/#aria-invalid" target="_blank" class="external">ARIA 1.2 definition<span class="sr-only"> (external site, opens in a new tab)</span></a> lists it for <code>checkbox</code> and <code>radiogroup</code>, but not for <code>radio</code>. There is no checkbox group role, so it goes on each checkbox.</p>
+
+<p>For radio buttons, it depends on how the group is built. Put it on the <code>radiogroup</code>, which can be a <code>div</code> or a <code>fieldset</code> with <code>role="radiogroup"</code>. If the group is a <code>fieldset</code> without that role, put it on each radio. The <a href="testing-radio-groups-invalid.html"><code>aria-invalid</code> on radio groups</a> page explains when to use which.</p>
 
 <h3>Elements and roles</h3>
 
-<p>Every page tests the same two group structures: a <code>fieldset</code> with a <code>legend</code>, and a <code>div</code> with <code>role="group"</code>. The radio button pages also test a <code>div</code> with <code>role="radiogroup"</code>.</p>
+<p>Every page tests the same two group structures: a <code>fieldset</code> with a <code>legend</code>, and a <code>div</code> with <code>role="group"</code>. The radio button pages also test a <code>div</code> with <code>role="radiogroup"</code>, and the <code>aria-invalid</code> radio page also tests a <code>fieldset</code> with <code>role="radiogroup"</code>.</p>
 
 <p>Different roles support different ARIA attributes. For example, <code>aria-required</code> is supported on <code>radiogroup</code> but not on <code>group</code>.</p>
 
