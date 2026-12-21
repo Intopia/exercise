@@ -88,7 +88,7 @@ h3 {
 <form action="#" class="example">
   <fieldset>
     <legend>Which pets do you have?</legend>
-    <p>Choose all that apply.</p>
+    <p>Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="c1-dog" name="c1" value="dog">
       <label for="c1-dog">Dog</label>
@@ -108,7 +108,7 @@ h3 {
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
-  &lt;p&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c1-dog" name="c1" value="dog"&gt;
     &lt;label for="c1-dog"&gt;Dog&lt;/label&gt;
@@ -144,7 +144,7 @@ h3 {
 
 <form action="#" class="example">
   <fieldset>
-    <legend>Which pets do you have? (choose all that apply)</legend>
+    <legend>Which pets do you have? (all that apply)</legend>
     <div>
       <input type="checkbox" id="c2-dog" name="c2" value="dog">
       <label for="c2-dog">Dog</label>
@@ -163,7 +163,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Which pets do you have? <span class="highlight">(choose all that apply)</span>&lt;/legend&gt;
+  &lt;legend&gt;Which pets do you have? <span class="highlight">(all that apply)</span>&lt;/legend&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c2-dog" name="c2" value="dog"&gt;
     &lt;label for="c2-dog"&gt;Dog&lt;/label&gt;
@@ -191,7 +191,7 @@ h3 {
 
 <form action="#" class="example">
   <div role="group" aria-labelledby="c3-label">
-    <h4 id="c3-label">Which pets do you have? (choose all that apply)</h4>
+    <h4 id="c3-label">Which pets do you have? (all that apply)</h4>
     <div>
       <input type="checkbox" id="c3-dog" name="c3" value="dog">
       <label for="c3-dog">Dog</label>
@@ -210,7 +210,7 @@ h3 {
 <details>
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c3-label"&gt;
-  &lt;h4 id="c3-label"&gt;Which pets do you have? <span class="highlight">(choose all that apply)</span>&lt;/h4&gt;
+  &lt;h4 id="c3-label"&gt;Which pets do you have? <span class="highlight">(all that apply)</span>&lt;/h4&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c3-dog" name="c3" value="dog"&gt;
     &lt;label for="c3-dog"&gt;Dog&lt;/label&gt;
@@ -247,7 +247,7 @@ h3 {
 <form action="#" class="example">
   <fieldset>
     <legend>Which pets do you have?</legend>
-    <p id="c4-hint">Choose all that apply.</p>
+    <p id="c4-hint">Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="c4-dog" name="c4" value="dog" aria-describedby="c4-hint">
       <label for="c4-dog">Dog</label>
@@ -267,7 +267,7 @@ h3 {
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
-  &lt;p <span class="highlight">id="c4-hint"</span>&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p <span class="highlight">id="c4-hint"</span>&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c4-dog" name="c4" value="dog" <span class="highlight">aria-describedby="c4-hint"</span>&gt;
     &lt;label for="c4-dog"&gt;Dog&lt;/label&gt;
@@ -296,7 +296,7 @@ h3 {
 <form action="#" class="example">
   <fieldset>
     <legend>Which pets do you have?</legend>
-    <p id="c5-hint">Choose all that apply.</p>
+    <p id="c5-hint">Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="c5-dog" name="c5" value="dog" aria-describedby="c5-hint">
       <label for="c5-dog">Dog</label>
@@ -316,7 +316,7 @@ h3 {
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
-  &lt;p <span class="highlight">id="c5-hint"</span>&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p <span class="highlight">id="c5-hint"</span>&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c5-dog" name="c5" value="dog" <span class="highlight">aria-describedby="c5-hint"</span>&gt;
     &lt;label for="c5-dog"&gt;Dog&lt;/label&gt;
@@ -353,7 +353,7 @@ h3 {
 <form action="#" class="example">
   <fieldset aria-describedby="c6-hint">
     <legend>Which pets do you have?</legend>
-    <p id="c6-hint">Choose all that apply.</p>
+    <p id="c6-hint">Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="c6-dog" name="c6" value="dog">
       <label for="c6-dog">Dog</label>
@@ -373,7 +373,7 @@ h3 {
   <summary>HTML markup</summary>
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="c6-hint"</span>&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
-  &lt;p <span class="highlight">id="c6-hint"</span>&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p <span class="highlight">id="c6-hint"</span>&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c6-dog" name="c6" value="dog"&gt;
     &lt;label for="c6-dog"&gt;Dog&lt;/label&gt;
@@ -402,7 +402,7 @@ h3 {
 <form action="#" class="example">
   <div role="group" aria-labelledby="c7-label" aria-describedby="c7-hint">
     <h4 id="c7-label">Which pets do you have?</h4>
-    <p id="c7-hint">Choose all that apply.</p>
+    <p id="c7-hint">Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="c7-dog" name="c7" value="dog">
       <label for="c7-dog">Dog</label>
@@ -422,7 +422,7 @@ h3 {
   <summary>HTML markup</summary>
 <pre><code>&lt;div role="group" aria-labelledby="c7-label" <span class="highlight">aria-describedby="c7-hint"</span>&gt;
   &lt;h4 id="c7-label"&gt;Which pets do you have?&lt;/h4&gt;
-  &lt;p <span class="highlight">id="c7-hint"</span>&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p <span class="highlight">id="c7-hint"</span>&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
   &lt;div&gt;
     &lt;input type="checkbox" id="c7-dog" name="c7" value="dog"&gt;
     &lt;label for="c7-dog"&gt;Dog&lt;/label&gt;
