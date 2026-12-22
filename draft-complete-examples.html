@@ -11,8 +11,6 @@
 <body>
 <main>
 
-<a href="testing.html">Home</a>
-
 <h1>Draft: complete checkbox and radio group examples</h1>
 
 <div class="note">
@@ -187,7 +185,47 @@
   &lt;/div&gt;
 &lt;/form&gt;</code></pre></details>
 
-<a href="testing.html">Home</a>
+<!-- sub-section -->
+<h3 id="example-5">Draft example 5: Checkbox group using a <code>fieldset</code> with <code>aria-labelledby</code></h3>
+<p>A <code>fieldset</code> and <code>legend</code>, with required text in the legend and <code>aria-invalid</code> on each checkbox. The <code>fieldset</code> has <code>aria-labelledby</code> listing the legend, the hint and the error, so all three become part of the group's name. There is no <code>aria-describedby</code>.</p>
+<form action="#" class="example">
+  <fieldset aria-labelledby="a5-legend a5-hint a5-error">
+    <legend id="a5-legend">Which sports do you play? (required)</legend>
+    <p class="hint" id="a5-hint">Choose as many sports as you play.</p>
+    <div>
+      <input type="checkbox" id="a5-football" name="a5" value="football" aria-invalid="true">
+      <label for="a5-football">Football</label>
+    </div>
+    <div>
+      <input type="checkbox" id="a5-tennis" name="a5" value="tennis" aria-invalid="true">
+      <label for="a5-tennis">Tennis</label>
+    </div>
+    <div>
+      <input type="checkbox" id="a5-swimming" name="a5" value="swimming" aria-invalid="true">
+      <label for="a5-swimming">Swimming</label>
+    </div>
+    <p class="error" id="a5-error">Error: Choose at least one sport.</p>
+  </fieldset>
+</form>
+<details><summary>HTML markup</summary><pre><code>&lt;form action=&quot;#&quot; class=&quot;example&quot;&gt;
+  &lt;fieldset aria-labelledby=&quot;a5-legend a5-hint a5-error&quot;&gt;
+    &lt;legend id=&quot;a5-legend&quot;&gt;Which sports do you play? (required)&lt;/legend&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;a5-hint&quot;&gt;Choose as many sports as you play.&lt;/p&gt;
+    &lt;div&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a5-football&quot; name=&quot;a5&quot; value=&quot;football&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a5-football&quot;&gt;Football&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a5-tennis&quot; name=&quot;a5&quot; value=&quot;tennis&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a5-tennis&quot;&gt;Tennis&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a5-swimming&quot; name=&quot;a5&quot; value=&quot;swimming&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a5-swimming&quot;&gt;Swimming&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;error&quot; id=&quot;a5-error&quot;&gt;Error: Choose at least one sport.&lt;/p&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre></details>
 
 </main>
 </body>
