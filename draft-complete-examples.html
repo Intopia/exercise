@@ -14,7 +14,7 @@
 <h1>Draft: complete checkbox and radio group examples</h1>
 
 <div class="note">
-  <p>Draft markup for discussion only. Not for publishing.</p>
+  <p>Draft markup for discussion only. Not for publishing. Each example uses different wording for the group name, hint, error and options, so they are easy to tell apart when listening with a screen reader.</p>
 </div>
 
 <!-- sub-section -->
@@ -23,7 +23,7 @@
 <form action="#" class="example">
   <fieldset aria-describedby="a1-hint a1-error">
     <legend>Which pets do you have? (required)</legend>
-    <p class="hint" id="a1-hint">Choose all that apply.</p>
+    <p class="hint" id="a1-hint">Choose all that apply. You can choose more than one pet.</p>
     <div>
       <input type="checkbox" id="a1-dog" name="a1" value="dog" aria-invalid="true">
       <label for="a1-dog">Dog</label>
@@ -42,7 +42,7 @@
 <details><summary>HTML markup</summary><pre><code>&lt;form action=&quot;#&quot; class=&quot;example&quot;&gt;
   &lt;fieldset aria-describedby=&quot;a1-hint a1-error&quot;&gt;
     &lt;legend&gt;Which pets do you have? (required)&lt;/legend&gt;
-    &lt;p class=&quot;hint&quot; id=&quot;a1-hint&quot;&gt;Choose all that apply.&lt;/p&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;a1-hint&quot;&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
     &lt;div&gt;
       &lt;input type=&quot;checkbox&quot; id=&quot;a1-dog&quot; name=&quot;a1&quot; value=&quot;dog&quot; aria-invalid=&quot;true&quot;&gt;
       &lt;label for=&quot;a1-dog&quot;&gt;Dog&lt;/label&gt;
@@ -64,40 +64,40 @@
 <p>A <code>div</code> with <code>role="group"</code> named by <code>aria-labelledby</code>, with the same required text, <code>aria-invalid</code> and <code>aria-describedby</code> approach.</p>
 <form action="#" class="example">
   <div role="group" aria-labelledby="a2-label" aria-describedby="a2-hint a2-error">
-    <h4 id="a2-label">Which pets do you have? (required)</h4>
-    <p class="hint" id="a2-hint">Choose all that apply.</p>
+    <h4 id="a2-label">Which fruits do you like? (required)</h4>
+    <p class="hint" id="a2-hint">Pick as many fruits as you like.</p>
     <div>
-      <input type="checkbox" id="a2-dog" name="a2" value="dog" aria-invalid="true">
-      <label for="a2-dog">Dog</label>
+      <input type="checkbox" id="a2-apple" name="a2" value="apple" aria-invalid="true">
+      <label for="a2-apple">Apple</label>
     </div>
     <div>
-      <input type="checkbox" id="a2-cat" name="a2" value="cat" aria-invalid="true">
-      <label for="a2-cat">Cat</label>
+      <input type="checkbox" id="a2-banana" name="a2" value="banana" aria-invalid="true">
+      <label for="a2-banana">Banana</label>
     </div>
     <div>
-      <input type="checkbox" id="a2-rabbit" name="a2" value="rabbit" aria-invalid="true">
-      <label for="a2-rabbit">Rabbit</label>
+      <input type="checkbox" id="a2-orange" name="a2" value="orange" aria-invalid="true">
+      <label for="a2-orange">Orange</label>
     </div>
-    <p class="error" id="a2-error">Error: Choose at least one pet.</p>
+    <p class="error" id="a2-error">Error: Choose at least one fruit.</p>
   </div>
 </form>
 <details><summary>HTML markup</summary><pre><code>&lt;form action=&quot;#&quot; class=&quot;example&quot;&gt;
   &lt;div role=&quot;group&quot; aria-labelledby=&quot;a2-label&quot; aria-describedby=&quot;a2-hint a2-error&quot;&gt;
-    &lt;h4 id=&quot;a2-label&quot;&gt;Which pets do you have? (required)&lt;/h4&gt;
-    &lt;p class=&quot;hint&quot; id=&quot;a2-hint&quot;&gt;Choose all that apply.&lt;/p&gt;
+    &lt;h4 id=&quot;a2-label&quot;&gt;Which fruits do you like? (required)&lt;/h4&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;a2-hint&quot;&gt;Pick as many fruits as you like.&lt;/p&gt;
     &lt;div&gt;
-      &lt;input type=&quot;checkbox&quot; id=&quot;a2-dog&quot; name=&quot;a2&quot; value=&quot;dog&quot; aria-invalid=&quot;true&quot;&gt;
-      &lt;label for=&quot;a2-dog&quot;&gt;Dog&lt;/label&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a2-apple&quot; name=&quot;a2&quot; value=&quot;apple&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a2-apple&quot;&gt;Apple&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;checkbox&quot; id=&quot;a2-cat&quot; name=&quot;a2&quot; value=&quot;cat&quot; aria-invalid=&quot;true&quot;&gt;
-      &lt;label for=&quot;a2-cat&quot;&gt;Cat&lt;/label&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a2-banana&quot; name=&quot;a2&quot; value=&quot;banana&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a2-banana&quot;&gt;Banana&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;checkbox&quot; id=&quot;a2-rabbit&quot; name=&quot;a2&quot; value=&quot;rabbit&quot; aria-invalid=&quot;true&quot;&gt;
-      &lt;label for=&quot;a2-rabbit&quot;&gt;Rabbit&lt;/label&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;a2-orange&quot; name=&quot;a2&quot; value=&quot;orange&quot; aria-invalid=&quot;true&quot;&gt;
+      &lt;label for=&quot;a2-orange&quot;&gt;Orange&lt;/label&gt;
     &lt;/div&gt;
-    &lt;p class=&quot;error&quot; id=&quot;a2-error&quot;&gt;Error: Choose at least one pet.&lt;/p&gt;
+    &lt;p class=&quot;error&quot; id=&quot;a2-error&quot;&gt;Error: Choose at least one fruit.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/form&gt;</code></pre></details>
 
@@ -106,40 +106,40 @@
 <p>A <code>fieldset</code> and <code>legend</code> with <code>role="radiogroup"</code>. <code>aria-invalid</code> is on the group, and the hint and error are linked with <code>aria-describedby</code>.</p>
 <form action="#" class="example">
   <fieldset role="radiogroup" aria-invalid="true" aria-describedby="a3-hint a3-error">
-    <legend>Which is your favourite pet? (required)</legend>
-    <p class="hint" id="a3-hint">Choose all that apply.</p>
+    <legend>Which season do you prefer? (required)</legend>
+    <p class="hint" id="a3-hint">Choose one season. If you like several, choose your favourite.</p>
     <div>
-      <input type="radio" id="a3-dog" name="a3" value="dog">
-      <label for="a3-dog">Dog</label>
+      <input type="radio" id="a3-summer" name="a3" value="summer">
+      <label for="a3-summer">Summer</label>
     </div>
     <div>
-      <input type="radio" id="a3-cat" name="a3" value="cat">
-      <label for="a3-cat">Cat</label>
+      <input type="radio" id="a3-autumn" name="a3" value="autumn">
+      <label for="a3-autumn">Autumn</label>
     </div>
     <div>
-      <input type="radio" id="a3-rabbit" name="a3" value="rabbit">
-      <label for="a3-rabbit">Rabbit</label>
+      <input type="radio" id="a3-winter" name="a3" value="winter">
+      <label for="a3-winter">Winter</label>
     </div>
-    <p class="error" id="a3-error">Error: Choose at least one pet.</p>
+    <p class="error" id="a3-error">Error: Choose one season.</p>
   </fieldset>
 </form>
 <details><summary>HTML markup</summary><pre><code>&lt;form action=&quot;#&quot; class=&quot;example&quot;&gt;
   &lt;fieldset role=&quot;radiogroup&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;a3-hint a3-error&quot;&gt;
-    &lt;legend&gt;Which is your favourite pet? (required)&lt;/legend&gt;
-    &lt;p class=&quot;hint&quot; id=&quot;a3-hint&quot;&gt;Choose all that apply.&lt;/p&gt;
+    &lt;legend&gt;Which season do you prefer? (required)&lt;/legend&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;a3-hint&quot;&gt;Choose one season. If you like several, choose your favourite.&lt;/p&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a3-dog&quot; name=&quot;a3&quot; value=&quot;dog&quot;&gt;
-      &lt;label for=&quot;a3-dog&quot;&gt;Dog&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a3-summer&quot; name=&quot;a3&quot; value=&quot;summer&quot;&gt;
+      &lt;label for=&quot;a3-summer&quot;&gt;Summer&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a3-cat&quot; name=&quot;a3&quot; value=&quot;cat&quot;&gt;
-      &lt;label for=&quot;a3-cat&quot;&gt;Cat&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a3-autumn&quot; name=&quot;a3&quot; value=&quot;autumn&quot;&gt;
+      &lt;label for=&quot;a3-autumn&quot;&gt;Autumn&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a3-rabbit&quot; name=&quot;a3&quot; value=&quot;rabbit&quot;&gt;
-      &lt;label for=&quot;a3-rabbit&quot;&gt;Rabbit&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a3-winter&quot; name=&quot;a3&quot; value=&quot;winter&quot;&gt;
+      &lt;label for=&quot;a3-winter&quot;&gt;Winter&lt;/label&gt;
     &lt;/div&gt;
-    &lt;p class=&quot;error&quot; id=&quot;a3-error&quot;&gt;Error: Choose at least one pet.&lt;/p&gt;
+    &lt;p class=&quot;error&quot; id=&quot;a3-error&quot;&gt;Error: Choose one season.&lt;/p&gt;
   &lt;/fieldset&gt;
 &lt;/form&gt;</code></pre></details>
 
@@ -148,40 +148,40 @@
 <p>A <code>div</code> with <code>role="radiogroup"</code> named by <code>aria-labelledby</code>. <code>aria-invalid</code> is on the group, and the hint and error are linked with <code>aria-describedby</code>.</p>
 <form action="#" class="example">
   <div role="radiogroup" aria-labelledby="a4-label" aria-invalid="true" aria-describedby="a4-hint a4-error">
-    <h4 id="a4-label">Which is your favourite pet? (required)</h4>
-    <p class="hint" id="a4-hint">Choose all that apply.</p>
+    <h4 id="a4-label">Which drink would you like? (required)</h4>
+    <p class="hint" id="a4-hint">Select one drink from the list.</p>
     <div>
-      <input type="radio" id="a4-dog" name="a4" value="dog">
-      <label for="a4-dog">Dog</label>
+      <input type="radio" id="a4-tea" name="a4" value="tea">
+      <label for="a4-tea">Tea</label>
     </div>
     <div>
-      <input type="radio" id="a4-cat" name="a4" value="cat">
-      <label for="a4-cat">Cat</label>
+      <input type="radio" id="a4-coffee" name="a4" value="coffee">
+      <label for="a4-coffee">Coffee</label>
     </div>
     <div>
-      <input type="radio" id="a4-rabbit" name="a4" value="rabbit">
-      <label for="a4-rabbit">Rabbit</label>
+      <input type="radio" id="a4-water" name="a4" value="water">
+      <label for="a4-water">Water</label>
     </div>
-    <p class="error" id="a4-error">Error: Choose at least one pet.</p>
+    <p class="error" id="a4-error">Error: No drink has been chosen.</p>
   </div>
 </form>
 <details><summary>HTML markup</summary><pre><code>&lt;form action=&quot;#&quot; class=&quot;example&quot;&gt;
   &lt;div role=&quot;radiogroup&quot; aria-labelledby=&quot;a4-label&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;a4-hint a4-error&quot;&gt;
-    &lt;h4 id=&quot;a4-label&quot;&gt;Which is your favourite pet? (required)&lt;/h4&gt;
-    &lt;p class=&quot;hint&quot; id=&quot;a4-hint&quot;&gt;Choose all that apply.&lt;/p&gt;
+    &lt;h4 id=&quot;a4-label&quot;&gt;Which drink would you like? (required)&lt;/h4&gt;
+    &lt;p class=&quot;hint&quot; id=&quot;a4-hint&quot;&gt;Select one drink from the list.&lt;/p&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a4-dog&quot; name=&quot;a4&quot; value=&quot;dog&quot;&gt;
-      &lt;label for=&quot;a4-dog&quot;&gt;Dog&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a4-tea&quot; name=&quot;a4&quot; value=&quot;tea&quot;&gt;
+      &lt;label for=&quot;a4-tea&quot;&gt;Tea&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a4-cat&quot; name=&quot;a4&quot; value=&quot;cat&quot;&gt;
-      &lt;label for=&quot;a4-cat&quot;&gt;Cat&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a4-coffee&quot; name=&quot;a4&quot; value=&quot;coffee&quot;&gt;
+      &lt;label for=&quot;a4-coffee&quot;&gt;Coffee&lt;/label&gt;
     &lt;/div&gt;
     &lt;div&gt;
-      &lt;input type=&quot;radio&quot; id=&quot;a4-rabbit&quot; name=&quot;a4&quot; value=&quot;rabbit&quot;&gt;
-      &lt;label for=&quot;a4-rabbit&quot;&gt;Rabbit&lt;/label&gt;
+      &lt;input type=&quot;radio&quot; id=&quot;a4-water&quot; name=&quot;a4&quot; value=&quot;water&quot;&gt;
+      &lt;label for=&quot;a4-water&quot;&gt;Water&lt;/label&gt;
     &lt;/div&gt;
-    &lt;p class=&quot;error&quot; id=&quot;a4-error&quot;&gt;Error: Choose at least one pet.&lt;/p&gt;
+    &lt;p class=&quot;error&quot; id=&quot;a4-error&quot;&gt;Error: No drink has been chosen.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/form&gt;</code></pre></details>
 
