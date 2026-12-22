@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <script src="assets/js/table-wrap.js" defer></script>
   <style>
 h3 {
   margin: 3rem 0 1rem;
@@ -47,13 +48,82 @@ h3 {
 
 <h1>Testing error messages on radio groups</h1>
 
-<p class="page-meta">Updated: <time datetime="2026-12-20">20 December 2026</time> | Author: Russ Weakley</p>
+<p class="page-meta">Updated: <time datetime="2026-12-22">22 December 2026</time> | Author: Russ Weakley</p>
 
 <p>Error messages for a group of radios need to be programmatically associated with the group, not just placed near it. Every example is pre-set in the markup, so no JavaScript is needed.</p>
 
 <div class="note">
   <p>These examples are assessed against the HTML and ARIA specifications, as well as accessibility and usability best practices. Some techniques may be exposed in the accessibility tree, or announced by certain screen readers, even if they do not conform to the specifications. This does not mean they are recommended or will work reliably for all users.</p>
 </div>
+
+
+<!-- section -->
+
+
+<h2 id="support">Screen reader support</h2>
+
+<p>Hints and errors are descriptions, not names. <code>aria-describedby</code> exposes text as the group's accessible description in the accessibility tree, so it is the correct technique, and it is announced by JAWS and VoiceOver.</p>
+
+<div class="note note-warning">
+  <p>In our tests, NVDA did not announce the error message on a checkbox group with <code>aria-describedby</code> when tabbing into the first checkbox. It did announce it on a radio group with <code>role="radiogroup"</code>.</p>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <caption>Hints and errors announced when focus enters a group</caption>
+    <thead>
+      <tr>
+        <th scope="col">Technique</th>
+        <th scope="col">Tested with</th>
+        <th scope="col">JAWS (Chrome, Firefox)</th>
+        <th scope="col">VoiceOver (Chrome, Safari)</th>
+        <th scope="col">NVDA (Chrome, Firefox)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>aria-describedby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>div</code> with <code>role="group"</code> and <code>aria-describedby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>role="radiogroup"</code> and <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>div</code> with <code>role="radiogroup"</code> and <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>aria-labelledby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Yes</strong> means the hint and error were announced when focus entered the group (NVDA and JAWS, tabbing into the first control) or when the group was reached (VoiceOver, arrowing to the group). <strong>No</strong> means they were not announced.</p>
+
+<p>Radio groups with a plain <code>fieldset</code> or <code>role="group"</code> have not been tested in NVDA yet.</p>
+<p>Tested on 22 December 2026 with NVDA [add version], JAWS [add version], VoiceOver on macOS [add version], Chrome [add version], Firefox [add version] and Safari [add version].</p>
 
 
 <!-- section -->
@@ -182,7 +252,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, but it makes the name longer and changes it whenever there is an error. Prefer <a href="#example-4-1">Example 4.1: Error linked with <code>aria-describedby</code> on the <code>fieldset</code></a>.</p>
+  <p><strong>Poor practice:</strong> The error is written into the group's name, which makes the name longer and changes it whenever there is an error. Errors are descriptions, not names. Prefer <a href="#example-4-1">Example 4.1: Error linked with <code>aria-describedby</code> on the <code>fieldset</code></a>.</p>
 </div>
 
 <!-- sub-section -->
@@ -229,7 +299,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, but it makes the name longer and changes it whenever there is an error. Prefer <a href="#example-4-2">Example 4.2: Error linked with <code>aria-describedby</code> on the <code>div</code> with <code>role="group"</code></a>.</p>
+  <p><strong>Poor practice:</strong> The error is written into the group's name, which makes the name longer and changes it whenever there is an error. Errors are descriptions, not names. Prefer <a href="#example-4-2">Example 4.2: Error linked with <code>aria-describedby</code> on the <code>div</code> with <code>role="group"</code></a>.</p>
 </div>
 
 <!-- sub-section -->
@@ -276,7 +346,7 @@ h3 {
 </details>
 
 <div class="status status-poor">
-  <p><strong>Poor practice:</strong> The error is part of the group's accessible name, but it makes the name longer and changes it whenever there is an error. Prefer <a href="#example-4-3">Example 4.3: Error linked with <code>aria-describedby</code> on the <code>div</code> with <code>role="radiogroup"</code></a>.</p>
+  <p><strong>Poor practice:</strong> The error is written into the group's name, which makes the name longer and changes it whenever there is an error. Errors are descriptions, not names. Prefer <a href="#example-4-3">Example 4.3: Error linked with <code>aria-describedby</code> on the <code>div</code> with <code>role="radiogroup"</code></a>.</p>
 </div>
 
 

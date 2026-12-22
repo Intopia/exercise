@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="assets/css/testing.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/testing-darkmode.css" media="(prefers-color-scheme: dark)">
+  <script src="assets/js/table-wrap.js" defer></script>
   <style>
 h3 {
   margin: 3rem 0 1rem;
@@ -47,13 +48,81 @@ h3 {
 
 <h1>Testing hints on checkbox groups</h1>
 
-<p class="page-meta">Updated: <time datetime="2026-12-20">20 December 2026</time> | Author: Russ Weakley</p>
+<p class="page-meta">Updated: <time datetime="2026-12-22">22 December 2026</time> | Author: Russ Weakley</p>
 
 <p>Hints for a group of checkboxes need to be programmatically associated with the group, not just placed near it. Every example is pre-set in the markup, so no JavaScript is needed.</p>
 
 <div class="note">
   <p>These examples are assessed against the HTML and ARIA specifications, as well as accessibility and usability best practices. Some techniques may be exposed in the accessibility tree, or announced by certain screen readers, even if they do not conform to the specifications. This does not mean they are recommended or will work reliably for all users.</p>
 </div>
+
+
+<!-- section -->
+
+
+<h2 id="support">Screen reader support</h2>
+
+<p>Hints and errors are descriptions, not names. <code>aria-describedby</code> exposes text as the group's accessible description in the accessibility tree, so it is the correct technique, and it is announced by JAWS and VoiceOver.</p>
+
+<div class="note note-warning">
+  <p>In our tests, NVDA did not announce the hint on a checkbox group with <code>aria-describedby</code> when tabbing into the first checkbox. It did announce it on a radio group with <code>role="radiogroup"</code>. The <a href="#workaround">workaround for NVDA</a> below uses <code>aria-labelledby</code> instead.</p>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <caption>Hints and errors announced when focus enters a group</caption>
+    <thead>
+      <tr>
+        <th scope="col">Technique</th>
+        <th scope="col">Tested with</th>
+        <th scope="col">JAWS (Chrome, Firefox)</th>
+        <th scope="col">VoiceOver (Chrome, Safari)</th>
+        <th scope="col">NVDA (Chrome, Firefox)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>aria-describedby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>div</code> with <code>role="group"</code> and <code>aria-describedby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>role="radiogroup"</code> and <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>div</code> with <code>role="radiogroup"</code> and <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>fieldset</code> with <code>aria-labelledby</code></th>
+        <td>Checkboxes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Yes</strong> means the hint and error were announced when focus entered the group (NVDA and JAWS, tabbing into the first control) or when the group was reached (VoiceOver, arrowing to the group). <strong>No</strong> means they were not announced.</p>
+
+<p>Tested on 22 December 2026 with NVDA [add version], JAWS [add version], VoiceOver on macOS [add version], Chrome [add version], Firefox [add version] and Safari [add version].</p>
 
 
 <!-- section -->
@@ -69,6 +138,7 @@ h3 {
   <li><a href="#example-3-2">Example 3.2: Hint linked with <code>aria-describedby</code> on one checkbox only</a> <span class="inline-status inline-status-poor">Poor practice</span></li>
   <li><a href="#example-4-1">Example 4.1: Hint linked with <code>aria-describedby</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
   <li><a href="#example-4-2">Example 4.2: Hint linked with <code>aria-describedby</code> on the <code>div</code> with <code>role="group"</code></a> <span class="inline-status inline-status-good">Recommended</span></li>
+  <li><a href="#example-5-1">Example 5.1: Hint included in the name with <code>aria-labelledby</code> on the <code>fieldset</code></a> <span class="inline-status inline-status-good">Acceptable</span></li>
 </ul>
 
 
@@ -391,6 +461,7 @@ h3 {
 
 <div class="status status-good">
   <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so it is exposed as the group's accessible description.</p>
+  <p>NVDA does not announce this on checkbox groups. See <a href="#workaround">Workaround for NVDA</a>.</p>
 </div>
 
 <!-- sub-section -->
@@ -440,6 +511,64 @@ h3 {
 
 <div class="status status-good">
   <p><strong>Recommended:</strong> The hint is associated with the group with <code>aria-describedby</code>, so it is exposed as the group's accessible description.</p>
+  <p>NVDA does not announce this on checkbox groups. See <a href="#workaround">Workaround for NVDA</a>.</p>
+</div>
+
+
+<!-- section -->
+
+
+<h2 id="workaround">5. Workaround for NVDA</h2>
+
+<p>Hints are descriptions, not names, so <code>aria-describedby</code> is the correct technique. NVDA does not announce a checkbox group's description, so this workaround uses <code>aria-labelledby</code> to make the hint part of the group's name instead. The name is read once, when focus enters the group.</p>
+
+<!-- sub-section -->
+
+<h3 id="example-5-1">Example 5.1: Hint included in the name with <code>aria-labelledby</code> on the <code>fieldset</code></h3>
+
+<p>The group has <code>aria-labelledby</code> pointing to the legend and the hint.</p>
+
+<form action="#" class="example">
+  <fieldset aria-labelledby="c8-legend c8-hint">
+    <legend id="c8-legend">Which pets do you have?</legend>
+    <p id="c8-hint">Choose all that apply. You can choose more than one pet.</p>
+    <div>
+      <input type="checkbox" id="c8-dog" name="c8" value="dog">
+      <label for="c8-dog">Dog</label>
+    </div>
+    <div>
+      <input type="checkbox" id="c8-cat" name="c8" value="cat">
+      <label for="c8-cat">Cat</label>
+    </div>
+    <div>
+      <input type="checkbox" id="c8-rabbit" name="c8" value="rabbit">
+      <label for="c8-rabbit">Rabbit</label>
+    </div>
+  </fieldset>
+</form>
+
+<details>
+  <summary>HTML markup</summary>
+<pre><code>&lt;fieldset <span class="highlight">aria-labelledby="c8-legend c8-hint"</span>&gt;
+  &lt;legend <span class="highlight">id="c8-legend"</span>&gt;Which pets do you have?&lt;/legend&gt;
+  &lt;p <span class="highlight">id="c8-hint"</span>&gt;Choose all that apply. You can choose more than one pet.&lt;/p&gt;
+  &lt;div&gt;
+    &lt;input type="checkbox" id="c8-dog" name="c8" value="dog"&gt;
+    &lt;label for="c8-dog"&gt;Dog&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="checkbox" id="c8-cat" name="c8" value="cat"&gt;
+    &lt;label for="c8-cat"&gt;Cat&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;input type="checkbox" id="c8-rabbit" name="c8" value="rabbit"&gt;
+    &lt;label for="c8-rabbit"&gt;Rabbit&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+</details>
+
+<div class="status status-good">
+  <p><strong>Acceptable:</strong> This is announced in NVDA, JAWS and VoiceOver, so it reaches NVDA users where <code>aria-describedby</code> on the group does not. It is a workaround, not the preferred technique, because the hint becomes part of the group's name, which makes the name longer.</p>
 </div>
 
 
@@ -453,6 +582,13 @@ h3 {
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
   &lt;p id="pets-hint"&gt;Choose all that apply.&lt;/p&gt;
   &lt;p id="pets-error"&gt;Error: Choose at least one pet.&lt;/p&gt;
+  &lt;!-- checkbox inputs and labels --&gt;
+&lt;/fieldset&gt;</code></pre>
+  <p>If you need NVDA to announce both on a checkbox group, list the legend, hint and error IDs in <code>aria-labelledby</code> instead. See <a href="#workaround">Workaround for NVDA</a>.</p>
+<pre><code>&lt;fieldset <span class="highlight">aria-labelledby="pets-legend pets-hint pets-error"</span>&gt;
+  &lt;legend <span class="highlight">id="pets-legend"</span>&gt;Which pets do you have?&lt;/legend&gt;
+  &lt;p <span class="highlight">id="pets-hint"</span>&gt;Choose all that apply.&lt;/p&gt;
+  &lt;p <span class="highlight">id="pets-error"</span>&gt;Error: Choose at least one pet.&lt;/p&gt;
   &lt;!-- checkbox inputs and labels --&gt;
 &lt;/fieldset&gt;</code></pre>
 </div>
