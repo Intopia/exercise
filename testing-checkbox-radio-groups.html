@@ -73,6 +73,8 @@
 
 <p>Both hints and error messages can be linked to a group using <code>aria-describedby</code>. If a group has both, include both IDs in the <code>aria-describedby</code> attribute, separated by a space.</p>
 
+<p>NVDA does not announce <code>aria-describedby</code> on a checkbox group when you tab into it, although JAWS and VoiceOver do, and NVDA does announce it on radio groups. The <a href="testing-checkbox-groups-hints.html#support">hints</a> and <a href="testing-checkbox-groups-errors.html#support">error messages</a> pages for checkbox groups show the test results and a workaround using <code>aria-labelledby</code>.</p>
+
 <pre><code>&lt;fieldset <span class="highlight">aria-describedby="pets-hint pets-error"</span>&gt;
   &lt;legend&gt;Which pets do you have?&lt;/legend&gt;
   &lt;p id="pets-hint"&gt;Choose all that apply.&lt;/p&gt;

@@ -62,10 +62,10 @@ h3 {
 
 <h2 id="support">Screen reader support</h2>
 
-<p>Hints and errors are descriptions, not names. <code>aria-describedby</code> exposes text as the group's accessible description in the accessibility tree, so it is the correct technique, and it is announced by JAWS and VoiceOver.</p>
+<p>Hints and errors are descriptions, not names. <code>aria-describedby</code> exposes text as the group's accessible description in the accessibility tree, so it is the correct technique. JAWS and VoiceOver announced it in every example we tested.</p>
 
 <div class="note note-warning">
-  <p>In our tests, NVDA did not announce the error message on a checkbox group with <code>aria-describedby</code> when tabbing into the first checkbox. It did announce it on a radio group with <code>role="radiogroup"</code>. The <a href="#workaround">workaround for NVDA</a> below uses <code>aria-labelledby</code> instead.</p>
+  <p>In our tests, NVDA did not announce the error message on a checkbox group with <code>aria-describedby</code> when tabbing into the first checkbox. It did announce it on every radio group tested. The <a href="#workaround">workaround for NVDA</a> below uses <code>aria-labelledby</code> instead.</p>
 </div>
 
 <div class="table-wrap">
@@ -96,6 +96,20 @@ h3 {
         <td>No</td>
       </tr>
       <tr>
+        <th scope="row"><code>fieldset</code> with <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>div</code> with <code>role="group"</code> and <code>aria-describedby</code></th>
+        <td>Radios</td>
+        <td>Yes</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
         <th scope="row"><code>fieldset</code> with <code>role="radiogroup"</code> and <code>aria-describedby</code></th>
         <td>Radios</td>
         <td>Yes</td>
@@ -122,7 +136,7 @@ h3 {
 
 <p><strong>Yes</strong> means the hint and error were announced when focus entered the group (NVDA and JAWS, tabbing into the first control) or when the group was reached (VoiceOver, arrowing to the group). <strong>No</strong> means they were not announced.</p>
 
-<p>Tested on 22 December 2026 with NVDA [add version], JAWS [add version], VoiceOver on macOS [add version], Chrome [add version], Firefox [add version] and Safari [add version].</p>
+<p>Tested on 22 December 2026. On Windows: NVDA 2026.3.3.58941 and JAWS 2026.2608.25, with Chrome 159.0.8154.110 and Firefox 162.0.1 (64-bit). On macOS Tahoe 26.7.3: VoiceOver 10 (build 993), with Chrome 159.0.8154.113 (arm64) and Safari 27.2 (21625.2.8.18.4).</p>
 
 
 <!-- section -->
